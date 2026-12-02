@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.inaturalist.org https://en.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<title>Install the App — Snake Menia Premium</title>
+<meta name="description" content="Install Snake Menia Premium as an app on Android, iPhone, iPad or desktop — and use the encyclopedia offline.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=9">
+<style>
+  .doc-wrap{padding:44px 0 90px;max-width:780px}
+  .doc-wrap h1{font:500 clamp(38px,5vw,58px)/1.05 var(--serif);margin:10px 0 8px}
+  .doc-wrap h1 em{color:var(--lime)}
+  .doc-wrap h2{font:500 26px var(--serif);margin:34px 0 10px;color:#f2d5a0}
+  .doc-wrap p,.doc-wrap li{color:#d8c3a5;font-size:14px;line-height:1.85}
+  .doc-wrap ol,.doc-wrap ul{padding-left:22px}
+  .doc-wrap a{color:var(--lime);border-bottom:1px solid rgba(242,213,160,.35)}
+  .step-card{padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(160deg,#2a1e13,#241b15);margin-bottom:14px}
+  .step-card h3{font:500 21px var(--serif);margin:0 0 8px}
+  .step-card ol{margin:0}
+  .step-card li{margin-bottom:6px}
+  .doc-note{padding:16px 20px;border:1px solid rgba(242,213,160,.4);border-radius:16px;background:rgba(224,122,74,.1);font-size:13px;line-height:1.7;color:#f2d5a0;margin:22px 0}
+  .install-btn-row{margin:20px 0}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 52 52"><path d="M39 9C26 1 9 10 13 22c2 7 13 8 22 13 9 5 2 15-9 12-5-1-8-4-9-8"/><circle cx="39" cy="9" r="4"/></svg></span><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a>
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html">Encyclopedia</a><a href="dashboard.html">Dashboard</a><a href="community.html">Community</a><a href="admin.html">Admin</a><a href="privacy.html">Privacy</a><a href="install.html">Install app</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Menu">☰</button>
+</div></header>
+
+<main class="container doc-wrap">
+  <div class="section-kicker">Install the App</div>
+  <h1>Snake Menia, <em>in your pocket.</em></h1>
+  <p>Snake Menia Premium is a Progressive Web App (PWA). Install it like a normal app — no app store, no download from a store, no account needed. It works from the same web address, and it works under the GitHub Pages subpath (<code>mdirfanmahmud537.github.io/Snake-Menia/</code>).</p>
+
+  <div class="install-btn-row">
+    <button class="btn btn-primary" id="installBtnPage" type="button" hidden>📲 Install Snake Menia</button>
+    <span id="installHint" style="color:#b89a72;font-size:12px">If the install button is hidden, follow the steps below for your device — the browser will offer installation when it is ready.</span>
+  </div>
+
+  <div class="step-card">
+    <h3>🤖 Android — Chrome</h3>
+    <ol>
+      <li>Open Snake Menia in <b>Chrome</b>.</li>
+      <li>Tap the <b>⋮ menu</b> (top right).</li>
+      <li>Tap <b>Install app</b> (or “Add to Home screen”).</li>
+      <li>Confirm. The app icon appears on your home screen and in your app drawer.</li>
+    </ol>
+  </div>
+
+  <div class="step-card">
+    <h3>🍎 iPhone &amp; iPad — Safari</h3>
+    <ol>
+      <li>Open Snake Menia in <b>Safari</b>.</li>
+      <li>Tap the <b>Share</b> button (the square with an arrow).</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+      <li>Tap <b>Add</b>. The app opens full-screen from your home screen.</li>
+    </ol>
+    <p style="margin-bottom:0">Note: on iOS, installation only works from Safari, not from Chrome or in-app browsers.</p>
+  </div>
+
+  <div class="step-card">
+    <h3>💻 Desktop — Chrome or Edge</h3>
+    <ol>
+      <li>Open Snake Menia in <b>Chrome</b> or <b>Edge</b>.</li>
+      <li>Click the <b>install icon</b> (a small monitor with a down arrow) at the right end of the address bar.</li>
+      <li>Click <b>Install</b>. The app opens in its own window and appears in your apps list.</li>
+    </ol>
+    <p style="margin-bottom:0">You can also use the browser menu: <b>⋮ → Save and share → Install Snake Menia</b> (Chrome) or <b>… → Apps → Install</b> (Edge).</p>
+  </div>
+
+  <h2>What works offline?</h2>
+  <ul>
+    <li><b>Works offline:</b> the encyclopedia pages, species profiles, search, filters, favourites, quiz and collections you have already opened.</li>
+    <li><b>Needs internet:</b> species photos (loaded from Wikimedia / iNaturalist), the world map tiles, Google Translate, and anything that needs an account (sync, community, admin).</li>
+    <li>If you open a page while offline that was never loaded before, you will see a friendly offline page with a link back.</li>
+  </ul>
+
+  <h2>Updates</h2>
+  <p>When a new version of the app is published, the app checks in the background and shows a “new version is ready — refresh to update” message. Your favourites, quiz results and journal are stored separately and are not lost by an update.</p>
+
+  <h2>Privacy</h2>
+  <p>Installing the app does not create an account and does not send your data anywhere. Your favourites and progress stay in your browser until you choose to sign in (see the <a href="privacy.html">Privacy Policy</a>).</p>
+
+  <div class="doc-note"><b>Uninstalling:</b> long-press the app icon and choose Uninstall/Remove (Android/iOS), or right-click the app in your desktop apps list and choose Uninstall. Uninstalling may remove the app's offline cache; your favourites and quiz data remain in your browser until you clear site data.</div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <a class="brand footer-brand" href="index.html"><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a>
+  <p>Developed by <b>Md Irfan Mahmud</b> · 326 species · <a href="privacy.html">Privacy</a> · <a href="guidelines.html">Community guidelines</a></p>
+  <a href="index.html">Back to encyclopedia ↑</a>
+</div></footer>
+<script>
+  document.getElementById('menuToggle').addEventListener('click', function () {
+    var nav = document.getElementById('mainNav'); var open = nav.classList.toggle('open');
+    this.setAttribute('aria-expanded', String(open)); this.textContent = open ? '×' : '☰';
+  });
+  // Install prompt (same beforeinstallprompt flow as the main site)
+  var deferredPrompt = null;
+  var btn = document.getElementById('installBtnPage');
+  var hint = document.getElementById('installHint');
+  var isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+  if (isStandalone) {
+    btn.hidden = true;
+    hint.textContent = 'Snake Menia is already installed — you are running the installed app right now.';
+  }
+  window.addEventListener('appinstalled', function () {
+    deferredPrompt = null;
+    btn.hidden = true;
+    hint.textContent = 'Installed! You can now open Snake Menia from your home screen or apps list.';
+  });
+  window.addEventListener('beforeinstallprompt', function (e) {
+    e.preventDefault();
+    if (isStandalone) return;
+    deferredPrompt = e;
+    btn.hidden = false;
+    hint.textContent = 'Your browser is offering installation — tap the button above.';
+  });
+  btn.addEventListener('click', async function () {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    await deferredPrompt.userChoice;
+    deferredPrompt = null;
+    btn.hidden = true;
+  });
+</script>
+</body>
+</html>

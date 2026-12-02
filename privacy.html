@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.inaturalist.org https://en.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<title>Privacy Policy — Snake Menia Premium</title>
+<meta name="description" content="Snake Menia Premium privacy policy: what data is stored, how it is used, and how to delete your account.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css?v=9">
+<style>
+  .doc-wrap{padding:44px 0 90px;max-width:780px}
+  .doc-wrap h1{font:500 clamp(38px,5vw,58px)/1.05 var(--serif);margin:10px 0 8px}
+  .doc-wrap h1 em{color:var(--lime)}
+  .doc-wrap h2{font:500 26px var(--serif);margin:34px 0 10px;color:#f2d5a0}
+  .doc-wrap p,.doc-wrap li{color:#d8c3a5;font-size:14px;line-height:1.85}
+  .doc-wrap ul{padding-left:20px}
+  .doc-wrap a{color:var(--lime);border-bottom:1px solid rgba(242,213,160,.35)}
+  .doc-note{padding:16px 20px;border:1px solid rgba(242,213,160,.4);border-radius:16px;background:rgba(224,122,74,.1);font-size:13px;line-height:1.7;color:#f2d5a0;margin:22px 0}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 52 52"><path d="M39 9C26 1 9 10 13 22c2 7 13 8 22 13 9 5 2 15-9 12-5-1-8-4-9-8"/><circle cx="39" cy="9" r="4"/></svg></span><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a>
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html">Encyclopedia</a><a href="dashboard.html">Dashboard</a><a href="community.html">Community</a><a href="admin.html">Admin</a><a href="privacy.html">Privacy</a><a href="install.html">Install app</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Menu">☰</button>
+</div></header>
+
+<main class="container doc-wrap">
+  <div class="section-kicker">Privacy Policy</div>
+  <h1>Your data, <em>your control.</em></h1>
+  <p>Last updated: 1 December 2026. Snake Menia Premium is an educational wildlife encyclopedia built by Md Irfan Mahmud. This policy explains what we store, why, and how you can remove it.</p>
+
+  <div class="doc-note"><b>Current state, stated honestly:</b> the public encyclopedia works without any account and without a connected backend. No Supabase backend is connected yet, so no account data leaves your device today. When Supabase is connected, the account features described below apply.</div>
+
+  <h2>1. Data stored in your browser (localStorage)</h2>
+  <p>When you use the encyclopedia without an account, the site stores only the following in your own browser:</p>
+  <ul>
+    <li>Favourite species (<code>snake-menia-favs</code>)</li>
+    <li>Recently viewed species (<code>snake-menia-recent</code>)</li>
+    <li>Quiz history, quiz statistics and badges (<code>snake-menia-quiz-history</code>, <code>snake-menia-quiz-stats</code>)</li>
+    <li>Your collections and wildlife journal (<code>snake-menia-collections</code>, <code>snake-menia-journal</code>)</li>
+    <li>Your local dashboard profile and privacy settings (<code>snake-menia-profile</code>)</li>
+    <li>Posts you saved and users you blocked in the community (<code>snake-menia-saved-posts</code>, <code>snake-menia-blocked</code>)</li>
+  </ul>
+  <p>This data never leaves your device. Clearing your browser data, or using the “Erase local dashboard data” button on the <a href="dashboard.html">dashboard</a>, removes it.</p>
+
+  <h2>2. Account data (only when Supabase is connected)</h2>
+  <p>If you create an account, Supabase (our database and authentication provider) stores:</p>
+  <ul>
+    <li>Your email address and an encrypted password (or Google account link, if you choose Google sign-in)</li>
+    <li>Your profile: display name, username, bio, avatar image, and whether your profile is public</li>
+    <li>Your favourites, collections, quiz results, achievements, posts, comments, reactions, follows, sightings and notifications</li>
+    <li>Reports you submit and moderation actions taken on your content</li>
+  </ul>
+  <p>Account data is protected by Row Level Security: by default only you can read your private data. Public posts, approved sightings and public profiles are visible to other members. Your exact location is never collected, and sightings are stored at country level only.</p>
+
+  <h2>3. Photos and uploads</h2>
+  <p>Profile pictures, post images and sighting photos you upload are stored in Supabase Storage. Only image files (JPEG, PNG, WebP) up to 5 MB are accepted. Do not upload photos of other people, or photos you do not have the right to share. Species photographs shown in the encyclopedia are credited to their photographers and sources on each species page; see the <a href="IMAGE_ATTRIBUTION.md">image attribution</a> notes in the project.</p>
+
+  <h2>4. What we do not do</h2>
+  <ul>
+    <li>We do not sell your data to anyone.</li>
+    <li>We do not show third-party advertising or tracking.</li>
+    <li>We do not collect precise locations.</li>
+    <li>We do not use your data for purposes other than running this encyclopedia and community.</li>
+  </ul>
+
+  <h2>5. Third-party services</h2>
+  <ul>
+    <li><b>Supabase</b> — database, authentication and file storage (only when connected).</li>
+    <li><b>Google Translate</b> — translates the page in your browser when you use the translate widget.</li>
+    <li><b>Leaflet / Natural Earth</b> — the world atlas runs entirely from files hosted with this site (local Leaflet library and public-domain Natural Earth boundaries). No map tiles are fetched and no map provider receives your data.</li>
+    <li><b>Wikimedia Commons / iNaturalist</b> — species photographs, credited on each page.</li>
+  </ul>
+
+  <h2>6. Account deletion</h2>
+  <p>You can delete your account at any time:</p>
+  <ul>
+    <li><b>Guest (no account):</b> use “Erase local dashboard data” on the dashboard, and clear the site data in your browser settings.</li>
+    <li><b>With an account:</b> request deletion from your dashboard, then confirm it. The request is queued and an administrator (or the automated deletion service, once deployed) purges your profile, favourites, collections, quiz history, posts, comments, sightings and journal from the server. No timeframe is promised. Public posts and comments you made are kept only as a “Deleted user” placeholder visible to moderators and administrators, so other members' conversations are not broken; content that moderators need for safety records may be kept in anonymised form in audit logs.</li>
+  </ul>
+  <p>If the in-app deletion flow is unavailable, you can request deletion by contacting the project owner (see below) with the email address of your account.</p>
+
+  <h2>7. Children</h2>
+  <p>Snake Menia is an educational site for learners of all ages. Children should use it with a parent or teacher. Accounts are intended for users aged 13 and over (or the age of digital consent in your country).</p>
+
+  <h2>8. Changes to this policy</h2>
+  <p>If the policy changes, the “Last updated” date above will change, and significant changes will be announced in the community.</p>
+
+  <h2>9. Contact</h2>
+  <p>Questions about privacy, or a deletion request: contact the project owner, Md Irfan Mahmud, via the project repository at <a href="https://github.com/mdirfanmahmud537">github.com/mdirfanmahmud537</a>.</p>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <a class="brand footer-brand" href="index.html"><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a>
+  <p>Developed by <b>Md Irfan Mahmud</b> · 326 species · <a href="guidelines.html">Community guidelines</a> · <a href="install.html">Install app</a></p>
+  <a href="index.html">Back to encyclopedia ↑</a>
+</div></footer>
+<script>
+  document.getElementById('menuToggle').addEventListener('click', function () {
+    var nav = document.getElementById('mainNav'); var open = nav.classList.toggle('open');
+    this.setAttribute('aria-expanded', String(open)); this.textContent = open ? '×' : '☰';
+  });
+</script>
+</body>
+</html>

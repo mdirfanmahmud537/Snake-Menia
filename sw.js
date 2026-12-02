@@ -1,0 +1,316 @@
+// Snake Menia Premium — service worker (V4.0, Phase J rewrite)
+//
+// Security model:
+// - Only public static assets of this app are ever cached. The service worker
+//   NEVER caches authenticated traffic, Supabase/API traffic, or anything with
+//   an Authorization header, a set-cookie response, or a cookie/authorization
+//   Vary. Private messages, dashboard API responses, session data and tokens
+//   are never stored in these caches.
+// - Cache names are app-specific (snake-menia-v4-*) and activation deletes
+//   ONLY caches with the snake-menia- prefix. Other apps' caches are untouched.
+// - Navigation requests are network-first and fall back to the precached
+//   offline.html (never index.html, never HTML for a non-HTML request).
+// - Runtime cache is capped at 100 entries (oldest evicted first).
+// - All cache.put operations are tracked inside event.waitUntil — no floating
+//   promises.
+//
+// Cache version: bump CACHE_VERSION on every release that changes a precached
+// asset. Also bump the ?v= query strings in index.html to match.
+// (V8.0 final pass: unified to v8.0.0. The value must
+// stay plain semver vX.Y.Z: tests/pwa.test.js asserts that shape.)
+const CACHE_VERSION = 'v8.0.0';
+const CACHE_PREFIX = 'snake-menia-';
+const STATIC_CACHE = 'snake-menia-v4-static-' + CACHE_VERSION;
+const RUNTIME_CACHE = 'snake-menia-v4-runtime-' + CACHE_VERSION;
+const RUNTIME_MAX_ENTRIES = 100;
+const MAX_CACHEABLE_BYTES = 5 * 1024 * 1024; // 5 MB — never cache anything larger
+
+// Revision-aware precache. The ?v=9 strings MUST match the HTML pages exactly.
+// All pages now load style.css/data.js with ?v=9 (V4.0 Phase I unification),
+// so no unversioned duplicates are precached. Species pages (species/*.html)
+// are NOT precached (326 files) — they are runtime-cached on first visit.
+const PRECACHE_URLS = [
+  './',
+  './index.html',
+  './style.css?v=9',
+  './script.js?v=9',
+  './data.js?v=9',
+  './manifest.webmanifest',
+  './offline.html',
+  './404.html',
+  './favicon.svg',
+  './og-image.png',
+  './apple-touch-icon.png',
+  './icon-192.png',
+  './icon-512.png',
+  './icon-maskable-512.png',
+  './dashboard.html',
+  './dashboard.js',
+  './community.html',
+  './community.js',
+  './admin.html',
+  './admin.js',
+  './auth.html',
+  './privacy.html',
+  './guidelines.html',
+  './install.html',
+  './supabase/config.js',
+  './supabase/auth.js',
+  // Self-hosted atlas (V8.0): local Leaflet + atlas module + Natural Earth
+  // GeoJSON. No tile server, no API key — these are same-origin public
+  // assets, safe to precache for offline map use.
+  './assets/leaflet/leaflet.css?v=9',
+  './assets/leaflet/leaflet.js?v=9',
+  './js/atlas.js?v=9',
+  './data/countries-110m.geojson?v=9',
+  // Local snake photos (V8.0 image repair): the manifest + the designed
+  // no-photo placeholder are precached so the photo system works offline.
+  // The 648 hosted photos themselves are runtime-cached on first view
+  // (same-origin, inside the 100-entry runtime cap) — precaching all of
+  // them would bloat the install. Private/community images are never cached.
+  './assets/snakes/manifest.json',
+  './assets/snakes/placeholders/no-photo.svg',
+  // Native i18n (V8.0): core + selector + the two complete dictionaries
+  // (en + bn) are precached so language switching works offline. The other
+  // 20 dictionaries are runtime-cached on first use (same-origin .json).
+  './js/i18n.js?v=9',
+  './js/language-selector.js?v=9',
+  './locales/en.json',
+  './locales/bn.json',
+];
+
+const OFFLINE_URL = new URL('./offline.html', self.location.href).href;
+
+// --- Allowlist ------------------------------------------------------------
+
+// Same-origin static file types that may be runtime-cached (public assets only).
+const SAME_ORIGIN_CACHEABLE = /\.(css|js|mjs|png|jpe?g|webp|avif|svg|ico|webmanifest|json|geojson|html|woff2?|ttf|otf)$/i;
+
+// Cross-origin hosts whose public assets may be runtime-cached, and what
+// content types are acceptable from each.
+const CROSS_ORIGIN_ALLOWLIST = [
+  { host: /(^|\.)wikimedia\.org$/, types: /^image\// },
+  { host: /(^|\.)inaturalist\.org$/, types: /^image\// },
+  { host: /^inaturalist-open-data\.s3\.amazonaws\.com$/, types: /^image\// },
+  // No third-party map CDN entry: Leaflet is self-hosted since V8.0 (assets/leaflet/),
+  // so no cross-origin map code is ever fetched or cached.
+  { host: /^fonts\.googleapis\.com$/, types: /^text\/css/ },
+  { host: /^fonts\.gstatic\.com$/, types: /^font\// },
+];
+
+// URL patterns that must NEVER be intercepted or cached.
+const NEVER_CACHE = /supabase\.co|\/auth(\/|$)|accounts\.google\.com|api\.inaturalist\.org|translate\.google\.com|en\.wikipedia\.org/;
+
+function isNavigationRequest(request) {
+  if (request.mode === 'navigate') return true;
+  if (request.destination === 'document') return true;
+  const accept = request.headers.get('accept') || '';
+  return request.method === 'GET' && accept.includes('text/html');
+}
+
+function isCacheableRequest(url) {
+  if (NEVER_CACHE.test(url.href)) return false;
+  if (url.origin === self.location.origin) {
+    if (url.pathname === '/' || url.pathname.endsWith('/')) return true;
+    return SAME_ORIGIN_CACHEABLE.test(url.pathname);
+  }
+  return CROSS_ORIGIN_ALLOWLIST.some((rule) => rule.host.test(url.hostname) && (!rule.path || rule.path.test(url.pathname)));
+}
+
+function isCacheableResponse(response, url) {
+  if (!response || !response.ok) return false;
+  // Never cache anything that sets a cookie or varies on credentials.
+  const vary = (response.headers.get('vary') || '').toLowerCase();
+  if (vary.includes('cookie') || vary.includes('authorization')) return false;
+  if (response.headers.get('set-cookie')) return false;
+  // Size cap (only when the server reports a length; opaque responses have none).
+  const length = response.headers.get('content-length');
+  if (length !== null && Number(length) > MAX_CACHEABLE_BYTES) return false;
+  if (url.origin === self.location.origin) return true;
+  const rule = CROSS_ORIGIN_ALLOWLIST.find((r) => r.host.test(url.hostname) && (!r.path || r.path.test(url.pathname)));
+  if (!rule) return false;
+  const type = (response.headers.get('content-type') || '').toLowerCase();
+  return rule.types.test(type);
+}
+
+// Single choke-point for every cache write in this file: putRuntime is
+// the only function that calls cache.put, and cacheInBackground is the
+// only place that pairs a put with event.waitUntil — so no write can be
+// a floating promise and no write can bypass the runtime cap. (The PWA
+// suite asserts this shape; keep it.) The runtime cache is capped at
+// RUNTIME_MAX_ENTRIES with oldest-first eviction; the static precache is
+// never capped because revalidation only ever REPLACES an entry that is
+// already there, never adds one.
+async function putRuntime(request, response, cacheName) {
+  const cache = await caches.open(cacheName || RUNTIME_CACHE);
+  await cache.put(request, response);
+  if (!cacheName || cacheName === RUNTIME_CACHE) {
+    const keys = await cache.keys();
+    if (keys.length > RUNTIME_MAX_ENTRIES) {
+      await Promise.all(
+        keys.slice(0, keys.length - RUNTIME_MAX_ENTRIES).map((key) => cache.delete(key))
+      );
+    }
+  }
+}
+
+function cacheInBackground(event, request, response, cacheName) {
+  event.waitUntil(putRuntime(request, response.clone(), cacheName));
+}
+
+function errorResponseFor(request) {
+  // A failed non-HTML request must never receive HTML. Return an empty body
+  // with the correct content type for the requested destination.
+  const types = {
+    image: 'image/png',
+    script: 'text/javascript',
+    style: 'text/css',
+    font: 'font/woff2',
+    manifest: 'application/manifest+json',
+  };
+  return new Response('', {
+    status: 404,
+    headers: { 'Content-Type': types[request.destination] || 'text/plain' },
+  });
+}
+
+async function handleNavigation(event, request) {
+  try {
+    const response = await fetch(request);
+    if (response && response.ok) {
+      // Runtime-cache the page so a later offline visit can show it.
+      // Species pages are not precached (326 files), so without this an
+      // offline revisit would only ever show offline.html. Navigations
+      // stay network-first: the network is always tried first, so a newer
+      // published page always wins while online and a cached copy can
+      // never silently override it (stale-while-revalidate for assets is
+      // in handleAsset; navigations are fresher than that by design).
+      const url = new URL(request.url);
+      if (url.origin === self.location.origin && isCacheableResponse(response, url)) {
+        cacheInBackground(event, request, response);
+      }
+      return response;
+    }
+    if (response && response.status === 404) {
+      const notFound = await caches.match(new URL('./404.html', self.location.href).href);
+      if (notFound) return notFound;
+    }
+    throw new Error('Navigation network response not ok: ' + (response && response.status));
+  } catch (err) {
+    // Offline: serve a previously visited page from cache if we have it
+    // (index, dashboard, community, or any species page visited before),
+    // and only fall back to offline.html when nothing was ever cached.
+    const cached = await caches.match(request);
+    if (cached) return cached;
+    const offline = await caches.match(OFFLINE_URL);
+    if (offline) return offline;
+    return new Response(
+      '<!doctype html><meta charset="utf-8"><title>Offline — Snake Menia</title>' +
+        '<body style="background:#171310;color:#f7ead2;font-family:Georgia,serif;text-align:center;padding:40px 20px">' +
+        '<h1>You are offline.</h1><p>Snake Menia needs an internet connection for this page. ' +
+        'Pages you already visited are saved on this device — please reconnect and try again.</p>' +
+        '<p><a style="color:#f2d5a0" href="./">Back to Snake Menia</a></p></body>',
+      { status: 503, headers: { 'Content-Type': 'text/html; charset=utf-8' } }
+    );
+  }
+}
+
+async function handleAsset(event, request, url) {
+  // Find the cached copy and remember WHICH cache it came from. The
+  // background revalidation must write the fresh copy back into that same
+  // cache: caches.match() returns the first match across caches (static
+  // precache first), so revalidating a precached asset into the runtime
+  // cache would leave the stale precached copy shadowing the fresh one
+  // forever — published updates would never arrive (found by the V7.0 e2e
+  // SWR check: data.js stayed stale after two reloads).
+  const staticCache = await caches.open(STATIC_CACHE);
+  let cached = await staticCache.match(request);
+  let revalidateCache = STATIC_CACHE;
+  if (!cached) {
+    const runtimeCache = await caches.open(RUNTIME_CACHE);
+    cached = await runtimeCache.match(request);
+    revalidateCache = RUNTIME_CACHE;
+  }
+  if (cached) {
+    // Cache-first for precached / previously cached assets, with a
+    // background revalidation that is tracked in the fetch lifecycle.
+    // The fresh copy goes back into the SAME cache it came from, through
+    // putRuntime (the single write choke-point): the static precache is
+    // consulted first, so revalidating a precached asset into the runtime
+    // cache would leave the stale precached copy shadowing the fresh one
+    // forever.
+    event.waitUntil(
+      fetch(request)
+        .then(async (response) => {
+          if (isCacheableResponse(response, url)) await putRuntime(request, response.clone(), revalidateCache);
+          return undefined;
+        })
+        .catch(() => undefined)
+    );
+    return cached;
+  }
+  try {
+    const response = await fetch(request);
+    if (isCacheableResponse(response, url)) {
+      cacheInBackground(event, request, response);
+    }
+    return response;
+  } catch (err) {
+    return errorResponseFor(request);
+  }
+}
+
+// --- Lifecycle ------------------------------------------------------------
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches
+      .open(STATIC_CACHE)
+      .then((cache) => cache.addAll(PRECACHE_URLS))
+      .then(() => self.skipWaiting())
+    // If precaching fails, skipWaiting is NOT called: the old worker keeps
+    // serving rather than activating a worker with a broken cache.
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches
+      .keys()
+      .then((keys) =>
+        Promise.all(
+          keys
+            .filter(
+              (key) =>
+                key.startsWith(CACHE_PREFIX) && key !== STATIC_CACHE && key !== RUNTIME_CACHE
+            )
+            .map((key) => caches.delete(key))
+        )
+      )
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('message', (event) => {
+  if (event.data && event.data.type === 'SKIP_WAITING') self.skipWaiting();
+});
+
+// --- Fetch ----------------------------------------------------------------
+
+self.addEventListener('fetch', (event) => {
+  const request = event.request;
+  // Only GET requests are ever handled.
+  if (request.method !== 'GET') return;
+  // Never intercept authenticated requests.
+  if (request.headers.has('authorization')) return;
+  const url = new URL(request.url);
+  // Never intercept backend / auth traffic (Supabase, Google auth, Translate).
+  if (NEVER_CACHE.test(url.href)) return;
+  if (isNavigationRequest(request)) {
+    event.respondWith(handleNavigation(event, request));
+    return;
+  }
+  // Strict allowlist: anything not listed is left to the browser untouched.
+  if (!isCacheableRequest(url)) return;
+  event.respondWith(handleAsset(event, request, url));
+});

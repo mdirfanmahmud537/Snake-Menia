@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sign in — Snake Menia Premium</title>
+<meta name="description" content="Sign in or create a Snake Menia account to sync favourites, collections and quiz progress across devices.">
+<meta name="robots" content="noindex, nofollow">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co; frame-src 'none'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=9">
+<style>
+  .auth-page{max-width:520px;margin:0 auto;padding:70px 0 100px}
+  .auth-page h1{font:500 clamp(38px,5vw,56px)/1.05 var(--serif);margin:12px 0 10px}
+  .auth-page h1 em{color:var(--lime)}
+  .auth-page .lede{color:#aabaae;line-height:1.8;margin:0 0 26px}
+  .auth-card{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#2a1e13,#241b15)}
+  .auth-tabs{display:flex;gap:6px;margin:0 0 18px}
+  .auth-tab{flex:1;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:#2a1e13;color:#c9b090;font-size:12px;font-weight:700;cursor:pointer}
+  .auth-tab.active{background:var(--lime);border-color:var(--lime);color:#fff}
+  .auth-form{display:grid;gap:10px}
+  .auth-form label{font-size:10px;letter-spacing:.12em;font-weight:800;color:#b89a72}
+  .auth-form input{width:100%;padding:12px;background:#201710;border:1px solid var(--line);border-radius:10px;color:#f7ead2;font-size:14px;font-family:inherit}
+  .auth-form input:focus{border-color:var(--gold);outline:none}
+  .auth-pw-wrap{position:relative}
+  .auth-pw-wrap button{position:absolute;right:8px;top:50%;transform:translateY(-50%);background:none;border:0;color:#b89a72;font-size:11px;font-weight:700;cursor:pointer}
+  .auth-error{color:#ff9d9d;font-size:12px;line-height:1.5;margin:0}
+  .auth-ok{color:#cfe6c2;font-size:13px;line-height:1.7;margin:0}
+  .auth-note{font-size:12px;color:#b89a72;line-height:1.6;margin:0}
+  .auth-google{width:100%;justify-content:center;margin-top:14px}
+  .auth-divider{text-align:center;color:#8a7458;font-size:11px;margin:16px 0 0}
+  .auth-state{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#2a1e13,#241b15)}
+  .auth-state h2{font:500 28px var(--serif);margin:0 0 8px}
+  /* V8.0 §11: the <head> classifier (below) adds .auth-unconfigured to
+     <html> when no Supabase config is present, so the unconfigured
+     notice — not the tall sign-in card — is the FIRST-paint state.
+     Before this, the card painted first and auth.js hid it ~400ms
+     later, moving the footer up ~900px (CLS 0.12–0.14). The [hidden]
+     attribute on #unconfiguredState is overridden here on purpose:
+     author CSS beats the UA [hidden] rule, and auth.js still toggles
+     the same states at runtime, so the two agree. */
+  html.auth-unconfigured #authCard{display:none}
+  html.auth-unconfigured #unconfiguredState{display:block}
+</style>
+<script src="supabase/config.js"></script>
+<script>
+/* V8.0 §11: decide the auth state BEFORE first paint. config.js only sets
+   window.SNAKE_MENIA_CONFIG (plain assignments, no dependencies), so it
+   can load synchronously here in <head>; the end-of-body copy was removed
+   to avoid loading it twice. If the config is absent or the file fails to
+   load, the page is unconfigured — the notice is the first-paint state. */
+(function(){var c=window.SNAKE_MENIA_CONFIG;if(!c||!c.supabaseUrl||!c.supabaseAnonKey){document.documentElement.classList.add('auth-unconfigured');}})();
+</script>
+</head>
+<body>
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 52 52"><path d="M39 9C26 1 9 10 13 22c2 7 13 8 22 13 9 5 2 15-9 12-5-1-8-4-9-8"/><circle cx="39" cy="9" r="4"/></svg></span><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a>
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html" data-i18n="nav.encyclopedia">Encyclopedia</a><a href="dashboard.html" data-i18n="nav.dashboard">Dashboard</a><a href="community.html" data-i18n="nav.community">Community</a><a href="admin.html" data-i18n="nav.admin">Admin</a>
+  </nav>
+  <div data-lang-selector></div>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Menu">☰</button>
+</div></header>
+
+<main class="container auth-page">
+  <div class="section-kicker">Your Account</div>
+  <h1>Welcome back, <em>explorer.</em></h1>
+  <p class="lede">Sign in to sync your favourites, collections and quiz progress across devices. No account? The encyclopedia works fully as a guest — your data stays in this browser.</p>
+
+  <!-- Unconfigured: honest state, no fake forms -->
+  <div class="auth-state" id="unconfiguredState" hidden>
+    <h2>Accounts are not connected yet</h2>
+    <p class="auth-note">Supabase has not been configured for this site, so sign-in is unavailable right now. Nothing is faked — the encyclopedia, favourites and quiz all work as a guest. To connect accounts, follow <a href="SETUP_GUIDE.md">SETUP_GUIDE.md</a>.</p>
+    <p style="margin-top:16px"><a class="btn btn-primary" href="index.html">Back to the encyclopedia</a></p>
+  </div>
+
+  <!-- Recovery: set a new password (shown when the URL carries type=recovery) -->
+  <div class="auth-state" id="recoveryState" hidden>
+    <h2>Set a new password</h2>
+    <p class="auth-note">You followed a password-reset link. Choose a new password (min 8 characters).</p>
+    <form id="recoveryForm" class="auth-form" style="margin-top:16px" novalidate>
+      <label for="recoveryPassword">NEW PASSWORD</label>
+      <span class="auth-pw-wrap"><input id="recoveryPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="New password"><button type="button" data-show-pw="recoveryPassword" aria-label="Show password" data-i18n="auth.showPassword">Show</button></span>
+      <label for="recoveryPassword2">REPEAT NEW PASSWORD</label>
+      <input id="recoveryPassword2" type="password" autocomplete="new-password" required minlength="8" placeholder="Repeat new password">
+      <p class="auth-error" id="recoveryError" hidden></p>
+      <p class="auth-ok" id="recoveryOk" hidden>Password updated — taking you back to the encyclopedia…</p>
+      <button class="btn btn-primary" type="submit">Update password</button>
+    </form>
+  </div>
+
+  <!-- Verification success (shown when the URL carries a signup/email token) -->
+  <div class="auth-state" id="verifiedState" hidden>
+    <h2>✓ Email verified</h2>
+    <p class="auth-ok" id="verifiedText">Your email is verified and you are signed in. Taking you back to the encyclopedia…</p>
+    <p style="margin-top:16px"><a class="btn btn-primary" href="index.html">Continue to the encyclopedia</a> <a class="btn btn-outline" href="dashboard.html">Go to my dashboard</a></p>
+  </div>
+
+  <!-- Normal auth forms -->
+  <div class="auth-card" id="authCard">
+    <div class="auth-tabs" role="tablist" aria-label="Account actions">
+      <button type="button" class="auth-tab active" data-auth-tab="signin" role="tab" aria-selected="true" data-i18n="auth.signIn">Sign in</button>
+      <button type="button" class="auth-tab" data-auth-tab="signup" role="tab" aria-selected="false" data-i18n="auth.createAccount">Create account</button>
+      <button type="button" class="auth-tab" data-auth-tab="forgot" role="tab" aria-selected="false" data-i18n="auth.forgotPassword">Forgot password</button>
+    </div>
+    <form id="authSigninForm" class="auth-form" novalidate>
+      <label for="authSigninEmail" data-i18n="auth.email">EMAIL</label><input id="authSigninEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+      <label for="authSigninPassword" data-i18n="auth.password">PASSWORD</label><span class="auth-pw-wrap"><input id="authSigninPassword" type="password" autocomplete="current-password" required minlength="8" placeholder="Your password"><button type="button" data-show-pw="authSigninPassword" aria-label="Show password" data-i18n="auth.showPassword">Show</button></span>
+      <p class="auth-error" id="authSigninError" hidden></p>
+      <button class="btn btn-primary" type="submit" data-i18n="auth.signIn">Sign in</button>
+    </form>
+    <form id="authSignupForm" class="auth-form" hidden novalidate>
+      <label for="authSignupName" data-i18n="auth.displayName">DISPLAY NAME</label><input id="authSignupName" type="text" autocomplete="name" maxlength="60" placeholder="e.g. Irfan">
+      <label for="authSignupEmail" data-i18n="auth.email">EMAIL</label><input id="authSignupEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+      <label for="authSignupPassword">PASSWORD (MIN 8 CHARACTERS)</label><span class="auth-pw-wrap"><input id="authSignupPassword" type="password" autocomplete="new-password" required minlength="8" placeholder="Choose a password"><button type="button" data-show-pw="authSignupPassword" aria-label="Show password" data-i18n="auth.showPassword">Show</button></span>
+      <p class="auth-error" id="authSignupError" hidden></p>
+      <button class="btn btn-primary" type="submit" data-i18n="auth.createAccount">Create account</button>
+      <p class="auth-note">We will email you a verification link. Your account is created with the basic member role — roles are never chosen at signup.</p>
+    </form>
+    <form id="authForgotForm" class="auth-form" hidden novalidate>
+      <label for="authForgotEmail" data-i18n="auth.email">EMAIL</label><input id="authForgotEmail" type="email" autocomplete="email" required placeholder="you@example.com">
+      <p class="auth-error" id="authForgotError" hidden></p>
+      <button class="btn btn-primary" type="submit" data-i18n="auth.sendResetLink">Send reset link</button>
+      <p class="auth-note">The reset link takes you back here to set a new password.</p>
+    </form>
+    <div id="authCheckEmail" hidden>
+      <p class="auth-ok" id="authCheckEmailText" data-i18n="auth.checkEmail">Check your email for the link.</p>
+    </div>
+    <p class="auth-divider" data-i18n="auth.or">— or —</p>
+    <button class="btn btn-outline auth-google" id="authGoogleBtn" type="button" data-i18n="auth.googleContinue">Continue with Google</button>
+    <p class="auth-error" id="authGoogleError" hidden></p>
+    <p class="auth-note" style="margin-top:14px">Google sign-in needs the Google provider enabled in the Supabase dashboard. By signing in you agree to the <a href="privacy.html">privacy policy</a> and <a href="guidelines.html">community guidelines</a>.</p>
+  </div>
+
+  <!-- Already signed in -->
+  <div class="auth-state" id="signedInState" hidden>
+    <h2>You are signed in</h2>
+    <p class="auth-ok" id="signedInText"></p>
+    <p style="margin-top:16px"><a class="btn btn-primary" href="dashboard.html">Go to my dashboard</a> <a class="btn btn-outline" href="index.html">Back to the encyclopedia</a> <button class="btn btn-outline" id="authPageSignOut" type="button" data-i18n="dynamic.authForm.signOut">Sign out</button></p>
+  </div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <a class="brand footer-brand" href="index.html"><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a>
+  <p>Developed by <b>Md Irfan Mahmud</b> · 326 species · <a href="privacy.html">Privacy</a> · <a href="guidelines.html">Community guidelines</a></p>
+  <a href="index.html">Back to encyclopedia ↑</a>
+</div></footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+<script defer src="js/i18n.js?v=9"></script>
+<script defer src="js/language-selector.js?v=9"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script src="supabase/site_config.js"></script>
+<script src="supabase/auth.js"></script>
+<script>
+(function () {
+  'use strict';
+  var $ = function (id) { return document.getElementById(id); };
+  var Auth = window.SnakeMeniaAuth;
+
+  function show(el, on) { if (el) el.hidden = !on; }
+  function err(id, msg) { var e = $(id); if (!e) return; e.textContent = msg || ''; e.hidden = !msg; }
+  function toast(msg) { var t = $('toast'); if (!t) return; t.textContent = msg; t.hidden = false; t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); t.hidden = true; }, 2600); }
+
+  // Tabs (shared by dialog + page markup)
+  function setTab(name) {
+    document.querySelectorAll('[data-auth-tab]').forEach(function (b) {
+      var on = b.dataset.authTab === name;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-selected', String(on));
+    });
+    show($('authSigninForm'), name === 'signin');
+    show($('authSignupForm'), name === 'signup');
+    show($('authForgotForm'), name === 'forgot');
+    show($('authCheckEmail'), false);
+  }
+  document.querySelectorAll('[data-auth-tab]').forEach(function (b) {
+    b.addEventListener('click', function () { setTab(b.dataset.authTab); });
+  });
+  document.querySelectorAll('[data-show-pw]').forEach(function (b) {
+    b.addEventListener('click', function () {
+      var inp = $(b.dataset.showPw);
+      if (!inp) return;
+      inp.type = inp.type === 'password' ? 'text' : 'password';
+      b.textContent = inp.type === 'password' ? 'Show' : 'Hide';
+    });
+  });
+
+  // Recovery / verification links arrive as a URL hash: #access_token=...&type=recovery
+  // (or type=signup / type=email for verification). Consume the hash so the
+  // tokens never linger in the address bar or browser history.
+  function hashParams() {
+    var h = (location.hash || '').replace(/^#/, '');
+    var out = {};
+    h.split('&').forEach(function (pair) {
+      var kv = pair.split('=');
+      if (kv[0]) out[decodeURIComponent(kv[0])] = decodeURIComponent(kv[1] || '');
+    });
+    var q = new URLSearchParams(location.search);
+    if (!out.type && q.get('type')) out.type = q.get('type');
+    return out;
+  }
+  function clearAuthHash() {
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  }
+
+  async function init() {
+    var menuBtn = $('menuToggle');
+    if (menuBtn) menuBtn.addEventListener('click', function () {
+      var nav = $('mainNav'); var open = nav.classList.toggle('open');
+      menuBtn.setAttribute('aria-expanded', String(open));
+      menuBtn.textContent = open ? '×' : '☰';
+    });
+
+    if (!Auth || !Auth.isConfigured()) {
+      show($('unconfiguredState'), true);
+      show($('authCard'), false);
+      return;
+    }
+
+    var params = hashParams();
+    var isRecovery = params.type === 'recovery' && params.access_token;
+    var isVerification = (params.type === 'signup' || params.type === 'email' || params.type === 'invite') && params.access_token;
+
+    // Restore the session first — supabase-js reads the tokens from the URL
+    // (detectSessionInUrl) when the client is created.
+    var restored = await Auth.restoreSession();
+
+    if (isRecovery) {
+      show($('authCard'), false);
+      show($('recoveryState'), true);
+      clearAuthHash();
+      $('recoveryForm').addEventListener('submit', async function (e) {
+        e.preventDefault();
+        var p1 = $('recoveryPassword').value, p2 = $('recoveryPassword2').value;
+        if (p1.length < 8) { err('recoveryError', 'Password must be at least 8 characters.'); return; }
+        if (p1 !== p2) { err('recoveryError', 'The two passwords do not match.'); return; }
+        err('recoveryError', '');
+        try {
+          var res = await Auth.updatePassword(p1);
+          if (res.error) { err('recoveryError', res.error.message || 'Could not update the password. The link may have expired — request a new one.'); return; }
+          show($('recoveryOk'), true);
+          setTimeout(function () { location.href = 'index.html'; }, 2000);
+        } catch (ex) { err('recoveryError', (ex && ex.message) || 'Could not update the password.'); }
+      });
+      return;
+    }
+
+    if (isVerification) {
+      clearAuthHash();
+      if (restored.session) {
+        show($('authCard'), false);
+        show($('verifiedState'), true);
+        setTimeout(function () { location.href = 'index.html'; }, 2500);
+      } else {
+        show($('authCard'), true);
+        err('authSigninError', 'That verification link did not sign you in — it may have expired. Sign in below, or request a new link.');
+      }
+      return;
+    }
+
+    clearAuthHash();
+    if (restored.session) {
+      show($('authCard'), false);
+      show($('signedInState'), true);
+      $('signedInText').textContent = 'Signed in as ' + (restored.session.user.email || 'member') + '.';
+      $('authPageSignOut').addEventListener('click', async function () {
+        await Auth.signOut();
+        location.reload();
+      });
+      return;
+    }
+    if (restored.expired) {
+      err('authSigninError', 'Your session expired. Please sign in again.');
+    }
+
+    // Normal forms
+    $('authSigninForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var email = $('authSigninEmail').value.trim();
+      var pw = $('authSigninPassword').value;
+      if (!email || pw.length < 8) { err('authSigninError', 'Enter your email and a password of at least 8 characters.'); return; }
+      err('authSigninError', '');
+      try {
+        var res = await Auth.signIn(email, pw);
+        if (res.error) { err('authSigninError', res.error.message || 'Sign-in failed.'); return; }
+        toast('Signed in — welcome back!');
+        setTimeout(function () { location.href = 'index.html'; }, 600);
+      } catch (ex) { err('authSigninError', (ex && ex.message) || 'Sign-in failed.'); }
+    });
+    $('authSignupForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var name = $('authSignupName').value.trim();
+      var email = $('authSignupEmail').value.trim();
+      var pw = $('authSignupPassword').value;
+      if (!email || pw.length < 8) { err('authSignupError', 'Enter an email and a password of at least 8 characters.'); return; }
+      err('authSignupError', '');
+      try {
+        var res = await Auth.signUp(email, pw, name);
+        if (res.error) { err('authSignupError', res.error.message || 'Could not create the account.'); return; }
+        show($('authSignupForm'), false);
+        show($('authCheckEmail'), true);
+        $('authCheckEmailText').textContent = 'Check your email — we sent a verification link to ' + email + '. Open it to finish creating your account.';
+      } catch (ex) { err('authSignupError', (ex && ex.message) || 'Could not create the account.'); }
+    });
+    $('authForgotForm').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var email = $('authForgotEmail').value.trim();
+      if (!email) { err('authForgotError', 'Enter your email address.'); return; }
+      err('authForgotError', '');
+      try {
+        var res = await Auth.resetPassword(email);
+        if (res.error) { err('authForgotError', res.error.message || 'Could not send the reset link.'); return; }
+        show($('authForgotForm'), false);
+        show($('authCheckEmail'), true);
+        $('authCheckEmailText').textContent = 'If an account exists for ' + email + ', a password-reset link is on its way.';
+      } catch (ex) { err('authForgotError', (ex && ex.message) || 'Could not send the reset link.'); }
+    });
+    $('authGoogleBtn').addEventListener('click', async function () {
+      err('authGoogleError', '');
+      try {
+        var res = await Auth.signInWithGoogle();
+        if (res.error) err('authGoogleError', res.error.message || 'Google sign-in is not available. The Google provider may not be enabled in Supabase.');
+      } catch (ex) { err('authGoogleError', (ex && ex.message) || 'Google sign-in is not available.'); }
+    });
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();
+</script>
+</body>
+</html>

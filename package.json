@@ -1,0 +1,35 @@
+{
+  "description": "Snake Menia Premium — The Living Snake Encyclopedia. 326 species, quiz, atlas, PWA, Supabase backend prep.",
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "esbuild": "0.28.2",
+    "jsdom": "31.0.1",
+    "lighthouse": "13.6.0",
+    "playwright": "^1.65.1"
+  },
+  "engines": {
+    "node": ">=22.22.2"
+  },
+  "name": "snake-menia-premium",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/bundle.js && node scripts/build_dist.js",
+    "bundle": "node scripts/bundle.js",
+    "check": "node --check script.js && node --check data.js && node --check js/i18n.js && node --check js/language-selector.js && node --check supabase/auth.js && node --check supabase/sync.js && node --check supabase/storage.js && node --check dashboard.js && node --check community.js && node --check messages.js && node --check admin.js && node --check scripts/bundle.js && node --check scripts/build_dist.js && node --check scripts/lighthouse_local.js && node --check tests/bundle.test.js",
+    "lighthouse": "node scripts/lighthouse_local.js",
+    "test": "node tests/run-all.js",
+    "test:auth": "node tests/auth.test.js",
+    "test:data": "node tests/data.test.js",
+    "test:seo": "node tests/seo.test.js",
+    "test:phase1": "node tests/phase1.test.js",
+    "test:phase2": "node tests/phase2.test.js",
+    "test:phase8": "node tests/phase8.test.js",
+    "test:phase9": "node tests/phase9.test.js",
+    "test:pwa": "node tests/pwa.test.js",
+    "test:sync": "node tests/sync.test.js",
+    "test:storage": "node tests/storage.test.js",
+    "test:community": "node tests/community.test.js",
+    "test:e2e": "node tests/e2e/run.js"
+  },
+  "version": "8.0.0"
+}
