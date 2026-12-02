@@ -1,0 +1,1508 @@
+{
+  "generated": "2026-12-02",
+  "distributions": {
+    "aesculapian-snake": {
+      "scientific": "Zamenis longissimus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Zamenis&species=longissimus",
+      "distribution": "NW Spain, France, Italy, S Switzerland, Andorra, Germany (Taunus, Neckar river, Passau, Salzach-river, Berchtesgaden), SE Poland, S Austria (except Tirol and Vorarlberg), Czechoslovakia, Hungary, Romania, Bulgaria, N Turkey, Greece (incl. Corfu = Corfou), Croatia (including some Adriatic islands), Slovenia, Bosnia, Hercegovina, Montenegro, Macedonia, Serbia, S Slovakia, Albania, S Czech Republic, Republic of Georgia, NW Iran, S Russia: south to Kuban river, SW Ukraine, S Moldova, Azerbaijan Introduced to the United Kingdom (Wales) [fide arc-trust.org]",
+      "length": 557,
+      "checkedAt": "2026-12-02"
+    },
+    "african-rock-python": {
+      "scientific": "Python sebae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Python&species=sebae",
+      "distribution": "Senegal, Gambia, Mauritania, Guinea-Bissau, Guinea (Conakry), Sierra Leone, Liberia, Ivory Coast, Ghana, Togo, Benin, Burkina Faso, Nigeria, Cameroon, Central African Republic, Mali, Niger, Chad, Sudan (Jumhūriyyat), Republic of South Sudan (RSS), Ethiopia, Eritrea, Uganda, Kenya, Democratic Republic of the Congo (Zaire), Congo (Brazzaville), Gabon (BLANC & FRETEY 2000), Rwanda, Burundi, Tanzania, Angola, Somalia, Equatorial Guinea, Lesotho May have been introduced to Florida, USA.",
+      "length": 486,
+      "checkedAt": "2026-12-02"
+    },
+    "anchietas-cobra": {
+      "scientific": "Naja anchietae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Naja&species=anchietae",
+      "distribution": "S Angola, W Zambia, N Namibia, N Botswana, NW Zimbabwe, Malawi",
+      "length": 62,
+      "checkedAt": "2026-12-02"
+    },
+    "angolan-garter-snake": {
+      "scientific": "Elapsoidea semiannulata",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Elapsoidea&species=semiannulata",
+      "distribution": "Angola, Benin, Botswana, Burkina Faso, Cameroon, Central African Republic, Chad, Ghana, Ivory Coast (RÖDEL et al. 1999), Malawi, Mali, Mauritania, Gambia, Mozambique, N Namibia, Niger, Nigeria, Senegal, Gambia, Guinea (Conakry), Guinea-Bissau, Burkina Faso, S Sudan (Jumhūriyyat), Republic of South Sudan (RSS), Togo, W/C/S Democratic Republic of the Congo (Zaire), Congo (Brazzaville), Zambia, Zimbabwe moebiusi: N Angola, Zaire, Central African Republic, Chad, west to Senegal and S Mauritania, Mali, Guinea-Bissau, Guinea, Gambia, Sierra Leone, Ivory Coast, Upper Volta (Burkina Faso), Ghana, Togo, Benin, Nigeria, Gabon, Cameroon, Congo (fide BROADLEY in GOLAY et al. 1993);",
+      "length": 678,
+      "checkedAt": "2026-12-02"
+    },
+    "annulated-sea-snake": {
+      "scientific": "Hydrophis cyanocinctus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=cyanocinctus",
+      "distribution": "Indian Ocean (Persian Gulf, Iran, Pakistan, India (Kerala, Gujarat), Bangladesh, Myanmar (= Burma), Thailand, Malaysia, Philippines (Visayan Sea, Panay, Cebu etc.), Sri Lanka, South China sea (incl. Hainan, Fujian), East China Sea (incl. Taiwan), Coastal regions of Shandong and Liaoning (China), Vietnam, Coasts of Persian Gulf (Oman, United Arab Emirates, Qatar), east through South Asia Indonesia (Java, Aru Islands, Borneo), Papua New Guinea, Korea",
+      "length": 452,
+      "checkedAt": "2026-12-02"
+    },
+    "arabian-cobra": {
+      "scientific": "Naja arabica",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Naja&species=arabica",
+      "distribution": "Saudi Arabia, Yemen, Oman",
+      "length": 25,
+      "checkedAt": "2026-12-02"
+    },
+    "asp-viper": {
+      "scientific": "Vipera aspis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Vipera&species=aspis",
+      "distribution": "NE Spain, France, Switzerland, Germany, Italy, NW Yugoslavia: Slovenia aspis: France, NW Switzerland, SW Germany, Italy atra: W Switzerland, NW Italy, SE France;",
+      "length": 161,
+      "checkedAt": "2026-12-02"
+    },
+    "ball-python": {
+      "scientific": "Python regius",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Python&species=regius",
+      "distribution": "Senegal, Gambia, Guinea-Bissau, Guinea (Conakry), Sierra Leone, Ivory Coast, Ghana, Liberia, Togo, Benin, SW Niger (near the border of Benin), Burkina Faso, Nigeria, Cameroon, Central African Republic, N Democratic Republic of the Congo (Zaire), Mali, Uganda, Republic of South Sudan (RSS) (Owen 1956)",
+      "length": 301,
+      "checkedAt": "2026-12-02"
+    },
+    "banded-flying-snake": {
+      "scientific": "Chrysopelea pelias",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Chrysopelea&species=pelias",
+      "distribution": "Penang Island, Pulau Tioman, Indonesia (Bangka, Java, Mentawai Archipelago, Nako, Natuna Archipelago, Nias, Riau Archipelago, Sumatra, Borneo); Brunei Darussalam; Malaysia (Malaya and East Malaysia); Myanmar (Burma) Singapore; Thailand",
+      "length": 235,
+      "checkedAt": "2026-12-02"
+    },
+    "banded-krait": {
+      "scientific": "Bungarus fasciatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bungarus&species=fasciatus",
+      "distribution": "Bangladesh, Brunei Darussalam; Burma (Myanmar), Cambodia, S China (incl. Hong Kong, Hainan, Fujian), NE India (Meghalaya, Assam, West Bengal, Bihar, Orissa = Odisha, Uttar Pradesh, Maharashtra, Haryana, Madhya Pradesh, Arunachal Pradesh (Chessa – Papum Pare district) [A. Captain, pers. Comm.], Andhra Pradesh, Tripura, Mizoram, Telangana), Bhutan, Nepal, Indonesia (Sumatra, Java, Borneo, Bali) Laos, Macau; Malaysia (Malaya and East Malaysia); Singapore; Thailand, Vietnam (Hoa Binh, Yen Bai etc.)",
+      "length": 499,
+      "checkedAt": "2026-12-02"
+    },
+    "banded-kukri-snake": {
+      "scientific": "Oligodon fasciolatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=fasciolatus",
+      "distribution": "SE Myanmar, Thailand, Cambodia, Laos, Vietnam, China (Yunnan)",
+      "length": 61,
+      "checkedAt": "2026-12-02"
+    },
+    "barred-grass-snake": {
+      "scientific": "Natrix helvetica",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Natrix&species=helvetica",
+      "distribution": "England (UK), Netherlands, Luxembourg, W/S Germany, France, Switzerland, Austria, Liechtenstein, Belgium, Italy, N Spain cetti: Italy (Sardinia);",
+      "length": 145,
+      "checkedAt": "2026-12-02"
+    },
+    "barred-tree-snake": {
+      "scientific": "Boiga forsteni",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Boiga&species=forsteni",
+      "distribution": "Nepal, Sri Lanka, India (Sikkim, West Bengal, Maharashtra, Gujarat, Kerala, Uttar Pradesh to Bihar, Madhya Pradesh, Orissa = Odisha, Andhra Pradesh, Tamil Nadu, S Rajasthan, Uttarakhand, Jharkhand, Telangana, Himachal Pradesh)",
+      "length": 226,
+      "checkedAt": "2026-12-02"
+    },
+    "beaked-sea-snake": {
+      "scientific": "Hydrophis schistosus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=schistosus",
+      "distribution": "Arabian/Persian Gulf (Oman, United Arab Emirates [UAE], Iran, etc.) south of the Seychelles SE Asian Sea: Pakistan, India (Kerala, Gujarat), Sri Lanka, Bangladesh, Myanmar (= Burma), Thailand, Vietnam, Malaysia (Borneo: incl. Sabah, Sarawak), Singapore, Australia (Northern Territory, Queensland), New Guinea",
+      "length": 308,
+      "checkedAt": "2026-12-02"
+    },
+    "berg-adder": {
+      "scientific": "Bitis atropos",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bitis&species=atropos",
+      "distribution": "Republic of South Africa, Eswatini (Swaziland), Lesotho, E Zimbabwe, C Mozambique",
+      "length": 81,
+      "checkedAt": "2026-12-02"
+    },
+    "black-headed-sea-snake": {
+      "scientific": "Hydrophis atriceps",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=atriceps",
+      "distribution": "Thailand, Vietnam, Philippines, Indonesia (Borneo), Australia (Northern Territory, Western Australia?), Papua New Guinea",
+      "length": 120,
+      "checkedAt": "2026-12-02"
+    },
+    "black-mamba": {
+      "scientific": "Dendroaspis polylepis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dendroaspis&species=polylepis",
+      "distribution": "Angola, Botswana, Burkina Faso, Central African Republic, Eritrea, Senegal, Guinea (Conakry), Guinea-Bissau, Cameroon (Adamaoua [HR 35: 191]), Ethiopia, Ivory Coast, Kenya, Malawi, Mozambique, Namibia, Republic of South Africa (Eastern Cape etc.), Somalia, Eswatini (Swaziland), Tanzania, Uganda, N/S Democratic Republic of the Congo (Zaire), Zambia, Zimbabwe, Republic of South Sudan (RSS), Sudan (Jumhūriyyat) antinori: Somalia, Ethiopia, NE Uganda, N Kenya;",
+      "length": 460,
+      "checkedAt": "2026-12-02"
+    },
+    "black-speckled-palm-pit-viper": {
+      "scientific": "Bothriechis nigroviridis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothriechis&species=nigroviridis",
+      "distribution": "Costa Rica, W Panama elevation up to 3000 m.",
+      "length": 44,
+      "checkedAt": "2026-12-02"
+    },
+    "blood-python": {
+      "scientific": "Python brongersmai",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Python&species=brongersmai",
+      "distribution": "Sumatra, Thailand (Grossmann & Tillack 2001), Vietnam, W Malaysia",
+      "length": 65,
+      "checkedAt": "2026-12-02"
+    },
+    "blue-lipped-sea-krait": {
+      "scientific": "Laticauda laticaudata",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Laticauda&species=laticaudata",
+      "distribution": "Indian Ocean: E India (incl Nicobar islands, Andaman Islands), Bangladesh, Sri Lanka, Myanmar (= Burma), Thailand, Indonesia (Borneo), Philippines: Cebu) China (Fujian), Taiwan, Bay of Bengal coasts of Malaysian Peninsula and Indoaustralian Archiipelago to Papua New Guinea, Japan, South Korea, Pacific Ocean, Polynesia, Melanesia, Solomon Islands [McCoy 2000], New Caledonia, Vanuatu, Fiji Australia (Queensland) affinis: India;",
+      "length": 429,
+      "checkedAt": "2026-12-02"
+    },
+    "brahminy-blind-snake": {
+      "scientific": "Indotyphlops braminus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Indotyphlops&species=braminus",
+      "distribution": "Africa: Egypt [HR 30: 236; HR 32: 11], Libya, Zanzibar, Tanzania, Mozambique, Republic of South Africa, Somalia, Cameroon, Benin, Ivory Coast, Senegal, Mauritania, Gabon, Central African Republic, Democratic Republic of the Congo (Trape 2019), Madagascar, Comoro Islands (Mayotte, Mohéli, Anjouan), Nossi Be = Nosy Bé, Mascarenes, Seychelles, Mauritius, Reunion, Rodrigues, Madeira (J. Jesus, pers. comm. 13 Dec 2012), Equatorial Guinea (incl. Annobon Island) Middle East: Saudi Arabia (introduced), Oman (introduced), United Arab Emirates (UAE), Kuwait, Iran, Iraq. Asia: Vietnam, Laos, Thailand [HR 32: 279], Myanmar (= Burma), Cambodia, Malaysia (Pulau Tioman, Johor: Pulau Sibu, Pulau Besar etc.), Indonesia (Borneo, Sulawesi, Komodo, Sumatra, Java, Bali), Solomon Islands [McCoy 2000], Timor-Leste, S China (Hainan, Hunan, Guangdong: Nan Ao Island, Hong Kong, Sichuan/Chongqing, Fujian, Yunnan), Taiwan (incl. Lanyu), Japan (Ryukyu islands, incl. Senkaku), India (Assam, Tripura, Sikkim, Meghalaya, Madhya Pradesh, Himachal Pradesh, Odisha, Jammu and Kashmir, Kerala, Maharashtra, Telangana, Arunachal Pradesh [A. Captain, pers. Comm.], Punjab [Dino Aulakh, pers. comm.], Gujarat, Tamil Nadu, Mizoram), Andaman Islands, Nicobar Islands, Sri Lanka, Pakistan, Nepal, Bhutan, Philippines (Palawan: Calamian Islands, Panay, Luzon, Cebu, Camiguin Sur, etc.), New Guinea, Nauru, Palau, Singapore, Bangladesh Australia and Oceania: (Cook Islands, CKI, North Territory), New Caledonia, Toga Island, Vanuatu, Fiji, Micronesia, Guam (G. Rodda, pers. comm., 13 March 2016), French Polynesia (Tahiti Island, Society Archipelago) Europe: Portugal (Madeira Island), Spain (Canary Islands: Tenerife, Lanzarote, Gran Canaria, Fuerteventura, La Gomera), Italy Americas: Mexico (introduced to Sinaloa, Querétaro, Coahuila, Michoacán, Aguascalientes [HR 32: 279], Jalisco, Baja California Sur, Morelos, Tamaulipas, Chiapas, Oaxaca, Hidalgo, Guanajuato, Nuevo León, Chihuahua, Veracruz, Zacatecas, Quintana Roo: Cozumel Island, Yucatán, Campeche, Nayarit, Puebla, Guerrero, Sonora, Durango), Guatemala (introduced), Belize ? (P. Stafford, pers. comm.), Honduras, Nicaragua, Ecuador Introduced to Costa Rica (Sasa et al. 2025) USA (introduced to Florida and Hawaii), Introduced to California fide Hansen & Shedd 2024. Introduced to the West Indies [HR 28: 210], Grand Cayman Islands [HR 34: 265], St. Martin, St. Barthélmy (BREUIL 2002), St. Kitts Elevation 0-2000 m, Guadeloupe (La Désirade), Introduced to Barbados. Caribbean: Introduced to Cuba, Saba (Dutch Caribbean), Bahamas (Abaco Island), Montserrat",
+      "length": 2593,
+      "checkedAt": "2026-12-02"
+    },
+    "brahminy-worm-snake": {
+      "scientific": "Indotyphlops albiceps",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Indotyphlops&species=albiceps",
+      "distribution": "Myanmar (= Burma), S Thailand, W Malaysia, China (Hong Kong), Laos, Bangladesh",
+      "length": 78,
+      "checkedAt": "2026-12-02"
+    },
+    "brown-spotted-pit-viper": {
+      "scientific": "Protobothrops mucrosquamatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Protobothrops&species=mucrosquamatus",
+      "distribution": "India (Assam; Mizoram, Arunachal Pradesh (Itanagar – Papum Pare district) [A. Captain, pers. Comm.], Mizoram, Nagaland and other regions), Myanmar (= Burma), N/C Vietnam (Hoa Binh), Laos, Thailand (Nan), S China (from Yunnan north to Gansu in the west, east to Zhejiang; Fukien, Kwangsi, Kwangtun, Sichuan, Hainan, Fujian), Taiwan Introduced to Japan (with stable populations on Okinawa, fide Ibuki Fukuyama, pers. comm., 8 Sep 2023)",
+      "length": 433,
+      "checkedAt": "2026-12-02"
+    },
+    "brown-tree-snake": {
+      "scientific": "Boiga irregularis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Boiga&species=irregularis",
+      "distribution": "Papua New Guinea, Australia (New South Wales, Northern Territory, Queensland, Western Australia), Guam (introduced), Solomon Islands [McCoy 2000], Caroline Islands (Pohnpei, Chuuk)",
+      "length": 180,
+      "checkedAt": "2026-12-02"
+    },
+    "brown-vine-snake": {
+      "scientific": "Ahaetulla pulverulenta",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ahaetulla&species=pulverulenta",
+      "distribution": "Sri Lanka Type locality: Sri Lanka &nbsp;",
+      "length": 41,
+      "checkedAt": "2026-12-02"
+    },
+    "burmese-python": {
+      "scientific": "Python bivittatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Python&species=bivittatus",
+      "distribution": "SE Nepal, India (Assam, Tripura, Sikkim, Meghalaya, Mizoram, Arunachal Pradesh [A. Captain, pers. Comm.], Uttar Pradesh, Nagaland), S Bhutan, Bangladesh, Myanmar, Thailand, Laos, Cambodia, Vietnam (Hoa Binh), S China (S Yunnan east to Fujian, incl. Hainan and Hong Kong; Sichuan, Guangxi, Guangdong), Indonesia (Java, Bali, Sulawesi). Introduced to Florida (USA) progschai: Sulawesi;",
+      "length": 383,
+      "checkedAt": "2026-12-02"
+    },
+    "cantil": {
+      "scientific": "Agkistrodon bilineatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Agkistrodon&species=bilineatus",
+      "distribution": "Mexico (S Sonora, Sinaloa, Nayarit, Jalisco, Morelos, Colima, Michoacan, Guerrero, Oaxaca, Chiapas, Puebla, Chihuahua), Guatemala, El Salvador, W Honduras",
+      "length": 154,
+      "checkedAt": "2026-12-02"
+    },
+    "cape-cobra": {
+      "scientific": "Naja nivea",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Naja&species=nivea",
+      "distribution": "C/S Namibia, SW Botswana, W Republic of South Africa, Lesotho",
+      "length": 61,
+      "checkedAt": "2026-12-02"
+    },
+    "caucasus-viper": {
+      "scientific": "Vipera kaznakovi",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Vipera&species=kaznakovi",
+      "distribution": "S Russia, W Republic of Georgia, NE Turkey. Elevation up to 3000 m.",
+      "length": 67,
+      "checkedAt": "2026-12-02"
+    },
+    "central-american-tree-boa": {
+      "scientific": "Corallus ruschenbergerii",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Corallus&species=ruschenbergerii",
+      "distribution": "SW Costa Rica, Panama (including Isla del Rey, Isla Contadora, Isla de Cébaco, Isla Suscantupu), Colombia (east of the Andes and north of the cordilleras Central and Oriental), N Venezuela (north of the Cordillera de Mérida and in the drainage of the Río Orinoco, north and west of the Guiana Shield, east to the Orinoco delta, Trujilllo [HR 35: 190]; Cojedes, Isla Margarita; Trinidad, Tobago)",
+      "length": 394,
+      "checkedAt": "2026-12-02"
+    },
+    "central-asian-pit-viper": {
+      "scientific": "Gloydius intermedius",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gloydius&species=intermedius",
+      "distribution": "N China (incl. Liaoning, Jilin, Heilongjiang), E Russia, North Korea, South Korea",
+      "length": 81,
+      "checkedAt": "2026-12-02"
+    },
+    "checkered-keelback": {
+      "scientific": "Fowlea piscator",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Fowlea&species=piscator",
+      "distribution": "Afghanistan, Pakistan,Sri Lanka, India (Sikkim, Tamil Nadu, Madhya Pradesh, Himachal Pradesh, Jammu and Kashmir, Maharashtra, Kerala, Arunachal Pradesh [A. Captain, pers. comm.], Assam (Guwahati), West Bengal( Kolkata, 24 Pargana, Medinipur), Goa, Uttar Pradesh (Varanasi ), Meghalaya (Khasi Hills, Garo Hills), Orissa = Odisha (Baripada, Balasore) Manipur (Domba) [J. Purkayastha, pers. comm.], Punjab [Dino Aulakh, pers. comm.], Gujarat, Tripura, Mizoram, Telangana, Nagaland), Bangladesh; Bhutan, Nepal (elevation below 700 m), Myanmar(Burma), Thailand, Laos [HR 30: 175], Vietnam,West Malaysia, China (Chekiang, Jiangxi, Fujian, Guangdong, Nan Ao Island, Hainan, Guangxi, Yunnan)",
+      "length": 683,
+      "checkedAt": "2026-12-02"
+    },
+    "chinese-cobra": {
+      "scientific": "Naja atra",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Naja&species=atra",
+      "distribution": "China (S of the Yangtze River: Zhejiang, Fujian, Southern Anhui, Jiangxi, Hunan, Western Hubei, Guizhou, Guangdong, Guangxi, Hainan, Taiwan), N Vietnam",
+      "length": 151,
+      "checkedAt": "2026-12-02"
+    },
+    "chinese-green-tree-viper": {
+      "scientific": "Trimeresurus stejnegeri",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=stejnegeri",
+      "distribution": "S China (from Yunnan north SE Gansu and east to Jiangsu; Jilin; Kwangsi, Kwangung, Hainan, Fukien, Chekiang), Taiwan (incl. Lanyu), India (Darjeeling, Sikkim, Assam), Myanmar (= Burma) (?? - see comment), Vietnam, Laos chenbihuii: Hainan.",
+      "length": 238,
+      "checkedAt": "2026-12-02"
+    },
+    "common-blind-snake": {
+      "scientific": "Typhlops vermicularis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Typhlops&species=vermicularis",
+      "distribution": null,
+      "length": 0,
+      "checkedAt": "2026-12-02"
+    },
+    "common-boa": {
+      "scientific": "Boa imperator",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Boa&species=imperator",
+      "distribution": "Mexico (Yucatan, Quintana Roo, Chiapas, Oaxaca, Sinaloa, Chihuahua [HR 32: 277], Michoacan, Tamaulipas, San Luis Potosí, Guerrero, Querétaro, Veracruz, Guanajuato), San Andres Island (Colombia), Panama, Nicaragua, Honduras, Belize, Ecuador, Guatemala, El Salvador, Costa Rica, Kolumbien imperator:",
+      "length": 298,
+      "checkedAt": "2026-12-02"
+    },
+    "common-cat-snake": {
+      "scientific": "Boiga trigonata",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Boiga&species=trigonata",
+      "distribution": "Sri Lanka, India (Meghalaya, Gujarat, Sikkim, Maharashtra, Kerala, West Bengal, Punjab [Dino Aulakh, pers. comm.], Himachal Pradesh, Jammu and Kashmir, Tamil Nadu, Telangana, Odisha), Pakistan, Nepal, Bangladesh, Afghanistan (LEVITON 1959: 461), S Turkmenistan, S Uzbekistan, SE Tajikistan, Iran melanocephala: Pakistan, Afghanistan, Iran;",
+      "length": 339,
+      "checkedAt": "2026-12-02"
+    },
+    "common-european-adder": {
+      "scientific": "Vipera berus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Vipera&species=berus",
+      "distribution": "Norway, Sweden, Finland, France, Denmark, Germany, Austria, Switzerland, Liechtenstein, N Italy, Belgium, Netherlands, England (UK), Poland, Czech Republic (formerly Czechoslovakia), Hungary, Romania, Belarus, Bulgaria, Albania, Slovakia, Croatia, Slovenia, Macedonia, Bosnia-Hercegovina, Monte Negro, Macedonia, Serbia, Estonia, Latvia, Lithuania, Russia, Ukraine, Mongolia, Kazakhstan, North Korea, NW China (N Xinjiang, Jilin) barani: NW Turkey;",
+      "length": 448,
+      "checkedAt": "2026-12-02"
+    },
+    "common-kukri-snake": {
+      "scientific": "Oligodon arnensis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=arnensis",
+      "distribution": "Sri Lanka, India (Kerala, Tamil Nadu, Karnataka, Telangana, Punjab, Gujarat), Bangladesh",
+      "length": 88,
+      "checkedAt": "2026-12-02"
+    },
+    "common-lancehead": {
+      "scientific": "Bothrops atrox",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothrops&species=atrox",
+      "distribution": "Guyana, Suriname, French Guiana, Venezuela, Brazil (Pará, Acre, Roraima, Amazonas etc.), Colombia, E Ecuador, NE/E Peru, N Bolivia (Beni), Trinidad",
+      "length": 147,
+      "checkedAt": "2026-12-02"
+    },
+    "common-mock-viper": {
+      "scientific": "Psammodynastes pictus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Psammodynastes&species=pictus",
+      "distribution": "Indonesia (Kalimantan/Borneo, Riau Archipelago, Simeulue, Sumatra, W Java); Brunei Darussalam; Pulau Bangka, Pulau Belitung, Malaysia (Malaya and East Malaysia); Singapore",
+      "length": 171,
+      "checkedAt": "2026-12-02"
+    },
+    "common-sand-boa": {
+      "scientific": "Eryx conicus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eryx&species=conicus",
+      "distribution": "S Pakistan, Nepal, India (Himachal Pradesh, Jammu and Kashmir, Kerala, Uttar Pradesh, Karnataka, Madhya Pradesh, Andhra Pradesh, Tamil Nadu, Telangana, Maharashtra [A. Captain, pers. Comm.], Punjab [Dino Aulakh, pers. comm.], Gujarat, Odisha), Bangladesh, Sri Lanka",
+      "length": 265,
+      "checkedAt": "2026-12-02"
+    },
+    "common-slug-snake": {
+      "scientific": "Pareas carinatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pareas&species=carinatus",
+      "distribution": "Indonesia (Java, Lombok, Sumatra, Bali [M. Auliya, pers. comm.], Borneo), Malaysia (Malaya and East Malaysia) Burma (Myanmar), Thailand, Vietnam, Laos , Cambodia, China (Yunnan) tenasserimicus: Thailand;",
+      "length": 203,
+      "checkedAt": "2026-12-02"
+    },
+    "common-vine-snake": {
+      "scientific": "Thelotornis capensis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Thelotornis&species=capensis",
+      "distribution": "NE Republic of South Africa (Eastern Cape), Eswatini (Swaziland), S Mozambique, Malawi",
+      "length": 86,
+      "checkedAt": "2026-12-02"
+    },
+    "common-wolf-snake": {
+      "scientific": "Lycodon aulicus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycodon&species=aulicus",
+      "distribution": "India (Sikkim, Nagaland, Manipur, Meghalaya, Assam, Arunachal Pradesh, north to Himalyas and Assam; Himachal Pradesh, Jammu and Kashmir, Maharashtra [A. Captain, pers. comm.]; throughout India: Kerala, Tamil Nadu, Andhra Pradesh, Karnataka, Maharashtra, Madhya Pradesh, Orissa = Odisha, Telangana, Chhattisgarh, Gujarat, Uttar Pradesh, Bihar, Jharkand, Punjab [Dino Aulakh, pers. comm.], Tripura, Mizoram), Mascarene Islands, Pakistan, Nepal (Terai, Dolakha District, Kathmandu valley), Bhutan, Myanmar, and Sri Lanka (David & Vogel 1996), Bangladesh, China (Fujian, Yunnan)",
+      "length": 574,
+      "checkedAt": "2026-12-02"
+    },
+    "coral-shield-cobra": {
+      "scientific": "Aspidelaps lubricus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aspidelaps&species=lubricus",
+      "distribution": "Republic of South Africa (Cape Province), S Angola, Namibia lubricus: Cape Province, Orange Free State cowlesi: S Angola, N Namibia;",
+      "length": 132,
+      "checkedAt": "2026-12-02"
+    },
+    "dark-spotted-anaconda": {
+      "scientific": "Eunectes deschauenseei",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eunectes&species=deschauenseei",
+      "distribution": "NE Brazil (Marajo I; Pará: [HR 31: 255], Amapá), French Guiana",
+      "length": 62,
+      "checkedAt": "2026-12-02"
+    },
+    "desert-black-snake": {
+      "scientific": "Walterinnesia aegyptia",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Walterinnesia&species=aegyptia",
+      "distribution": "S Israel, Palestine (West Bank), NW Saudi Arabia, W Jordan, Egypt (Sinai), Iraq, Lebanon ?",
+      "length": 90,
+      "checkedAt": "2026-12-02"
+    },
+    "dice-snake": {
+      "scientific": "Natrix tessellata",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Natrix&species=tessellata",
+      "distribution": "Germany, S Switzerland, S France, E Austria, Croatia (including some adriatic islands, e.g. Krk), Slovenia, Bosnia and Hercegovina, Montenegro, Macedonia, Serbia, Italy, Czech Republic (formerly Czechoslovakia), Slovakia, Russia, Albania, Romania, Moldova, Bulgaria, Hungary, Turkey, Greece (incl. Crete, Lesbos, Samos, Corfu, Kithira, Serifos, Euböa, Tinos), Cyprus, Asia: Afghanistan (LEVITON 1959: 461), S Russia, Ukraine, Armenia, Georgia, Azerbaijan, Kazakhstan, Turkmenistan, Tajikistan, Uzbekistan, Kyrgyzstan, Pakistan, NW China (Xinjiang) Near East: Iraq, Iran, Syria, Jordan, Israel, Palestine (West Bank), Africa: NE Egypt",
+      "length": 633,
+      "checkedAt": "2026-12-02"
+    },
+    "dog-faced-water-snake": {
+      "scientific": "Cerberus rynchops",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cerberus&species=rynchops",
+      "distribution": "coastal areas of India (Gujarat, Maharashtra, Kerala, Tamil Nadu, Telangana, Assam, Andaman islands, Nicobar islands etc.), Bangladesh, Myanmar, Thailand, NW Malaysia, Timor-Leste",
+      "length": 179,
+      "checkedAt": "2026-12-02"
+    },
+    "dog-toothed-cat-snake": {
+      "scientific": "Boiga cynodon",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Boiga&species=cynodon",
+      "distribution": "Indonesia (Bali, Bangka, Belitung, Borneo, Flores, Java, Kalimantan, Mentawai Archipelago, Nias, Riau Archipelago, Sumatra, Sumbawa, Komodo); Malaysia (Malaya and East Malaysia); Pulau Tioman, Philippines (Basilan, Culion, Dinagat, Leyte, Luzon, Mindanao, Palawan, Polillo, Sibutu, Panay); Sulu Archipelago, Singapore, Myanmar (= Burma), Thailand, Cambodia, Laos",
+      "length": 362,
+      "checkedAt": "2026-12-02"
+    },
+    "dubois-sea-snake": {
+      "scientific": "Aipysurus duboisii",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aipysurus&species=duboisii",
+      "distribution": "Australia (Northern Territory, Queensland, New South Wales, Western Australia), Timor Sea (Indonesia), New Caledonia, Loyalty Islands, Lifou (= Lifu), S Papua New Guinea",
+      "length": 169,
+      "checkedAt": "2026-12-02"
+    },
+    "eastern-brown-snake": {
+      "scientific": "Pseudonaja textilis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudonaja&species=textilis",
+      "distribution": "Australia (New South Wales, Northern Territory, Queensland, South Australia, Victoria, Western Australia), Papua New Guinea",
+      "length": 123,
+      "checkedAt": "2026-12-02"
+    },
+    "eastern-green-mamba": {
+      "scientific": "Dendroaspis angusticeps",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dendroaspis&species=angusticeps",
+      "distribution": "Kenya, Tanzania, Mozambique, Malawi, E Zimbabwe, Republic of South Africa (Natal), Democratic Republic of the Congo (Zaire) [CHIFUNDERA 1990]",
+      "length": 141,
+      "checkedAt": "2026-12-02"
+    },
+    "eastern-russells-viper": {
+      "scientific": "Daboia siamensis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Daboia&species=siamensis",
+      "distribution": "China (Kwantung, Fujian), Myanmar (= Burma), Indonesia (E Java, Komodo, Flores, Lomblen, Endeh), Thailand, Taiwan, Cambodia",
+      "length": 123,
+      "checkedAt": "2026-12-02"
+    },
+    "egg-eating-snake": {
+      "scientific": "Dasypeltis medici",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dasypeltis&species=medici",
+      "distribution": "S Kenya, Tanzania, N/C Mozambique, Malawi, NE Zimbabwe, Somalia, Zambia, NE Republic of South Africa (Kwazulu-Natal) lamuensis: coastal Somalia, south through Kenya to NE Tanzania at Mount Kilimanjaro and Moshi;",
+      "length": 211,
+      "checkedAt": "2026-12-02"
+    },
+    "egyptian-cobra": {
+      "scientific": "Naja haje",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Naja&species=haje",
+      "distribution": "Algeria, Burkina Faso, Cameroon, Central African Republic ?, N Democratic Republic of the Congo (Zaire), Chad, Egypt (?), Eritrea, Ethiopia, Guinea-Bissau (?), Guinea (Conakry), Kenya, Libya, Mali, Western Sahara, Mauritania ?, Morocco, Niger, Nigeria, Senegal, Somalia, Sudan (Jumhūriyyat), Republic of South Sudan (RSS), Tanzania, Uganda, Zimbabwe haje: S Morocco east to Egypt, south to C Tanzania (Shinyaga and Kilosa) and west through the Sahel to Senegal; Central African Republic, Djibouti legionis: Morocco, Western Sahara, W Algeria",
+      "length": 541,
+      "checkedAt": "2026-12-02"
+    },
+    "egyptian-saw-scaled-viper": {
+      "scientific": "Echis pyramidum",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Echis&species=pyramidum",
+      "distribution": "Kenya, Somalia, S Ethiopia, Tunisia, Libya, Algeria, Egypt, Djibouti, Eritrea, Uganda, Sudan (Jumhūriyyat), Republic of South Sudan (RSS), Central African Republic, Saudi Arabia (incl. Farasan Islands), Yemen pyramidum: S/W-Arabian peninsula, Egypt, Somalia, Ethiopia, Sudan (Jumhūriyyat), Republic of South Sudan (RSS), Libya, Tunisia;",
+      "length": 336,
+      "checkedAt": "2026-12-02"
+    },
+    "elegant-sea-snake": {
+      "scientific": "Hydrophis elegans",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=elegans",
+      "distribution": "Australia (New South Wales, Northern Territory, Queensland, Western Australia), Papua New Guinea, Philippines (Panay etc.)",
+      "length": 122,
+      "checkedAt": "2026-12-02"
+    },
+    "emerald-tree-boa": {
+      "scientific": "Corallus caninus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Corallus&species=caninus",
+      "distribution": "Guyana, Suriname, French Guiana, E/S Venezuela (Bolívar, Amazonas), NE Brazil (north of the Rio Amazonas and north and east of the Rio Negro: Amapá, Pará, Roraima, Amazonas); elevation 0-200 m.",
+      "length": 193,
+      "checkedAt": "2026-12-02"
+    },
+    "equatorial-spitting-cobra": {
+      "scientific": "Naja sumatrana",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Naja&species=sumatrana",
+      "distribution": "Malaysia (Peninsula, East Malaysia, Pulau Pangkor, Pulau Tioman), Thailand, Myanmar, Singapore, Indonesia (Sumatra, Borneo, Bangka, Belitung), Philippines (Palawan: Calamian Islands etc.)",
+      "length": 187,
+      "checkedAt": "2026-12-02"
+    },
+    "eyelash-viper": {
+      "scientific": "Bothriechis schlegelii",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothriechis&species=schlegelii",
+      "distribution": "Colombia Type locality: Popayan, Colombia. &nbsp;",
+      "length": 49,
+      "checkedAt": "2026-12-02"
+    },
+    "false-water-cobra": {
+      "scientific": "Hydrodynastes gigas",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrodynastes&species=gigas",
+      "distribution": "French Guiana (along the coast), Suriname, S Brazil (Amazonas, Para, Amapa, Marajo Island, Rio Grande do Sul, Rio Grande do Norte, Paraná [HR 27: 216], Rondonia [HR 30: 54], Goias, Distrito Federal, Maranhão, Mato Grosso, Mato Grosso do Sul, Paraíba [HR 37: 497], Piauí, São Paulo, Tocantins, Minas Gerais), E Bolivia (Beni), Paraguay, N Argentina (Misiones, Corrientes, Entre Rios, Santa Fe, Chaco, Formosa), S Venezuela (VertNET TCWC 83027), Guyana (VertNET RBINS 528471), Peru ?",
+      "length": 481,
+      "checkedAt": "2026-12-02"
+    },
+    "feas-viper": {
+      "scientific": "Azemiops feae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Azemiops&species=feae",
+      "distribution": "N Myanmar (= Burma), N Vietnam S/C China (from W Yunnan and S Shaanxi east to Zhejiang, south to Guangxi; Kweichow, Sichuan, Fujien, Jiangxi, Guangdong, Guizhou), SE Tibet. Elevation 600-1500 m.",
+      "length": 194,
+      "checkedAt": "2026-12-02"
+    },
+    "fer-de-lance": {
+      "scientific": "Bothrops asper",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothrops&species=asper",
+      "distribution": "S Mexico (Campeche, Yucatan, Quintana Roo, Chiapas, Oaxaca, Veracruz, Puebla, Quéretaro, Hidalgo, San Luis Potosí, Hidalgo, Tamaulipas southwards), Guatemala, Honduras, Nicaragua, Costa Rica, Panama, Belize, Colombia (incl. Valle del Cauca), W Ecuador, Venezuela; elevation (Honduras): 880-1160 m, 0-1500 m (Colombia)",
+      "length": 317,
+      "checkedAt": "2026-12-02"
+    },
+    "flowerpot-snake": {
+      "scientific": "Indotyphlops pammeces",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Indotyphlops&species=pammeces",
+      "distribution": "S India, Pakistan ? Type locality: \"Madras\" [India].\" &nbsp;",
+      "length": 60,
+      "checkedAt": "2026-12-02"
+    },
+    "fork-marked-sand-snake": {
+      "scientific": "Psammophis leithii",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=leithii",
+      "distribution": "Pakistan, Afghanistan (LEVITON 1959: 461), western India (Himachal Pradesh, Gujarat, Rajasthan, Uttar Pradesh, Punjab, Jammu, Kashmir, Madhya Pradesh, Maharashtra, Andhra Pradesh)",
+      "length": 179,
+      "checkedAt": "2026-12-02"
+    },
+    "four-lined-snake": {
+      "scientific": "Elaphe quatuorlineata",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Elaphe&species=quatuorlineata",
+      "distribution": "coastal Croatia (including some adriatic islands), Serbia, Slovenia, Hercegovina, Montenegro, Macedonia, Albania, Greece (Paros, Skyros, Skopelos e Alonissos, Lefkada and Zakynthos, Kerkyra= Corfu = Corfou, Samothraki, Andros, Tinos, Kea), W Bulgaria, Italy: north to Tuscany and Umbria",
+      "length": 286,
+      "checkedAt": "2026-12-02"
+    },
+    "fox-snake": {
+      "scientific": "Pantherophis vulpinus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pantherophis&species=vulpinus",
+      "distribution": "USA (east of the Mississippi River: Wisconsin, Illinois, E Missouri, Indiana, Michigan, Ohio), SW Canada (S Ontario)",
+      "length": 116,
+      "checkedAt": "2026-12-02"
+    },
+    "godmans-pit-viper": {
+      "scientific": "Cerrophidion godmani",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cerrophidion&species=godmani",
+      "distribution": "SE Mexico (Chiapas, Oaxaca), Guatemala",
+      "length": 38,
+      "checkedAt": "2026-12-02"
+    },
+    "golden-flying-snake": {
+      "scientific": "Chrysopelea ornata",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Chrysopelea&species=ornata",
+      "distribution": "India (Assam, Sikkim, Meghalaya, Gujarat, Kerala, Bihar, West Bengal, Orissa = Odisha, Madhya Pradesh, Arunachal Pradesh [A. Captain, pers. comm.], Tamil Nadu, Tripura, Mizoram, Nagaland), Nepal, Sri Lanka, Bangladesh, Bhutan, Myanmar (= Burma), Thailand, West Malaysia (incl. Pulau Tioman, Tuba Island), Laos, Cambodia, Vietnam, China (Hainan, Yunnan, Fujian), Philippines",
+      "length": 373,
+      "checkedAt": "2026-12-02"
+    },
+    "grass-snake": {
+      "scientific": "Natrix natrix",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Natrix&species=natrix",
+      "distribution": "Norway, Sweden, Finland, France (Corsica), Belgium, Netherlands, Luxembourg, Germany, Poland, Czech Republic (formerly Czechoslovakia), Denmark, Austria, Switzerland, Italy, Hungary, Romania, Croatia (including some adriatic islands), Slovenia, Slovakia, Bosnia and Hercegovina, Montenegro, Macedonia, Serbia, Albania, Bulgaria, Greece (Limnos, Lesbos, Paros, Antiparos, Despotiko, Chios, Samos, Samothraki, Andros, Corfu, Milos: Kimolos, Karpathos), Cyprus, N Iran, Iraq, Syria, NW China (Xinjiang) Russia (incl. Siberia), Estonia, Latvia, Lithuania, Belarus, Moldova, Ukraine, Armenia, Republic of Georgia, Azerbaijan, Kazakhstan, Turkmenistan, Kyrgyzstan, NW Mongolia; elevations 0-3000 m. moreotica: Greece.",
+      "length": 711,
+      "checkedAt": "2026-12-02"
+    },
+    "great-lakes-bush-viper": {
+      "scientific": "Atheris nitschei",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atheris&species=nitschei",
+      "distribution": "Tanzania, Rwanda, Burundi, Uganda, E/S Democratic Republic of the Congo (Zaire), elevation 1500-3000 m.",
+      "length": 103,
+      "checkedAt": "2026-12-02"
+    },
+    "greater-black-krait": {
+      "scientific": "Bungarus niger",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bungarus&species=niger",
+      "distribution": "India (Tripura, Manipur, Meghalaya, Assam [Cachar district], Sikkim; Arunachal Pradesh (Miao - Changlang district, Itanagar – Papum Pare district) [A. Captain, pers. comm.], Uttarakhand, Mizoram, Nagaland), Nepal, Bangladesh, Bhutan.",
+      "length": 233,
+      "checkedAt": "2026-12-02"
+    },
+    "green-anaconda": {
+      "scientific": "Eunectes murinus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eunectes&species=murinus",
+      "distribution": "Venezuela, Colombia, Brazil (Goias, Roraima, Bahia, Sergipe, Ceara, Piauí etc.), Ecuador, E Paraguay, N Bolivia (Beni), NE Peru, Guyana, French Guiana, Trinidad",
+      "length": 161,
+      "checkedAt": "2026-12-02"
+    },
+    "green-vine-snake": {
+      "scientific": "Oxybelis fulgidus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oxybelis&species=fulgidus",
+      "distribution": "Mexico (Chiapas, Oaxaca, Campeche, Yucatan, Quintana Roo, Guerrero, Veracruz etc.), Guatemala, El Salvador, Honduras, Belize, Nicaragua, Costa Rica, Panama, Colombia, Venezuela (Zulia [HR 31: 57]), Tobago, Ecuador, Brazil (Roraima, Amazonas, Mato Grosso, Pará, Piaui, Goiás), Peru, Bolivia (Beni, La Paz, Pando), Guyana, Suriname, French Guiana",
+      "length": 344,
+      "checkedAt": "2026-12-02"
+    },
+    "hagens-pit-viper": {
+      "scientific": "Trimeresurus hageni",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=hageni",
+      "distribution": "Indonesia (Sumatra: Aceh, North Sumatra =Sumatera Utara, West Sumatra = Sumatera Barat, Bengkulu, South Sumatra = Sumatera Selatan; probably also in Jambi Province; Bangka Island; Simpang), Federation of Malaysia (West Malaysia: Kedah, Kelantan, Kuala Lumpur, Perak, Selangor, Johor, Negri Sembilan and Pahang), S Thailand (Phang-nga, Krabi, Surat Thani, Songkhla, Satun, Trang, Yala), Singapore ?",
+      "length": 397,
+      "checkedAt": "2026-12-02"
+    },
+    "hairy-bush-viper": {
+      "scientific": "Atheris hispida",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atheris&species=hispida",
+      "distribution": "N/E Democratic Republic of the Congo (Zaire), SW Uganda, W Kenya, NW Tanzania",
+      "length": 77,
+      "checkedAt": "2026-12-02"
+    },
+    "hardwicks-sea-snake": {
+      "scientific": "Hydrophis hardwickii",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=hardwickii",
+      "distribution": "Persian Gulf (United Arab Emirates, Iran) Indian Ocean (Pakistan ?, Sri Lanka, India) South China Sea north to the coasts of Fujian and Shandong Strait of Taiwan, Singapore, Indoaustralian Archipelago North coast of Australia (Northern Territory, Queensland, Western Australia) Philippines (Panay, Luzon etc.) Pacific Ocean (Myanmar (= Burma), Thailand, Vietnam, Indonesia, China, New Guinea) hardwickii: Myanmar, southeast coast of India and the Straits of Malacca, east to Australia and north to China, Philippines, Taiwan (fide LEVITON et al. 2003).",
+      "length": 552,
+      "checkedAt": "2026-12-02"
+    },
+    "horned-adder": {
+      "scientific": "Bitis caudalis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bitis&species=caudalis",
+      "distribution": "Namibia, SW Angola, Republic of South Africa, Zimbabwe, Botswana, S Zambia",
+      "length": 74,
+      "checkedAt": "2026-12-02"
+    },
+    "horned-viper": {
+      "scientific": "Cerastes cerastes",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cerastes&species=cerastes",
+      "distribution": "Egypt, Libya, Tunisia, Algeria, Morocco, Mauritania, Mali, Niger, Israel, Jordan, Sudan (Jumhūriyyat), Western Sahara, Chad karlhartli: Sinai peninsula, SE Egypt through Kordofan mutila: SW Algeria, adjacent Morocco. hoofieni: SW corner of Arabian Peninsula (endemic).",
+      "length": 268,
+      "checkedAt": "2026-12-02"
+    },
+    "hundred-pace-viper": {
+      "scientific": "Deinagkistrodon acutus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Deinagkistrodon&species=acutus",
+      "distribution": "C/S Taiwan, China (from Zhejiang and Fujian west to Guizhou and SE Sichuan; Hupeh, Hunan, Chekiang, Fukien, Kwangtung), N Vietnam (Yen Bai, Ha Giang, etc.), Laos ?",
+      "length": 163,
+      "checkedAt": "2026-12-02"
+    },
+    "indian-wolf-snake": {
+      "scientific": "Lycodon jara",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycodon&species=jara",
+      "distribution": "India (Tripura, Sikkim, Manipur, Meghalaya, Assam, Ganjam, Bihar, Arunachal Pradesh, Uttar Pradesh [S. Mukherjee, pers. comm., A. Captain, pers. comm.], Mizoram), Bangladesh, Nepal, Myanmar, Bhutan, China (Yunnan) odishii: India (Tripura, Sikkim, Manipur, Meghalaya, Odisha, West Bengal, Assam), Nepal;",
+      "length": 302,
+      "checkedAt": "2026-12-02"
+    },
+    "indochinese-spitting-cobra": {
+      "scientific": "Naja siamensis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Naja&species=siamensis",
+      "distribution": "Thailand, Cambodia, S Vietnam, Laos, Myanmar",
+      "length": 44,
+      "checkedAt": "2026-12-02"
+    },
+    "jararaca": {
+      "scientific": "Bothrops jararaca",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothrops&species=jararaca",
+      "distribution": "Brazil (S Bahia, Espirito Santo, Rio de Janeiro, Minas Gerais, Sao Paulo, Parana, Santa Catarina, Rio Grande do Sul, E Mato Grosso), NE Paraguay, Argentina (Misiones)",
+      "length": 166,
+      "checkedAt": "2026-12-02"
+    },
+    "jararacussu": {
+      "scientific": "Bothrops jararacussu",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothrops&species=jararacussu",
+      "distribution": "NE Argentina (Misiones), Paraguay, Brazil (from Minas Gerais southward; Espírito Santo, Rio Grande do Sul, Bahia)",
+      "length": 114,
+      "checkedAt": "2026-12-02"
+    },
+    "javan-file-snake": {
+      "scientific": "Acrochordus javanicus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Acrochordus&species=javanicus",
+      "distribution": "Indonesia (Borneo, Java, Kalimantan, Sumatra; exact range in eastern Indonesia unknown); Cambodia; Malaysia (Malaya and East Malaysia); Thailand; Vietnam.",
+      "length": 154,
+      "checkedAt": "2026-12-02"
+    },
+    "keel-bellied-whip-snake": {
+      "scientific": "Dryophiops rubescens",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dryophiops&species=rubescens",
+      "distribution": "Indonesia (Mentawai Islands, Sumatra, Natuna Islands, Java, Borneo: Kalimantan), Singapore Islands, Thailand, Vietnam, Cambodia, Philippines, Malaysia (Malaya and East Malaysia), Pulau Pangkor, Pulau Tioman",
+      "length": 206,
+      "checkedAt": "2026-12-02"
+    },
+    "kenyan-sand-boa": {
+      "scientific": "Eryx colubrinus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eryx&species=colubrinus",
+      "distribution": "Egypt, Sudan (Jumhūriyyat), Republic of South Sudan (RSS), Ethiopia, Eritrea, Kenya, Chad ?, Niger ?, Tanzania, Somalia Middle East: Yemen ? loveridgei: Arid areas of Kenya and NE Tanzania at Kahe and Msembe near Ruaha National Park.",
+      "length": 233,
+      "checkedAt": "2026-12-02"
+    },
+    "latastes-viper": {
+      "scientific": "Vipera latastei",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Vipera&species=latastei",
+      "distribution": "N Morocco, N Algeria ?, N Tunisia, Portugal, Spain arundana: Spain (Cádiz and Málaga provinces);",
+      "length": 96,
+      "checkedAt": "2026-12-02"
+    },
+    "leopard-snake": {
+      "scientific": "Zamenis situla",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Zamenis&species=situla",
+      "distribution": "S Italy (south to Ofanto river), coastal Croatia (including some adriatic islands), Hercegovina, Montenegro, Serbia, Macedonia, Turkey, Greece (Crete, Syros, Milos: Kimolos, Andros, Kynthos, Paros, Seriphos, Thira, Tinos, Kea, Lesbos, Syphnos, Chios, Corfu = Corfou, Samos, Rhodos, Chalki), Cyprus, Malta, Bulgaria (Black Sea coast, Tundza river), Albania, Ukraine (Krym).",
+      "length": 372,
+      "checkedAt": "2026-12-02"
+    },
+    "lesser-black-krait": {
+      "scientific": "Bungarus lividus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bungarus&species=lividus",
+      "distribution": "India (Meghalaya, Assam, Arunachal Pradesh, Nagaland etc), Bangladesh, Nepal, Bhutan",
+      "length": 84,
+      "checkedAt": "2026-12-02"
+    },
+    "levantine-viper": {
+      "scientific": "Macrovipera lebetinus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Macrovipera&species=lebetinus",
+      "distribution": "Cyprus, Iraq, Turkey, Afghanistan, Syria, Lebanon, Iran, W Pakistan, NW India (Jammu and Kashmir), Jordan, Yemen ? (single specimen fide Scortecci 1932), S Russia (Dagestan), Armenia, Azerbaijan, Turkmenistan, Georgia, Uzbekistan, Kyrgyzstan, Kazakhstan, Tajikistan, cernovi: Turkmenistan, Iran, Uzbekistan, Kyrgyzstan, Afghanistan, India (Kashmir), Pakistan;",
+      "length": 359,
+      "checkedAt": "2026-12-02"
+    },
+    "little-file-snake": {
+      "scientific": "Acrochordus granulatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Acrochordus&species=granulatus",
+      "distribution": "China (Hainan), Australia (along the coast of Northern Territory, Queensland, Western Australia) Indonesia (Ambon, Borneo, Flores, Irian Jaya, Java, Bali, Jobi, Schouten, Sulawesi, Sumatra, Ternate, Timor, We, Komodo); Timor-Leste; Cambodia; India (Kerala, Gujarat, including Nicobar Islands); Malaysia (Malaya and East Malaysia); Myanmar (Burma); Philippines (including Palawan: Calamian Islands, Panay, Luzon, Cebu); Singapore; Sri Lanka, Thailand; Vietnam. Papua New Guinea (including many satellite islands), Solomon Islands",
+      "length": 528,
+      "checkedAt": "2026-12-02"
+    },
+    "long-nosed-vine-snake": {
+      "scientific": "Ahaetulla nasuta",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ahaetulla&species=nasuta",
+      "distribution": "Sri Lanka, Bhutan Type locality: “à Malabar, à Ceylan, à Pondichery, au Bengale, à Java, aux îles Philippines et aux Mariannes”, restricted to Ceylon [= Sri Lanka] by Smith (1943). rhodonotus:",
+      "length": 197,
+      "checkedAt": "2026-12-02"
+    },
+    "malayan-krait": {
+      "scientific": "Bungarus candidus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bungarus&species=candidus",
+      "distribution": "Cambodia, Laos (Vientiane, Champasak, Salavan), Indonesia (Java, Sumatra, Bali, Sulawesi) Malaysia (Malaya); Thailand, Vietnam",
+      "length": 126,
+      "checkedAt": "2026-12-02"
+    },
+    "malayan-pit-viper": {
+      "scientific": "Calloselasma rhodostoma",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Calloselasma&species=rhodostoma",
+      "distribution": "S Vietnam (Binh Thuan etc.), Cambodia, Thailand, Laos, W Malaysia, Indonesia (Java, possibly Borneo) annamensis: SE Cambodia, Vietnam;",
+      "length": 134,
+      "checkedAt": "2026-12-02"
+    },
+    "malayan-wolf-snake": {
+      "scientific": "Lycodon subcinctus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lycodon&species=subcinctus",
+      "distribution": null,
+      "length": 0,
+      "checkedAt": "2026-12-02"
+    },
+    "mangrove-pit-viper": {
+      "scientific": "Trimeresurus purpureomaculatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=purpureomaculatus",
+      "distribution": "Burma, S Thailand, W Malaysia, Indonesia (Sumatra) David & Vogel (1996): Trimeresurus purpureomaculatus purpureomaculatus: Indonesia (Sumatra); Malaysia (Malaya); Myanmar; Singapore; Thailand.",
+      "length": 192,
+      "checkedAt": "2026-12-02"
+    },
+    "mangrove-snake": {
+      "scientific": "Boiga dendrophila",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Boiga&species=dendrophila",
+      "distribution": "Indonesia (Bangka, Belitung, Java, Bali, Sulawesi, Riau Archipelago, Sumatra, Natuna islands); Cambodia, Myanmar, W Malaysia (Malaya; Johor: Pulau Sibu); Thailand; Vietnam, Philippines (Panay) annectens: Indonesia (Kalimantan, Borneo); Brunei Darussalam; Malaysia (East Malaysia).",
+      "length": 280,
+      "checkedAt": "2026-12-02"
+    },
+    "many-banded-krait": {
+      "scientific": "Bungarus multicinctus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bungarus&species=multicinctus",
+      "distribution": "Taiwan, S China (incl. Hong Kong, Hainan), Myanmar (= Burma), Laos, N Vietnam (Hoa Binh), and Thailand.",
+      "length": 103,
+      "checkedAt": "2026-12-02"
+    },
+    "many-horned-adder": {
+      "scientific": "Bitis cornuta",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bitis&species=cornuta",
+      "distribution": "Republic of South Africa, Namibia cornuta: W Cape Province north along the est coast into S Namibia as far north as Moeb Bay.",
+      "length": 125,
+      "checkedAt": "2026-12-02"
+    },
+    "meadow-viper": {
+      "scientific": "Vipera ursinii",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Vipera&species=ursinii",
+      "distribution": "SE France, E Austria, Italy, Croatia, Bosnia and Hercegovina, Monte Negro, Macedonia, Serbia, N Albania, Hungary, Romania, Bulgaria, Greece, Moldova. macrops: Balkan, incl. Montenegro;",
+      "length": 184,
+      "checkedAt": "2026-12-02"
+    },
+    "mexican-burrowing-python": {
+      "scientific": "Loxocemus bicolor",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Loxocemus&species=bicolor",
+      "distribution": "SE Mexico (incl. Chiapas, Oaxaca, Morelos, Michoacan, Jalisco, Guerrero, Colima, Nayarit), Guatemala, Honduras, El Salvador, Nicaragua, Costa Rica",
+      "length": 146,
+      "checkedAt": "2026-12-02"
+    },
+    "mexican-jumping-pit-viper": {
+      "scientific": "Atropoides mexicanus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Atropoides&species=mexicanus",
+      "distribution": null,
+      "length": 0,
+      "checkedAt": "2026-12-02"
+    },
+    "milk-snake": {
+      "scientific": "Lampropeltis triangulum",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lampropeltis&species=triangulum",
+      "distribution": "Canada (Ontario, S Quebec), USA (N Texas, W Oklahoma, C/W Kansas, E Colorado, and SC / SW Nebraska, Illinois, Minnesota, Michigan, Iowa, Missouri, Tennessee, Arkansas, N Louisiana, N Mississippi, N Alabama, N Georgia, N South Carolina, N North Carolina, Virginia, West Virginia, Kentucky, Indiana, Illinois, Wisconsin, Ohio, Maryland, Pennsylvania, New Jersey, New York, Rhode Island, Connecticut, Massachusetts, New Hampshire, Vermont, S Maine) Mexico (Coahuila)",
+      "length": 463,
+      "checkedAt": "2026-12-02"
+    },
+    "monocled-cobra": {
+      "scientific": "Naja kaouthia",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Naja&species=kaouthia",
+      "distribution": "Bangladesh, Myanmar (= Burma), Cambodia, NE India (Manipur, Meghalaya, Assam, Arunachal Pradesh, Uttar Pradesh, Bihar, Sikkim, Assam, West Bengal, Orissa = Odisha, Tripura, Mizoram, Nagaland), Bhutan, Laos, N Malaysia, S China (Yunnan), Thailand, Vietnam (Quang Tri, Thua Thien-Hue, Dak Lak, Lam Dong, Dong Nai, Ho Chi Minh City and Kien Giang, Son La)",
+      "length": 352,
+      "checkedAt": "2026-12-02"
+    },
+    "montpellier-snake": {
+      "scientific": "Malpolon monspessulanus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Malpolon&species=monspessulanus",
+      "distribution": "Spain (introduced to Ibiza and Mallorca), Portugal, Gibraltar, S France, NW Italy (incl. Lampedusa island, Islet of Gallinara), Morocco, Algeria, Tunisia monspessulanus: Italy (W Liguria), SE France, Spain, Portugal, Morocco saharatlanticus: Morocco to Western Sahara (Dakhla) along the north-western Atlantic coast from Bou Izakarn with inland extensions up to Aoulouz and Tafraoute on the southern slopes of the western Atlases including the lower Drâa valley and upper Souss valley;",
+      "length": 485,
+      "checkedAt": "2026-12-02"
+    },
+    "moorish-viper": {
+      "scientific": "Daboia mauritanica",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Daboia&species=mauritanica",
+      "distribution": "Morocco, Western Sahara, N Algeria, Tunisia",
+      "length": 43,
+      "checkedAt": "2026-12-02"
+    },
+    "mountain-pit-viper": {
+      "scientific": "Ovophis monticola",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ovophis&species=monticola",
+      "distribution": "monticola: India (Assam, Sikkim, West Bengal, Arunachal Pradesh, Manipur, Meghalaya, Mizoram, Nagaland); Myanmar (Bago, Mandalay, Sagaing and Tanintharyi regions, and Chin, Kachin, Kayah, Kayin, Shan states), Nepal; Bhutan, China (Xizang Autonomous Region, Yunnan Province), S Laos, N/C Vietnam, NE/SW Cambodia, Thailand (southward up to Chumphon Province). (meridionalis): Cambodia, Laos, West Malaysia, Thailand, Vietnam orientalis: China (Fukien, Chekiang), Hong Kong",
+      "length": 470,
+      "checkedAt": "2026-12-02"
+    },
+    "neuwieds-lancehead": {
+      "scientific": "Bothrops neuwiedi",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothrops&species=neuwiedi",
+      "distribution": "Brazil (Rio Grande do Sul, from Santa Catarina, northeastward to Bahia, Ceará, Paraíba), Argentina (Jujuy, Salta, Formosa, Chaco, Tucumán, Santiago del Estero, Catamarca, Córdoba, La Rioja, San Juan, San Luis, La Pampa, Mendoza, Santa Fe, Entre Rios, Corrientes, Misiones) neuwiedi: Brazil (S Bahia);",
+      "length": 300,
+      "checkedAt": "2026-12-02"
+    },
+    "northern-death-adder": {
+      "scientific": "Acanthophis praelongus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Acanthophis&species=praelongus",
+      "distribution": "Australia (Queensland)",
+      "length": 22,
+      "checkedAt": "2026-12-02"
+    },
+    "northern-water-snake": {
+      "scientific": "Nerodia sipedon",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Nerodia&species=sipedon",
+      "distribution": "SE Canada (Ontario, Quebec), USA (E Colorado, Nebraska, Kansas, E/N Oklahoma, Iowa, Missouri, Arkansas, SE Minnesota, Wisconsin, Illinois, Tennessee, SE Louisiana, Mississippi, Alabama, N Georgia, NW Florida, NW South Carolina, North Carolina, Kentucky, West Virginia, Virginia, Indiana, Ohio, Pennsylvania, New York, Vermont, New Hampshire, S Maine, Massachusetts, Connecticut, New Jersey, Delaware, Maryland, Michigan), insularum: USA, Canada (western Lake Erie islands, incl.Pelee);",
+      "length": 485,
+      "checkedAt": "2026-12-02"
+    },
+    "nose-horned-viper": {
+      "scientific": "Vipera ammodytes",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Vipera&species=ammodytes",
+      "distribution": "Austria (Kärnten, Südsteiermark), N Italy, Croatia (including some adriatic islands), Slovenia, Bosnia and Hercegovina, Montenegro, Macedonia, Serbia, Romania, Bulgaria, Albania, Greece (incl. Paros, Antiparos, Strongylo, Andros), Republic of Georgia, Azerbaijan ammodytes: Italy, Austria, Slovenia, Croatia, Bosnia-Herzegovina, Serbia, Montenegro, Albania, Macedonia, Bulgaria, Romania;",
+      "length": 387,
+      "checkedAt": "2026-12-02"
+    },
+    "olive-grass-snake": {
+      "scientific": "Psammophis phillipsii",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=phillipsii",
+      "distribution": "Gambia, Senegal, Guinea Bissau, Guinea, Sierra Leone, Liberia, southern Mali, Ivory Coast, Ghana, Togo, Benin, Nigeria, elevation 0-1200 m, Tanzania (iNaturalist), Republic of South Sudan (RSS)",
+      "length": 193,
+      "checkedAt": "2026-12-02"
+    },
+    "olive-headed-sea-snake": {
+      "scientific": "Hydrophis major",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=major",
+      "distribution": "Indian Ocean, S Papua New Guinea, New Caledonia, Australia (New South Wales?, Northern Territory, Queensland, Western Australia)",
+      "length": 128,
+      "checkedAt": "2026-12-02"
+    },
+    "olive-sea-snake": {
+      "scientific": "Aipysurus laevis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aipysurus&species=laevis",
+      "distribution": "waters around Indonesia (Timor), Papua New Guinea, east to New Caledonia, Australia (New South Wales?, Northern Territory, Queensland, Western Australia)",
+      "length": 153,
+      "checkedAt": "2026-12-02"
+    },
+    "oriental-rat-snake": {
+      "scientific": "Ptyas mucosa",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ptyas&species=mucosa",
+      "distribution": "Afghanistan, Bangladesh, Burma (Myanmar), Cambodia, China (Chekiang, Hupeh, Jiangxi, Fujian, Guangdong, Hainan, Guangxi, Yunnan, Xizang, Hong Kong, Hunan), India (Sikkim, Assam, Mizoram, Tamil Nadu, Kerala, Madhya Pradesh, Himachal Pradesh, Jammu and Kashmir, Maharashtra, Telangana, Karnataka (Castle Rock) [A. Captain, pers. comm.], Punjab [Dino Aulakh, pers. comm.], Gujarat, Tripura, Odisha), Andamans, Sri Lanka, Bhutan, Indonesia (Sumatra, Java, Bali), Iran, Laos (Bolikhamxai, Champasak, Khammouan, Louangphrabang, Vientiane and Xiangkhoang), West Malaysia, Nepal, Myanmar, Pakistan, Taiwan, Thailand, Turkmenistan, U.S.S.R., Vietnam (Hoa Binh) maximus: Sri Lanka nigricans: Turkmenistan",
+      "length": 694,
+      "checkedAt": "2026-12-02"
+    },
+    "painted-coral-snake": {
+      "scientific": "Micrurus corallinus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Micrurus&species=corallinus",
+      "distribution": "Brazil (Rio Grande do Sul, Rio Grande do Norte [HR 32: 60]. Bahia, Santa Catarina, Espírito Santo, Rio de Janeiro, Paraná, São Paulo, Paraná, Mato Grosso do Sul), NE Argentina, (Misiones), Paraguay",
+      "length": 198,
+      "checkedAt": "2026-12-02"
+    },
+    "painted-saw-scaled-viper": {
+      "scientific": "Echis coloratus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Echis&species=coloratus",
+      "distribution": "E Egypt, Yemen, Saudi Arabia, Israel, Palestine (West Bank), S Oman, Jordan coloratus: NW Arabia, S Levant (Sinai), Wadi Arava), Egypt (east of Nile), Jordan.",
+      "length": 158,
+      "checkedAt": "2026-12-02"
+    },
+    "paradise-flying-snake": {
+      "scientific": "Chrysopelea paradisi",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Chrysopelea&species=paradisi",
+      "distribution": "Thailand (incl. Phuket) Indonesia (Bangka, Belitung, Java, Mentawai Archipelago, Natuna Archipelago, Nias, Riau Archipelago, Sumatra, We, Borneo, Sulawesi, Bali); Brunei Darussalam; India (Andaman Islands); Malaysia (Malaya and East Malaysia, Pulau Pangkor); Myanmar (Burma) Philippines (including Sulu Archipelago, Negros Oriental, Panay, Luzon, Cebu, Agusan del Norte, Dinagat Island); Singapore celebensis: Indonesia (Sulawesi). variabilis: Philippines (including Sulu Archipelago, Panay)",
+      "length": 491,
+      "checkedAt": "2026-12-02"
+    },
+    "persian-gulf-sea-snake": {
+      "scientific": "Hydrophis lapemoides",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=lapemoides",
+      "distribution": "Indian Ocean, Persian Gulf coasts off Oman, United Arab Emirates, Qatar, Iran, Pakistan, Sri Lanka, India (inlcuding Gujarat), Bangladesh, Malaysia (Penang island), Thailand",
+      "length": 173,
+      "checkedAt": "2026-12-02"
+    },
+    "persian-horned-viper": {
+      "scientific": "Pseudocerastes persicus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pseudocerastes&species=persicus",
+      "distribution": "Iraq, Kuwait, Saudi Arabia, Iran (incl. Kavir desert), Afghanistan, Pakistan, N Oman, United Arab Emirates (UAE), Jordan, Syria",
+      "length": 127,
+      "checkedAt": "2026-12-02"
+    },
+    "popes-pit-viper": {
+      "scientific": "Trimeresurus popeiorum",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=popeiorum",
+      "distribution": "NE India (Sikkim, Arunachal Pradesh, Mizoram etc.), Bhutan, Bangladesh, Nepal, Myanmar (= Burma), N Thailand, N Laos (Oudômxay, Xaignabouli, Louangphrabang, Phôngsali, Vientiane), Malaysia (Pulau Tioman? [LIM & LIM 1999]); China (Yunnan)",
+      "length": 239,
+      "checkedAt": "2026-12-02"
+    },
+    "puff-adder": {
+      "scientific": "Bitis arietans",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bitis&species=arietans",
+      "distribution": "Republic of South Africa, Eswatini (Swaziland), Namibia, Botswana, Zimbabwe, Mozambique, Malawi, Zambia, Angola, Tanzania, Burundi, Rwanda, Uganda, Kenya, Democratic Republic of the Congo (Zaire; except in the Center), Congo (Brazzaville), Gabon, Burkina Faso, Cameroon, Central African Republic, Niger, Nigeria, Benin, Togo, Ghana, Ivory Coast, Sierra Leone, Eritrea, Ethiopia, Somalia, Guinea (Conakry), Guinea-Bissau, Gambia, Senegal, Mauritania, Western Sahara, Mali, Sudan (Jumhūriyyat), Republic of South Sudan (RSS) [abukhalil.mohamed, pers. comm.], Chad, Lesotho, Morocco, SW Saudi Arabia, Oman somalica: Somalia, N Kenya",
+      "length": 629,
+      "checkedAt": "2026-12-02"
+    },
+    "puff-faced-water-snake": {
+      "scientific": "Homalopsis buccata",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Homalopsis&species=buccata",
+      "distribution": "Cambodia; Thailand; Vietnam; Indonesia (Bangka, Belitung, Borneo, Java, Kalimantan, Riau Archipelago, Sulawesi, Sumatra, Natuna islands); Laos; W Malaysia (Malaya); Singapore; Pulau Bangka",
+      "length": 188,
+      "checkedAt": "2026-12-02"
+    },
+    "rainbow-boa": {
+      "scientific": "Epicrates cenchria",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Epicrates&species=cenchria",
+      "distribution": "French Guiana, Suriname, Guyana, Colombia, Venezuela (Mérida [HR 27: 212]), Peru, Brazil (Amapá, Amazonas, Roraima, Bahia, Acre, Pará, Rio de Janeiro, Espírito Santo etc.), Bolivia (Beni, Santa Cruz) [HR 29: 249], Argentina (Córdoba, San Luis, La Rioja, Corrientes, Formosa, Chaco, Salta)",
+      "length": 288,
+      "checkedAt": "2026-12-02"
+    },
+    "red-headed-krait": {
+      "scientific": "Bungarus flaviceps",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bungarus&species=flaviceps",
+      "distribution": "S Thailand, S Myanmar (= Burma), Cambodia, Vietnam, W Malaysia, Pulau Tioman, Indonesia (Bangka, Sumatra, Billiton, Borneo) baluensis: Malaysia (East Malaysia, Sabah, Borneo);",
+      "length": 175,
+      "checkedAt": "2026-12-02"
+    },
+    "red-sand-boa": {
+      "scientific": "Eryx johnii",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eryx&species=johnii",
+      "distribution": "Afghanistan, Pakistan, E Iran India (Tamil Nadu, Kerala, Andhra Pradesh, Rajasthan, Telangana, Maharashtra [A. Captain, pers. Comm.], Punjab [Dino Aulakh, pers. comm.], Gujarat, Himachal Pradesh, Jammu and Kashmir, Madhya Pradesh), Nepal",
+      "length": 237,
+      "checkedAt": "2026-12-02"
+    },
+    "red-spitting-cobra": {
+      "scientific": "Naja pallida",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Naja&species=pallida",
+      "distribution": "Ethiopia, Somalia, Kenya, Tanzania, Republic of South Sudan (RSS)",
+      "length": 65,
+      "checkedAt": "2026-12-02"
+    },
+    "red-tailed-pit-viper": {
+      "scientific": "Trimeresurus erythrurus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=erythrurus",
+      "distribution": "India (Tripura, Meghalaya, Arunachal Pradesh, Sikkim, Mizoram, West Bengal, Nagaland, Manipur), Bangladesh, Myanmar (= Burma), Nepal, Thailand ? (fide TAYLOR 1965), Bhutan",
+      "length": 171,
+      "checkedAt": "2026-12-02"
+    },
+    "rhombic-night-adder": {
+      "scientific": "Causus rhombeatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Causus&species=rhombeatus",
+      "distribution": "Angola, Republic of South Africa, Natal, Eswatini (Swaziland), Democratic Republic of the Congo (Zaire), Sudan (Jumhūriyyat), Republic of South Sudan (RSS), Ethiopia, Somalia, Botswana, Zambia, Zimbabwe, Mozambique, Tanzania, Rwanda, Burundi, Uganda, Malawi, Kenya, Congo, Cameroon, Central African Republic, Nigeria, Namibia, Lesotho",
+      "length": 334,
+      "checkedAt": "2026-12-02"
+    },
+    "rinkhals": {
+      "scientific": "Hemachatus haemachatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hemachatus&species=haemachatus",
+      "distribution": "Republic of South Africa, Zimbabwe, Lesotho, Eswatini (Swaziland)",
+      "length": 65,
+      "checkedAt": "2026-12-02"
+    },
+    "rough-scaled-snake": {
+      "scientific": "Tropidechis carinatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Tropidechis&species=carinatus",
+      "distribution": "Australia (E Queensland, NE New South Wales)",
+      "length": 44,
+      "checkedAt": "2026-12-02"
+    },
+    "rubber-boa": {
+      "scientific": "Charina bottae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Charina&species=bottae",
+      "distribution": "USA (Washington, Oregon, California, Idaho, W Montana, Nevada, N Utah, W Wyoming), Canada (S British Columbia)",
+      "length": 110,
+      "checkedAt": "2026-12-02"
+    },
+    "russells-kukri-snake": {
+      "scientific": "Oligodon taeniolatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=taeniolatus",
+      "distribution": "India (Gujarat, Maharashtra, Punjab [Dino Aulakh, pers. comm.], Kerala, Tamil Nadu, Telangana), Pakistan, Sri Lanka, NE Afghanistan ceylonicus: Sri Lanka fasciatus: India, Pakistan, Sri Lanka;",
+      "length": 192,
+      "checkedAt": "2026-12-02"
+    },
+    "sahara-sand-viper": {
+      "scientific": "Cerastes vipera",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Cerastes&species=vipera",
+      "distribution": "Egypt (Sinai), Libya, Tunisia, Algeria, Morocco, Mauritania, Mali, Niger, Chad, Western Sahara, N Sudan (Jumhūriyyat), Israel",
+      "length": 125,
+      "checkedAt": "2026-12-02"
+    },
+    "saw-scaled-viper": {
+      "scientific": "Echis carinatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Echis&species=carinatus",
+      "distribution": "Afghanistan, Iran, India (Madhya Pradesh, Kerala, Himachal Pradesh, Jammu and Kashmir, Rajasthan, Punjab, Gujarat, Andhra Pradesh, Tamil Nadu, Telangana, Maharashtra (Salher, Marunji, probably all over) [A. Captain, pers. Comm.]), Pakistan, Sri Lanka, United Arab Emirates, Qatar, Oman, Turkmenistan, Uzbekistan, Tajikistan. carinatus: S peninsular India, Sri Lanka; no",
+      "length": 369,
+      "checkedAt": "2026-12-02"
+    },
+    "schokari-sand-snake": {
+      "scientific": "Psammophis schokari",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Psammophis&species=schokari",
+      "distribution": "NW India (Rajasthan, Punjab, Jammu and Kashmir), Afghanistan (LEVITON 1959: 461), Pakistan, S Turkmenistan, Middle East: Qatar, Saudi Arabia (incl. Farasan Islands), Oman, United Arab Emirates (UAE), Kuwait, Syria, Jordan, Iraq, Iran (Kavir desert), Yemen, Israel, Palestine (West Bank), Lebanon Africa: Western Sahara ?, Morocco, Algeria, Libya, Egypt, Sinai, Mali, Niger ?, Mauritania, Nigeria, Sudan (Jumhūriyyat), Republic of South Sudan (RSS), Ethiopia, Eritrea, Somalia",
+      "length": 475,
+      "checkedAt": "2026-12-02"
+    },
+    "senegalese-cobra": {
+      "scientific": "Naja senegalensis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Naja&species=senegalensis",
+      "distribution": "Senegal, Gambia, Mali, Guinea, Burkina Faso, S Niger, W Nigeria, N Benin, N Ghana, Guinea-Bissau, Ivory Coast",
+      "length": 109,
+      "checkedAt": "2026-12-02"
+    },
+    "shield-nose-snake": {
+      "scientific": "Aspidelaps scutatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aspidelaps&species=scutatus",
+      "distribution": "Namibia, Botswana, Zimbabwe, NE Republic of South Africa, Mozambique scutatus: Namibia, Botswana, SW Zimbabwe, NE Transvaal fulafula: SE Zimbabwe, S Mozambique;",
+      "length": 160,
+      "checkedAt": "2026-12-02"
+    },
+    "short-tailed-mamushi": {
+      "scientific": "Gloydius brevicauda",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Gloydius&species=brevicauda",
+      "distribution": null,
+      "length": 0,
+      "checkedAt": "2026-12-02"
+    },
+    "short-tailed-python": {
+      "scientific": "Python curtus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Python&species=curtus",
+      "distribution": "Indonesia (Sumatra, Bangka)",
+      "length": 27,
+      "checkedAt": "2026-12-02"
+    },
+    "sind-krait": {
+      "scientific": "Bungarus sindanus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bungarus&species=sindanus",
+      "distribution": "SE Pakistan, NW India (Rajasthan, Maharashtra, Gujarat, Punjab) sindanus: S Pakistan, adjacent India;",
+      "length": 101,
+      "checkedAt": "2026-12-02"
+    },
+    "slender-hognosed-pit-viper": {
+      "scientific": "Porthidium ophryomegas",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Porthidium&species=ophryomegas",
+      "distribution": "W Guatemala, Honduras, El Salvador, Nicaragua, Costa Rica, Guatemala, Mexico (Chiapas)",
+      "length": 86,
+      "checkedAt": "2026-12-02"
+    },
+    "snouted-cobra": {
+      "scientific": "Naja annulifera",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Naja&species=annulifera",
+      "distribution": "Zambia (Gwembe valley = middle Zambezi), S Malawi, Zimbabwe, C/S Mozambique (on the coast not known north of Quelimane - Kelly 1991), E Botswana, NE South Africa, Eswatini (Swaziland).",
+      "length": 184,
+      "checkedAt": "2026-12-02"
+    },
+    "south-american-bushmaster": {
+      "scientific": "Lachesis muta",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Lachesis&species=muta",
+      "distribution": "Colombia, E Ecuador, Brazil (Minas Gerais, Acre, Amapéa, amazonas, Pará, Rondonia, Mato Grosso, Goiás, Alagoas, Ceará, Pernambuco, Paraíba, Bahia, Espírito Santo, Roraima), Venezuela, Suriname, French Guiana, Guyana, Trinidad, NE/E Peru, N Bolivia (Beni) rhombeata: Brazil (Alagoas, Bahia, Rio de Janeiro, Ceará; Espirito Santo, Zona da Mata of Minas Gerais State, Bahia, Alagoas, Sergipe, Pernambuco, Paraiba, Rio Grande do Norte (CAMPBELL & LAMAR 2004, Rodrigo C.G de Souza, pers. comm.).",
+      "length": 490,
+      "checkedAt": "2026-12-02"
+    },
+    "south-american-coral-snake": {
+      "scientific": "Micrurus lemniscatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Micrurus&species=lemniscatus",
+      "distribution": "N Bolivia (Beni), Brazil (Roraima, Amazonas, Goias, Rio Grande do Sul [HR 32: 60], Acre, Rio de Janeiro, Piaui), Colombia, E Ecuador, French Guiana, Guyana, Suriname, E Peru, Argentina (HR 27: 34), Paraguay (fide Paul Smith, pers. comm., 27 Apr 2014), Venezuela lemniscatus: Brazil (Amapa, Para), N Guianas",
+      "length": 306,
+      "checkedAt": "2026-12-02"
+    },
+    "spine-tailed-sea-snake": {
+      "scientific": "Aipysurus eydouxii",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Aipysurus&species=eydouxii",
+      "distribution": "South Chinese Sea, Gulf of Thailand, Cambodia, Indonesia (Borneo), W Malaysia, Vietnam, Papua New Guinea, Singapore, Australia (Thursday Island, Torres Strait)",
+      "length": 159,
+      "checkedAt": "2026-12-02"
+    },
+    "steppe-viper": {
+      "scientific": "Vipera renardi",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Vipera&species=renardi",
+      "distribution": "Ukraine, Russia, Kazakhstan, Kyrgyzstan, Uzbekistan, Tajikistan, Mongolia, China bashkirovi: Russia (Tatarstan);",
+      "length": 112,
+      "checkedAt": "2026-12-02"
+    },
+    "striped-kukri-snake": {
+      "scientific": "Oligodon octolineatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oligodon&species=octolineatus",
+      "distribution": "Brunei Darussalam; Malaysia (Malaya and East Malaysia) Singapore Islands, Indonesia (Nias, Sumatra, Riau Archipelago, Bangka, Billiton, Borneo, Java, Bali), Philippines (?)",
+      "length": 172,
+      "checkedAt": "2026-12-02"
+    },
+    "sunda-king-cobra": {
+      "scientific": "Ophiophagus bungarus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Ophiophagus&species=bungarus",
+      "distribution": "Indonesia (Java Barat), S Thailand, Peninsular Malaysia, Singapore, Indonesia (Sumatra, Java, Borneo, Bali, and intervening islands), Philippines (Palawan, Mindoro)",
+      "length": 164,
+      "checkedAt": "2026-12-02"
+    },
+    "tawny-cat-snake": {
+      "scientific": "Boiga ochracea",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Boiga&species=ochracea",
+      "distribution": null,
+      "length": 0,
+      "checkedAt": "2026-12-02"
+    },
+    "timor-python": {
+      "scientific": "Malayopython timoriensis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Malayopython&species=timoriensis",
+      "distribution": "Indonesia (Timor ?, Flores, Lomblen)",
+      "length": 36,
+      "checkedAt": "2026-12-02"
+    },
+    "tropical-rattlesnake": {
+      "scientific": "Crotalus durissus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Crotalus&species=durissus",
+      "distribution": "Brazil (Rio Grande do Sul, Roraima, Amapá, Roraima, Goias, Bahia, Rio de Janeiro, Sergipe and many others), Venezuela (Cojedes), Colombia, Guyana, Suriname, French Guiana, N Argentina (Mendoza, La Pampa, San Juan, San Luis, Santa Fe, Córdoba, La Rioja, Catamarca, Santiago del Estero, Tucumán, Chaco, Formosa, Corrientes, Entre Rios, Misiones), Paraguay, Bolivia (Beni), Uruguay, Aruba I durissus: Guyana cascavella: Brazil (Maranhao, Ceara, Piaui, Pernambuco, Alagoas, Rio grande do Norte, Bahia) collilineatus: Brazil (Mato Grosso, Goyas, Minas Gerais, NW Sao Paulo) cumanensis: Venezuela, Colombia, maybe West Guyana, Isla Margarita. dryinas: Brazil (Amapa), northern coast of the Guianas cumanensis: Venezuela, NE Colombia marajoensis: Brazil (Marajo) ruruima: Venezuela (Mount Cariman-Perú, Bolívar), adjacent Brazil terrificus: S Brazil, Uruguay, Argentina (Formosa etc.), Paraguay, Peru, Bolivia trigonicus: Brazil (Roraima), SW Guyana",
+      "length": 942,
+      "checkedAt": "2026-12-02"
+    },
+    "turtle-headed-sea-snake": {
+      "scientific": "Emydocephalus annulatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Emydocephalus&species=annulatus",
+      "distribution": "Indonesian sea (Timor), New Caledonia, Vietnam, Philippines, Australia (Northern Territory, Queensland, Western Australia, New South Wales)",
+      "length": 139,
+      "checkedAt": "2026-12-02"
+    },
+    "urutu": {
+      "scientific": "Bothrops alternatus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bothrops&species=alternatus",
+      "distribution": "NE/C Argentina (Buenos Aires, La Pampa, Santa Fe, Entre Rios, Corrientes, Misiones, Chaco, Formosa, Córdoba, Santiago del Estero, Catamarca, Tucumán, San Luis), Uruguay, Paraguay, Brazil (Rio Grande do Sul, Santa Catarina, Paraná, São Paulo, Minas Gerais, Goiás [HR 32: 58], Mato Grosso do Sul, Rio de Janeiro)",
+      "length": 310,
+      "checkedAt": "2026-12-02"
+    },
+    "vine-snake": {
+      "scientific": "Oxybelis aeneus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Oxybelis&species=aeneus",
+      "distribution": "Restricted to the Amazon Basin (without further details) by Jadin et al. 2020. Probably Colombia (incl. Valle del Cauca), Venezuela (Mérida [Esqueda & La Marca 1999]), Ecuador, Brazil (Amazonia, Distrito Federal, Minas Gerais, Rondonia, Roraima, Pará, Bahia, Espírito Santo, Mato Grosso, S Ceará, Piauí, Rio de Janeiro, Rio Grande do Norte, Pernambuco, Paraíba, Sergipe), Peru (Ancash [HR 31: 56]), Bolivia (Beni, Santa Cruz), Guyana, Suriname, French Guiana",
+      "length": 460,
+      "checkedAt": "2026-12-02"
+    },
+    "viperine-water-snake": {
+      "scientific": "Natrix maura",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Natrix&species=maura",
+      "distribution": "Spain (introduced to the Balearic islands, Iles d'Hyéres, Mallorca, Menorca), Portugal, Gibraltar, France, SW Switzerland, NW Italy, Sardinia, Africa: Morocco, Algeria, Tunisia, Libya, Galita Island",
+      "length": 198,
+      "checkedAt": "2026-12-02"
+    },
+    "walls-krait": {
+      "scientific": "Bungarus walli",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bungarus&species=walli",
+      "distribution": "C/S India (Uttar Pradesh, Assam), Nepal, Bangladesh, Bhutan",
+      "length": 59,
+      "checkedAt": "2026-12-02"
+    },
+    "west-african-gaboon-viper": {
+      "scientific": "Bitis rhinoceros",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Bitis&species=rhinoceros",
+      "distribution": "Guinea (Conakry), Guinea-Bissau, Liberia, Sierra Leone, Ivory Coast, Ghana, Togo",
+      "length": 80,
+      "checkedAt": "2026-12-02"
+    },
+    "western-green-mamba": {
+      "scientific": "Dendroaspis viridis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Dendroaspis&species=viridis",
+      "distribution": "Gambia, Senegal, Guinea (Conakry), Guinea-Bissau, Liberia, Ivory Coast, Ghana, Sierra Leone, Benin, Central African Republic ?, Togo, Nigeria",
+      "length": 141,
+      "checkedAt": "2026-12-02"
+    },
+    "white-bellied-saw-scaled-viper": {
+      "scientific": "Echis leucogaster",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Echis&species=leucogaster",
+      "distribution": "Burkina Faso, Mali, Niger, N Nigeria, Mauritania, Western Sahara, Senegal, Nigeria, Gambia, W Chad, Morocco",
+      "length": 107,
+      "checkedAt": "2026-12-02"
+    },
+    "white-lipped-pit-viper": {
+      "scientific": "Trimeresurus albolabris",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Trimeresurus&species=albolabris",
+      "distribution": "Nepal, Bhutan, Burma, Thailand, Cambodia, Laos, Vietnam (Hoa Binh, Yen Bai, Hai Phong etc.), S China (from Yunnan east to Guangdong and Hainan, north to Anhui; Fukien, Kwangsi, Fujian), Indonesia (Sumatra, Java, Lombok, Sumbawa, Komodo, Sumba, Flores, Roti, Wetar, Kisar) according to David & Vogel: albolabris: Indonesia (Bangka, Sumatra, Java, Kalimantan [?], Madura, Sulawesi ?); Cambodia; Hong Kong; Laos; Macau; Myanmar; China (including Hainan); Thailand; Vietnam",
+      "length": 469,
+      "checkedAt": "2026-12-02"
+    },
+    "white-spotted-slug-snake": {
+      "scientific": "Pareas margaritophorus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Pareas&species=margaritophorus",
+      "distribution": "N West Malaysia, Indonesia (N Sumatra), Thailand, Laos, Cambodia, Vietnam (Hoa Binh), China (Guangdong, Hong Kong, Guangxi ?, Hainan) Introduced to Singapore.",
+      "length": 158,
+      "checkedAt": "2026-12-02"
+    },
+    "yellow-anaconda": {
+      "scientific": "Eunectes notaeus",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eunectes&species=notaeus",
+      "distribution": "Bolivia, Paraguay, Uruguay, W Brazil (Mato Grosso, Mato Grosso do Sul, Rio Grande do Sul, Paraná [HR 27: 216], São Paulo), NE Argentina (Chaco, Corrientes, Entre Rios, Formosa, Misiones, Santa Fé, Corrientes, Santiago del Estero).",
+      "length": 230,
+      "checkedAt": "2026-12-02"
+    },
+    "yellow-sea-snake": {
+      "scientific": "Hydrophis spiralis",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Hydrophis&species=spiralis",
+      "distribution": "Indian Ocean: Persian Gulf, Oman, United Arab Emirates, Iran, Pakistan, Sri Lanka, India (Gujarat), Indonesia (Borneo), Malaysia, Philippines, China, Papua New Guinea, New Caledonia/Loyalty Islands, Thailand, Vietnam, Myanmar, Singapore",
+      "length": 236,
+      "checkedAt": "2026-12-02"
+    }
+  }
+}

@@ -1,0 +1,499 @@
+{
+  "generated": "2026-12-02",
+  "gbif": {
+    "gray-rat-snake": {
+      "scientific": "Pantherophis spiloides",
+      "ok": true,
+      "status": "ACCEPTED",
+      "matchType": "EXACT",
+      "confidence": 99,
+      "rank": "SPECIES",
+      "canonicalName": "Pantherophis spiloides",
+      "family": "Colubridae",
+      "genus": "Pantherophis",
+      "speciesKey": 7576179,
+      "usageKey": 7576179,
+      "synonym": false,
+      "acceptedName": null,
+      "checkedAt": "2026-12-02"
+    },
+    "black-tiger-snake": {
+      "scientific": "Notechis ater",
+      "ok": true,
+      "status": "SYNONYM",
+      "matchType": "EXACT",
+      "confidence": 98,
+      "rank": "SPECIES",
+      "canonicalName": "Notechis ater",
+      "family": "Elapidae",
+      "genus": "Notechis",
+      "speciesKey": 2449662,
+      "usageKey": 8295974,
+      "synonym": false,
+      "acceptedName": null,
+      "checkedAt": "2026-12-02"
+    },
+    "milos-viper": {
+      "scientific": "Macrovipera schweizeri",
+      "ok": true,
+      "status": "ACCEPTED",
+      "matchType": "EXACT",
+      "confidence": 99,
+      "rank": "SPECIES",
+      "canonicalName": "Macrovipera schweizeri",
+      "family": "Viperidae",
+      "genus": "Macrovipera",
+      "speciesKey": 2444698,
+      "usageKey": 2444698,
+      "synonym": false,
+      "acceptedName": null,
+      "checkedAt": "2026-12-02"
+    },
+    "mexican-jumping-pit-viper": {
+      "scientific": "Atropoides mexicanus",
+      "ok": true,
+      "status": "SYNONYM",
+      "matchType": "EXACT",
+      "confidence": 98,
+      "rank": "SPECIES",
+      "canonicalName": "Atropoides mexicanus",
+      "family": "Viperidae",
+      "genus": "Metlapilcoatlus",
+      "speciesKey": 11151347,
+      "usageKey": 5960842,
+      "synonym": false,
+      "acceptedName": null,
+      "checkedAt": "2026-12-02"
+    },
+    "sri-lankan-green-pit-viper": {
+      "scientific": "Trimeresurus trigonocephalus",
+      "ok": true,
+      "status": "SYNONYM",
+      "matchType": "EXACT",
+      "confidence": 98,
+      "rank": "SPECIES",
+      "canonicalName": "Trimeresurus trigonocephalus",
+      "family": "Viperidae",
+      "genus": "Craspedocephalus",
+      "speciesKey": 9444471,
+      "usageKey": 5960933,
+      "synonym": false,
+      "acceptedName": null,
+      "checkedAt": "2026-12-02"
+    },
+    "bamboo-pit-viper": {
+      "scientific": "Trimeresurus gramineus",
+      "ok": true,
+      "status": "ACCEPTED",
+      "matchType": "HIGHERRANK",
+      "confidence": 97,
+      "rank": "FAMILY",
+      "canonicalName": "Viperidae",
+      "family": "Viperidae",
+      "genus": null,
+      "speciesKey": null,
+      "usageKey": 5024,
+      "synonym": false,
+      "acceptedName": null,
+      "checkedAt": "2026-12-02"
+    },
+    "malabar-pit-viper": {
+      "scientific": "Trimeresurus malabaricus",
+      "ok": true,
+      "status": "SYNONYM",
+      "matchType": "EXACT",
+      "confidence": 98,
+      "rank": "SPECIES",
+      "canonicalName": "Trimeresurus malabaricus",
+      "family": "Viperidae",
+      "genus": "Craspedocephalus",
+      "speciesKey": 9370234,
+      "usageKey": 11274078,
+      "synonym": false,
+      "acceptedName": null,
+      "checkedAt": "2026-12-02"
+    },
+    "short-tailed-mamushi": {
+      "scientific": "Gloydius brevicauda",
+      "ok": true,
+      "status": "ACCEPTED",
+      "matchType": "EXACT",
+      "confidence": 99,
+      "rank": "SPECIES",
+      "canonicalName": "Gloydius brevicauda",
+      "family": "Viperidae",
+      "genus": "Gloydius",
+      "speciesKey": 2444545,
+      "usageKey": 2444545,
+      "synonym": false,
+      "acceptedName": null,
+      "checkedAt": "2026-12-02"
+    },
+    "leaf-nosed-viper": {
+      "scientific": "Eristicophis macmahonii",
+      "ok": true,
+      "status": "ACCEPTED",
+      "matchType": "FUZZY",
+      "confidence": 96,
+      "rank": "SPECIES",
+      "canonicalName": "Eristicophis macmahoni",
+      "family": "Viperidae",
+      "genus": "Eristicophis",
+      "speciesKey": 2444894,
+      "usageKey": 2444894,
+      "synonym": false,
+      "acceptedName": null,
+      "checkedAt": "2026-12-02"
+    },
+    "tawny-cat-snake": {
+      "scientific": "Boiga ochracea",
+      "ok": true,
+      "status": "ACCEPTED",
+      "matchType": "EXACT",
+      "confidence": 99,
+      "rank": "SPECIES",
+      "canonicalName": "Boiga ochracea",
+      "family": "Colubridae",
+      "genus": "Boiga",
+      "speciesKey": 2457964,
+      "usageKey": 2457964,
+      "synonym": false,
+      "acceptedName": null,
+      "checkedAt": "2026-12-02"
+    },
+    "red-banded-snake": {
+      "scientific": "Lycodon rufozonatus",
+      "ok": true,
+      "status": "ACCEPTED",
+      "matchType": "EXACT",
+      "confidence": 99,
+      "rank": "SPECIES",
+      "canonicalName": "Lycodon rufozonatus",
+      "family": "Colubridae",
+      "genus": "Lycodon",
+      "speciesKey": 5223677,
+      "usageKey": 5223677,
+      "synonym": false,
+      "acceptedName": null,
+      "checkedAt": "2026-12-02"
+    },
+    "malayan-wolf-snake": {
+      "scientific": "Lycodon subcinctus",
+      "ok": true,
+      "status": "ACCEPTED",
+      "matchType": "EXACT",
+      "confidence": 97,
+      "rank": "SPECIES",
+      "canonicalName": "Lycodon subcinctus",
+      "family": "Colubridae",
+      "genus": "Lycodon",
+      "speciesKey": 5222791,
+      "usageKey": 5222791,
+      "synonym": false,
+      "acceptedName": null,
+      "checkedAt": "2026-12-02"
+    },
+    "common-blind-snake": {
+      "scientific": "Typhlops vermicularis",
+      "ok": true,
+      "status": "SYNONYM",
+      "matchType": "EXACT",
+      "confidence": 98,
+      "rank": "SPECIES",
+      "canonicalName": "Typhlops vermicularis",
+      "family": "Typhlopidae",
+      "genus": "Xerotyphlops",
+      "speciesKey": 9624852,
+      "usageKey": 2471324,
+      "synonym": false,
+      "acceptedName": null,
+      "checkedAt": "2026-12-02"
+    },
+    "stimsons-python": {
+      "scientific": "Antaresia stimsoni",
+      "ok": true,
+      "status": "SYNONYM",
+      "matchType": "EXACT",
+      "confidence": 98,
+      "rank": "SPECIES",
+      "canonicalName": "Antaresia stimsoni",
+      "family": "Pythonidae",
+      "genus": "Antaresia",
+      "speciesKey": 2465003,
+      "usageKey": 2465006,
+      "synonym": false,
+      "acceptedName": null,
+      "checkedAt": "2026-12-02"
+    },
+    "scrub-python": {
+      "scientific": "Morelia kinghorni",
+      "ok": true,
+      "status": "ACCEPTED",
+      "matchType": "EXACT",
+      "confidence": 99,
+      "rank": "SPECIES",
+      "canonicalName": "Morelia kinghorni",
+      "family": "Pythonidae",
+      "genus": "Morelia",
+      "speciesKey": 9895040,
+      "usageKey": 9895040,
+      "synonym": false,
+      "acceptedName": null,
+      "checkedAt": "2026-12-02"
+    }
+  },
+  "wikidata": {
+    "scrub-python": {
+      "scientific": "Morelia kinghorni",
+      "item": "Q783194",
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "common-blind-snake": {
+      "scientific": "Typhlops vermicularis",
+      "item": "Q887123",
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "leaf-nosed-viper": {
+      "scientific": "Eristicophis macmahonii",
+      "item": "Q1264749",
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "black-tiger-snake": {
+      "scientific": "Notechis ater",
+      "item": "Q1496170",
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "hardwicks-sea-snake": {
+      "scientific": "Hydrophis hardwickii",
+      "item": "Q2384357",
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "northwestern-neotropical-rattlesnake": {
+      "scientific": "Crotalus culminatus",
+      "item": "Q3003830",
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "florida-cottonmouth": {
+      "scientific": "Agkistrodon conanti",
+      "item": "Q4692725",
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "mexican-hognose-snake": {
+      "scientific": "Heterodon kennerlyi",
+      "item": "Q14541741",
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "barred-grass-snake": {
+      "scientific": "Natrix helvetica",
+      "item": "Q35541230",
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "olive-grass-snake": {
+      "scientific": "Psammophis phillipsii",
+      "item": "Q52600032",
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "amethystine-python": {
+      "scientific": "Simalia amethistina",
+      "item": "Q106410690",
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "sunda-king-cobra": {
+      "scientific": "Ophiophagus bungarus",
+      "item": "Q130564108",
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "tanimbar-python": {
+      "scientific": "Simalia nauta",
+      "item": "Q134488664",
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "levantine-viper": {
+      "scientific": "Macrovipera lebetinus",
+      "item": null,
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "western-massasauga": {
+      "scientific": "Sistrurus tergeminus",
+      "item": null,
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "short-tailed-mamushi": {
+      "scientific": "Gloydius brevicauda",
+      "item": null,
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "yellow-rat-snake": {
+      "scientific": "Pantherophis quadrivittatus",
+      "item": null,
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "shield-tail-snake": {
+      "scientific": "Uropeltis ceylanica",
+      "item": null,
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    },
+    "amazon-tree-boa": {
+      "scientific": "Corallus hortulana",
+      "item": null,
+      "p141": null,
+      "p627": null,
+      "checkedAt": "2026-12-02"
+    }
+  },
+  "rdFamilies": {
+    "checkered-keelback": {
+      "scientific": "Fowlea piscator",
+      "dataJsFamily": "Natricidae",
+      "rdFamily": "Colubridae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Fowlea&species=piscator",
+      "checkedAt": "2026-12-02"
+    },
+    "common-sand-boa": {
+      "scientific": "Eryx conicus",
+      "dataJsFamily": "Erycidae",
+      "rdFamily": "Boidae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eryx&species=conicus",
+      "checkedAt": "2026-12-02"
+    },
+    "red-sand-boa": {
+      "scientific": "Eryx johnii",
+      "dataJsFamily": "Erycidae",
+      "rdFamily": "Boidae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eryx&species=johnii",
+      "checkedAt": "2026-12-02"
+    },
+    "grass-snake": {
+      "scientific": "Natrix natrix",
+      "dataJsFamily": "Natricidae",
+      "rdFamily": "Colubridae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Natrix&species=natrix",
+      "checkedAt": "2026-12-02"
+    },
+    "dice-snake": {
+      "scientific": "Natrix tessellata",
+      "dataJsFamily": "Natricidae",
+      "rdFamily": "Colubridae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Natrix&species=tessellata",
+      "checkedAt": "2026-12-02"
+    },
+    "viperine-water-snake": {
+      "scientific": "Natrix maura",
+      "dataJsFamily": "Natricidae",
+      "rdFamily": "Colubridae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Natrix&species=maura",
+      "checkedAt": "2026-12-02"
+    },
+    "barred-grass-snake": {
+      "scientific": "Natrix helvetica",
+      "dataJsFamily": "Natricidae",
+      "rdFamily": "Colubridae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Natrix&species=helvetica",
+      "checkedAt": "2026-12-02"
+    },
+    "northern-water-snake": {
+      "scientific": "Nerodia sipedon",
+      "dataJsFamily": "Natricidae",
+      "rdFamily": "Colubridae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Nerodia&species=sipedon",
+      "checkedAt": "2026-12-02"
+    },
+    "brown-water-snake": {
+      "scientific": "Nerodia taxispilota",
+      "dataJsFamily": "Natricidae",
+      "rdFamily": "Colubridae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Nerodia&species=taxispilota",
+      "checkedAt": "2026-12-02"
+    },
+    "banded-water-snake": {
+      "scientific": "Nerodia fasciata",
+      "dataJsFamily": "Natricidae",
+      "rdFamily": "Colubridae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Nerodia&species=fasciata",
+      "checkedAt": "2026-12-02"
+    },
+    "common-mock-viper": {
+      "scientific": "Psammodynastes pictus",
+      "dataJsFamily": "Pseudaspididae",
+      "rdFamily": "Psammodynastidae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Psammodynastes&species=pictus",
+      "checkedAt": "2026-12-02"
+    },
+    "kenyan-sand-boa": {
+      "scientific": "Eryx colubrinus",
+      "dataJsFamily": "Erycidae",
+      "rdFamily": "Boidae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eryx&species=colubrinus",
+      "checkedAt": "2026-12-02"
+    },
+    "dwarf-sand-boa": {
+      "scientific": "Eryx miliaris",
+      "dataJsFamily": "Erycidae",
+      "rdFamily": "Boidae",
+      "ok": true,
+      "status": 200,
+      "url": "https://reptile-database.reptarium.cz/species?genus=Eryx&species=miliaris",
+      "checkedAt": "2026-12-02"
+    }
+  }
+}

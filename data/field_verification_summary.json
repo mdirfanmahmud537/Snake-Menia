@@ -1,0 +1,184 @@
+{
+  "generated": "2026-12-02",
+  "counts": {
+    "scientificName": {
+      "unverified": 0,
+      "editorial": 0,
+      "partially verified": 0,
+      "fully verified": 317,
+      "disputed": 9,
+      "requires expert review": 0
+    },
+    "commonName": {
+      "unverified": 0,
+      "editorial": 0,
+      "partially verified": 176,
+      "fully verified": 115,
+      "disputed": 0,
+      "requires expert review": 35
+    },
+    "family": {
+      "unverified": 7,
+      "editorial": 0,
+      "partially verified": 7,
+      "fully verified": 299,
+      "disputed": 13,
+      "requires expert review": 0
+    },
+    "genus": {
+      "unverified": 0,
+      "editorial": 0,
+      "partially verified": 0,
+      "fully verified": 317,
+      "disputed": 9,
+      "requires expert review": 0
+    },
+    "venomStatus": {
+      "unverified": 0,
+      "editorial": 85,
+      "partially verified": 0,
+      "fully verified": 241,
+      "disputed": 0,
+      "requires expert review": 0
+    },
+    "distribution": {
+      "unverified": 14,
+      "editorial": 8,
+      "partially verified": 183,
+      "fully verified": 121,
+      "disputed": 0,
+      "requires expert review": 0
+    },
+    "countries": {
+      "unverified": 24,
+      "editorial": 0,
+      "partially verified": 173,
+      "fully verified": 129,
+      "disputed": 0,
+      "requires expert review": 0
+    },
+    "habitat": {
+      "unverified": 0,
+      "editorial": 125,
+      "partially verified": 201,
+      "fully verified": 0,
+      "disputed": 0,
+      "requires expert review": 0
+    },
+    "diet": {
+      "unverified": 0,
+      "editorial": 251,
+      "partially verified": 75,
+      "fully verified": 0,
+      "disputed": 0,
+      "requires expert review": 0
+    },
+    "behaviour": {
+      "unverified": 0,
+      "editorial": 123,
+      "partially verified": 203,
+      "fully verified": 0,
+      "disputed": 0,
+      "requires expert review": 0
+    },
+    "length": {
+      "unverified": 0,
+      "editorial": 216,
+      "partially verified": 110,
+      "fully verified": 0,
+      "disputed": 0,
+      "requires expert review": 0
+    },
+    "activity": {
+      "unverified": 0,
+      "editorial": 196,
+      "partially verified": 130,
+      "fully verified": 0,
+      "disputed": 0,
+      "requires expert review": 0
+    },
+    "conservation": {
+      "unverified": 19,
+      "editorial": 0,
+      "partially verified": 307,
+      "fully verified": 0,
+      "disputed": 0,
+      "requires expert review": 0
+    }
+  },
+  "rollupCounts": {
+    "partially verified": 317,
+    "requires expert review": 9
+  },
+  "countryMatch": {
+    "matched": 1073,
+    "total": 1792
+  },
+  "disputed": {
+    "family": [
+      "Fowlea piscator",
+      "Eryx conicus",
+      "Eryx johnii",
+      "Natrix natrix",
+      "Natrix tessellata",
+      "Natrix maura",
+      "Natrix helvetica",
+      "Nerodia sipedon",
+      "Nerodia taxispilota",
+      "Nerodia fasciata",
+      "Psammodynastes pictus",
+      "Eryx colubrinus",
+      "Eryx miliaris"
+    ],
+    "conservation": [],
+    "venomStatus": [],
+    "commonName": [
+      "Dasypeltis scabra",
+      "Naja oxiana",
+      "Pseudonaja nuchalis",
+      "Hydrophis curtus",
+      "Vipera renardi",
+      "Echis ocellatus",
+      "Echis leucogaster",
+      "Atropoides mexicanus",
+      "Trimeresurus erythrurus",
+      "Trimeresurus insularis",
+      "Deinagkistrodon acutus",
+      "Ahaetulla nasuta",
+      "Thelotornis capensis",
+      "Dryophiops rubescens",
+      "Boiga forsteni",
+      "Pantherophis alleghaniensis",
+      "Lycodon capucinus",
+      "Lycodon subcinctus",
+      "Lycodon jara",
+      "Oligodon taeniolatus",
+      "Acrochordus granulatus",
+      "Myron richardsonii",
+      "Psammodynastes pictus",
+      "Psammophis phillipsii",
+      "Psammophis schokari",
+      "Psammophis leithii",
+      "Dasypeltis medici",
+      "Dasypeltis atra",
+      "Pareas carinatus",
+      "Indotyphlops albiceps",
+      "Indotyphlops pammeces",
+      "Typhlops vermicularis",
+      "Chilabothrus striatus",
+      "Eunectes beniensis",
+      "Hydrophis hardwickii"
+    ]
+  },
+  "requiresExpertReview": [
+    "Notechis ater",
+    "Atropoides mexicanus",
+    "Trimeresurus trigonocephalus",
+    "Trimeresurus gramineus",
+    "Trimeresurus malabaricus",
+    "Gloydius brevicauda",
+    "Typhlops vermicularis",
+    "Antaresia stimsoni",
+    "Morelia kinghorni"
+  ]
+}
