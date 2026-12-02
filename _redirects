@@ -1,0 +1,13 @@
+# Snake Menia Premium — Cloudflare Pages redirects
+# This file MUST live at the root of the publish directory (repo root).
+# Rules are evaluated top-down; the first match wins. A request that
+# matches a real static file is served directly before redirects apply.
+# (Verify the catch-all on the live site after first deploy: /nope should
+# return the 404 page with a 404 status, and /species/king-cobra.html
+# must still return 200.)
+
+/sitemap.xml /sitemap.xml 200
+/robots.txt /robots.txt 200
+
+# Everything else that is not a real file -> the custom 404 page.
+/* /404.html 404

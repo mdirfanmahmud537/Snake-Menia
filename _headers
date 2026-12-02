@@ -1,0 +1,28 @@
+# Snake Menia Premium — Cloudflare Pages headers
+# This file MUST live at the root of the publish directory (the repo root
+# here, because wrangler.toml sets pages_build_output_dir = "."). Cloudflare
+# Pages reads _headers / _redirects from the publish root only — a copy
+# under public/ would be served as /public/_headers and never applied.
+#
+# The Content-Security-Policy below is byte-identical to the <meta> CSP in
+# index.html (checked 2026-12-01). Browsers enforce the INTERSECTION of a
+# header CSP and a meta CSP, so keeping them identical avoids surprises.
+# GitHub Pages ignores this file; there the meta tag is the only CSP.
+#
+# connect-src includes wss://*.supabase.co so Supabase Realtime (live
+# messages, species-change broadcasts) can open its WebSocket. Once the
+# project is configured, narrow it to wss://<project-ref>.supabase.co
+# (the ref is the subdomain of the project URL in supabase/config.js).
+
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.inaturalist.org https://en.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  X-Frame-Options: DENY
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+
+# The service worker must always be revalidated so a new release is never
+# stuck behind a stale cached copy.
+/sw.js
+  Cache-Control: no-cache
