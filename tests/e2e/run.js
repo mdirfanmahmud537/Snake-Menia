@@ -1156,6 +1156,30 @@ async function run() {
             return !['node_modules', '.git', 'dist', 'tests', 'backups'].includes(rel.split(path.sep)[0]);
           },
         });
+        // Unconfigure Supabase in the copy ONLY. The live sync (script.js
+        // applyLiveSpecies / the pre-paint cached-set splice) replaces the
+        // SNAKES array with the database set on every load — and the
+        // database still calls the king cobra "King Cobra". Section 19d
+        // asserts on the SNAKES global as loaded from data.js, so with the
+        // sync active the 2nd load reads the DB name even though the SW
+        // correctly serves the edited data.js (the static cache provably
+        // holds the new bytes — CI run #37 failed 5th time running with
+        // the revalidation poll SUCCEEDING). The sync is a separate
+        // feature with its own suites; this section tests the service
+        // worker lifecycle, so the copy runs unconfigured — exactly as
+        // the site behaves with no backend. The 19d assertion is
+        // UNCHANGED. (Locally the sync never runs anyway: the sandbox
+        // blocks the jsdelivr client library, which is why this only
+        // ever failed on the runner, where the sync completes in <2s
+        // and the warm localStorage cache makes the splice synchronous.)
+        fs.writeFileSync(path.join(tmpRoot, 'supabase', 'config.js'),
+          '// e2e PWA copy: Supabase deliberately unconfigured — see run.js §19.\n' +
+          'window.SNAKE_MENIA_CONFIG = {\n' +
+          "  supabaseUrl: '',\n" +
+          "  supabaseAnonKey: '',\n" +
+          '  googleSignInEnabled: false,\n' +
+          "  redirectBase: (typeof window !== 'undefined' && window.location) ? window.location.origin : ''\n" +
+          '};\n');
         return serve(tmpRoot);
       })();
       const copyBase = 'http://127.0.0.1:' + copyServer.port;
