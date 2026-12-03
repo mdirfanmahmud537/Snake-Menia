@@ -202,7 +202,7 @@ duplicate content.
    2. `supabase/seed/002_species.sql`
    Seeds are idempotent (`ON CONFLICT DO NOTHING`) — re-running them
    changes nothing. Expected counts after seeding: **326 species,
-   324 images, 1792 country links, 18 families, 95 countries.**
+   324 images, 1660 country links, 18 families, 95 countries.**
 4. **Create the first admin** (secure bootstrap — see SETUP_GUIDE.md):
    sign up normally in the app, then in the SQL editor run the
    `bootstrap_first_admin('<your-user-uuid>')` function. It refuses to

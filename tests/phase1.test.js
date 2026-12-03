@@ -56,14 +56,14 @@ async function run() {
   // 7. 324 species have a photo
   c.check('324 species have a photo', SNAKES.filter((s) => s.image).length === 324);
 
-  // 8. Region card "Asia" filters library to 146 species
+  // 8. Region card "Asia" filters library to 144 species (2026-12-03 continents recompute: was 146)
   {
     const { window, document } = boot();
     await sleep(80);
     const asia = [...document.querySelectorAll('.region-card')].find((b) => b.textContent.includes('Asia'));
     asia.click();
     await sleep(60);
-    c.check('region card Asia filters library to 146', /of 146 matching/.test(document.getElementById('count').textContent),
+    c.check('region card Asia filters library to 144', /of 144 matching/.test(document.getElementById('count').textContent),
       document.getElementById('count').textContent);
     // 9. Continent chip visible with "Asia", click clears to 326
     const chip = document.getElementById('continentChip');
@@ -76,13 +76,14 @@ async function run() {
     window.close();
   }
 
-  // 10. Country picked (Bangladesh) -> 19 species
+  // 10. Country picked (Bangladesh) -> 33 species (2026-12-03
+  // distribution correction: 19 -> 33)
   {
     const { window, document } = boot();
     await sleep(80);
     window.eval(`selectCountry('Bangladesh')`);
     await sleep(60);
-    c.check('country Bangladesh filters library to 19', /of 19 matching/.test(document.getElementById('count').textContent),
+    c.check('country Bangladesh filters library to 33', /of 33 matching/.test(document.getElementById('count').textContent),
       document.getElementById('count').textContent);
     // 11. Reset syncs country dropdown label to "All countries"
     document.getElementById('reset').click();

@@ -12,9 +12,14 @@
 //     licences).
 //   * species_countries rows: DELETED when data.js no longer lists the
 //     country (V8.0 removed 14 unsupported country claims after a live
-//     Reptile Database re-check). Deletions are the ONLY reason the
-//     file's line count may change: after the run, line count must equal
-//     the original count minus the number of deleted country-link lines.
+//     Reptile Database re-check) and INSERTED when data.js gains one
+//     (the 2026-12-03 distribution correction adds 529 links, removes
+//     661). Either change moves the file's line count: after the run,
+//     line count must equal the original count minus deleted plus added
+//     country-link lines. Inserted links are appended after the species'
+//     last remaining country-link line, in data.js country order — the
+//     file is read as a set by the checks, so intra-species order is
+//     not load-bearing.
 // Deterministic and surgical: only those value tokens are replaced (and
 // only stale country-link lines are removed); every other byte of the
 // seed file (comments, ordering, the family subselect, ON CONFLICT
@@ -130,9 +135,11 @@ function main() {
 
   const lines = fs.readFileSync(SEED, 'utf8').split('\n');
   const origLineCount = lines.length;
-  let speciesChanged = 0, imagesChanged = 0, countryLinksDeleted = 0;
+  let speciesChanged = 0, imagesChanged = 0, countryLinksDeleted = 0, countryLinksAdded = 0;
   let speciesRows = 0, imageRows = 0, countryRows = 0;
   const seenSpecies = new Set(), seenImages = new Set();
+  const presentLinks = new Set(); // data.js links already in the seed
+  const lastCountryLine = {}, lastImageLine = {}, speciesRowLine = {};
   const changes = [];
   const deleteLine = new Set();
 
@@ -152,6 +159,7 @@ function main() {
       const s = byId[id];
       if (!s) throw new Error(`line ${i + 1}: seed species '${id}' has no data.js entry`);
       seenSpecies.add(id);
+      speciesRowLine[id] = i;
       const ci = cols.indexOf('conservation');
       const vi = cols.indexOf('verification');
       const sci = cols.indexOf('scientific_name');
@@ -184,11 +192,14 @@ function main() {
       countryRows++;
       const sid = vals[0].slice(1, -1);
       const code = vals[1].slice(1, -1);
+      lastCountryLine[sid] = i;
       if (!byId[sid]) throw new Error(`line ${i + 1}: seed country link for unknown species '${sid}'`);
       if (!expectedLinks.has(`${sid}|${code}`)) {
         deleteLine.add(i);
         countryLinksDeleted++;
         changes.push(`${sid}: delete country link '${code}' (no longer in data.js)`);
+      } else {
+        presentLinks.add(`${sid}|${code}`);
       }
     } else if (table === 'species_images') {
       imageRows++;
@@ -196,6 +207,7 @@ function main() {
       const s = byId[sid];
       if (!s) throw new Error(`line ${i + 1}: seed image for unknown species '${sid}'`);
       seenImages.add(sid);
+      lastImageLine[sid] = i;
       if (!s.image) throw new Error(`line ${i + 1}: seed has an image row for '${sid}' but data.js has no image`);
       const ui = cols.indexOf('url');
       const cri = cols.indexOf('credit');
@@ -216,19 +228,58 @@ function main() {
   if (speciesRows !== 326) throw new Error(`expected 326 species rows, found ${speciesRows}`);
   if (imageRows !== 324) throw new Error(`expected 324 species_images rows, found ${imageRows}`);
   // Country rows: the seed may hold stale links on the first run after a
-  // data.js removal (1806), but after syncing it must equal the data.js
-  // link count (1792 after the V8.0 removals). Idempotent either way.
-  if (countryRows !== expectedLinks.size + countryLinksDeleted) throw new Error(`country-link count mismatch: seed has ${countryRows}, data.js has ${expectedLinks.size}, ${countryLinksDeleted} stale deleted`);
+  // data.js change, but after syncing it must equal the data.js link
+  // count (1660 after the 2026-12-03 distribution correction: 1792 +
+  // 529 added - 661 removed). Idempotent either way.
+  if (countryRows !== presentLinks.size + countryLinksDeleted) throw new Error(`country-link count mismatch: seed has ${countryRows}, data.js has ${expectedLinks.size} (${presentLinks.size} present + ${expectedLinks.size - presentLinks.size} missing), ${countryLinksDeleted} stale deleted`);
   for (const s of snakes) {
     if (!seenSpecies.has(s.id)) throw new Error(`data.js species '${s.id}' has no seed row`);
     if (s.image && !seenImages.has(s.id)) throw new Error(`data.js image for '${s.id}' has no seed row`);
   }
 
-  // Apply the country-link deletions (the only lines removed) and check
-  // the line-count invariant: original count minus deleted lines.
-  const finalLines = lines.filter((_, i) => !deleteLine.has(i));
-  if (finalLines.length !== origLineCount - countryLinksDeleted) {
-    throw new Error(`line count invariant broken: ${origLineCount} - ${countryLinksDeleted} deleted != ${finalLines.length}`);
+  // Missing links: data.js links not present in the seed. Grouped by
+  // species, in data.js country order, to be appended after that
+  // species' last remaining country-link line.
+  const missingBySpecies = {};
+  for (const s of snakes) {
+    for (const c of (s.countries || [])) {
+      const code = nameToCode[c];
+      const key = `${s.id}|${code}`;
+      if (!presentLinks.has(key)) {
+        (missingBySpecies[s.id] = missingBySpecies[s.id] || []).push(`insert into species_countries (species_id, country_code) values ('${s.id}', '${code}') on conflict do nothing;`);
+        countryLinksAdded++;
+        changes.push(`${s.id}: add country link '${code}' (${c})`);
+      }
+    }
+  }
+
+  // Apply the country-link deletions and insertions, and check the
+  // line-count invariant: original count minus deleted plus added.
+  const insertAfter = {}; // original line index -> new lines to append after it
+  for (const [sid, newLines] of Object.entries(missingBySpecies)) {
+    // Anchor: last remaining country-link line for the species; fall
+    // back to its image line, then its species row.
+    let anchor = null;
+    if (lastCountryLine[sid] !== undefined && !deleteLine.has(lastCountryLine[sid])) anchor = lastCountryLine[sid];
+    else {
+      for (let i = lines.length - 1; i >= 0; i--) {
+        if (deleteLine.has(i)) continue;
+        const mm = lines[i].match(/^insert into species_countries \(species_id, country_code\) values \('([^']*)',/);
+        if (mm && mm[1] === sid) { anchor = i; break; }
+      }
+      if (anchor === null) anchor = lastImageLine[sid] !== undefined ? lastImageLine[sid] : speciesRowLine[sid];
+    }
+    if (anchor === null || anchor === undefined) throw new Error(`no anchor line for ${sid} country-link insertions`);
+    (insertAfter[anchor] = insertAfter[anchor] || []).push(...newLines);
+  }
+  const finalLines = [];
+  for (let i = 0; i < lines.length; i++) {
+    if (deleteLine.has(i)) continue;
+    finalLines.push(lines[i]);
+    if (insertAfter[i]) finalLines.push(...insertAfter[i]);
+  }
+  if (finalLines.length !== origLineCount - countryLinksDeleted + countryLinksAdded) {
+    throw new Error(`line count invariant broken: ${origLineCount} - ${countryLinksDeleted} deleted + ${countryLinksAdded} added != ${finalLines.length}`);
   }
 
   // Post-write verification: re-parse the (possibly new) lines and confirm
@@ -270,13 +321,13 @@ function main() {
   finalLines[0] = `-- Seed: 326 species + primary images + country links (generated from data.js, ${today}; synced by scripts/sync_seed_from_data.js)`;
 
   if (DRY_RUN) {
-    console.log(`DRY RUN — would change ${speciesChanged} species rows + ${imagesChanged} image rows + delete ${countryLinksDeleted} country-link rows (of ${speciesRows} / ${imageRows} / ${countryRows}).`);
+    console.log(`DRY RUN — would change ${speciesChanged} species rows + ${imagesChanged} image rows + delete ${countryLinksDeleted} country-link rows + add ${countryLinksAdded} country-link rows (of ${speciesRows} / ${imageRows} / ${countryRows}).`);
     changes.slice(0, 12).forEach((c) => console.log('  ' + c));
     if (changes.length > 12) console.log(`  ... and ${changes.length - 12} more`);
     return;
   }
   fs.writeFileSync(SEED, finalLines.join('\n'), 'utf8');
-  console.log(`seed synced: ${speciesChanged} species rows + ${imagesChanged} image rows updated + ${countryLinksDeleted} country-link rows deleted (of ${speciesRows} / ${imageRows} / ${countryRows}); line count ${origLineCount} -> ${finalLines.length}.`);
+  console.log(`seed synced: ${speciesChanged} species rows + ${imagesChanged} image rows updated + ${countryLinksDeleted} country-link rows deleted + ${countryLinksAdded} country-link rows added (of ${speciesRows} / ${imageRows} / ${countryRows}); line count ${origLineCount} -> ${finalLines.length}.`);
   console.log(`wrote: ${SEED}`);
 }
 

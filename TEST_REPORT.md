@@ -556,3 +556,49 @@ byte-identical to 014).
   the Storage API, not SQL). The browser task verifies RLS is on with
   `select relrowsecurity from pg_class where oid =
   'storage.objects'::regclass;` (must return true) after 020 succeeds.
+
+## Distribution correction — 2026-12-03 (post-V8.0)
+
+Full re-derivation of every species' `countries` from its Reptile
+Database distribution text (trigger: user reported *Naja naja* missing
+from Bangladesh, among others). Applied totals: **233 species changed,
+529 additions, 661 removals; country links 1,792 → 1,660; Bangladesh
+19 → 33**. The corrections file's raw totals (239 / 542 / 673) were NOT
+applied as-is: a forensic audit against each entry's own RD text
+excluded 13 false additions (Taiwan ×6, United Kingdom ×2, Georgia ×5
+— the US state) and restored 12 wrongly-removed countries. See
+DATA_VERIFICATION_REPORT.md Phase 9 for the full audit. All counts
+below are runs performed in this turn, not copied from an earlier pass.
+
+### Test results (real runs, 2026-12-03)
+
+| Command | Result |
+|---|---|
+| `npm run check` | exit 0 |
+| `npm test` | **470 passed, 0 failed** (74.7 s) — same 14 suites; Phase 1: 19, Phase 2: 22 (both now assert Bangladesh = 33), Phase 8: 26, V3.0: 26, Native i18n: 42, Images: 35, Bundler: 15, Data integrity: 22, SEO: 38, PWA: 46, Auth: 38, Sync: 73, Storage: 27, Community + messaging: 41. |
+| `node scripts/verify_science.js` | **18,828 passed, 0 failed** (rollup 317 partially verified + 9 requires expert review — unchanged; the surgical verification refresh changed only `fields.countries`/`fields.distribution`, countryMatch 1,498/1,660). |
+| `node data/sync_check.js` | **0 mismatches** (326 species / 324 images / **1,660 country links** / 978 references / 324 overlay images / 326 overlay species updates). |
+| `node scripts/generate_seed.js` | species 326, references 978, image attributions 324, species updates 326; overlay byte-identical to the pre-correction file except the generated timestamp. |
+| `node scripts/sync_seed_from_data.js` (dry-run then real) | 0 species rows + 0 image rows changed + **661 country-link rows deleted + 529 added**; line count 2,446 → 2,314; post-write verification (re-parses the new lines) passed. |
+| `supabase/seed/003_distribution_fix.sql` | Verified by simulation against the old seed: 661 DELETEs + 529 INSERTs, every delete in the old seed and not in the new, every insert in the new and not in the old; applying it to the old link set yields exactly the new set (1,660); a second application is a no-op (idempotent). Not applied to any database in this turn — it runs on the hosted DB only after the in-flight old-data seed load finishes. |
+| `node scripts/generate_species_pages.js` (SITE_BASE_URL) | exit 0; **326 pages, sitemap 330 URLs**; exactly **233 species pages changed** (matching the 233 changed species); sitemap.xml and robots.txt unchanged. |
+| `npm run build` with `SITE_BASE_URL` | exit 0, **dist/ 1,045 files, 68 MB**, verification passed; bundle saved 348,612 bytes across 18 files. |
+| `npm run test:e2e` (root) | **146 passed, 0 failed** (exit 0, ~4.3 min) — atlas section green; popups computed from data.js at test time now read BD 33 / IN 58 / AU 56 / FR 10 / SG 27. |
+| `npm run test:e2e` (dist, `DIST_DIR=dist`) | **146 passed, 0 failed** (exit 0, ~4.3 min) — run against the fresh dist rebuild above. |
+| `./tests/db/migration_test.sh` fresh + existing | **400 PASS / 0 FAIL / 9 SKIP per path, both paths ALL GREEN** (exit 0; log `/tmp/qv_dist_db.log`) — 391 SQL checks + 9 shell-script checks. Per-suite identical on both paths: RLS 76/0/1, auth 10/0, storage 7/0/4, quiz 29/0, rate limits 19/0/1, storage refs 21/0/1, publish 20/0, community 34/0, deletion 39/0, deletion_v2 45/0, quiz hardening 19/0, storage quota 6/0/1, security audit 24/0, publish concurrency 15/0, security audit v8 13/0, suspension guard 8/0, owner folder 6/0. Seed idempotency **326/324/1,660** on both paths; V5/V6/V7/V8 checkpoints all OK at 326/324/1,660. Setup note: PostgreSQL was down after a VM restart — started with `pg_ctlcluster 16 main start`; the DB superuser role `root` did not survive the restart — recreated (`CREATE ROLE root SUPERUSER LOGIN`, test cluster only, the documented approach in `migration_test.sh`'s header), after which both paths passed. |
+
+### Notes
+
+- The full verification builder (`scripts/build_field_verification.js`)
+  was deliberately NOT re-run: it would have silently rewritten
+  descriptive-field states (pre-existing builder drift — see
+  DATA_VERIFICATION_REPORT.md Phase 9). The surgical
+  `scripts/refresh_verification_countries.js` recomputed only the
+  countries/distribution fields and is idempotent (second run: 0 changes).
+- `continents[]` was deliberately NOT recomputed: 43 species would
+  change (see DATA_VERIFICATION_REPORT.md Phase 9). Open decision for
+  the parent.
+- The seed chunks under `supabase/seed/chunks/` are still the OLD-data
+  (1,792-link) snapshot for the in-flight hosted seed load — they were
+  intentionally NOT regenerated here. Re-split them from the new
+  002_species.sql after that load finishes, before pushing.

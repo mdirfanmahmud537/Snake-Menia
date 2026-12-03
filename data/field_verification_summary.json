@@ -43,17 +43,17 @@
     },
     "distribution": {
       "unverified": 14,
-      "editorial": 8,
-      "partially verified": 183,
+      "editorial": 0,
+      "partially verified": 191,
       "fully verified": 121,
       "disputed": 0,
       "requires expert review": 0
     },
     "countries": {
-      "unverified": 24,
+      "unverified": 15,
       "editorial": 0,
-      "partially verified": 173,
-      "fully verified": 129,
+      "partially verified": 16,
+      "fully verified": 295,
       "disputed": 0,
       "requires expert review": 0
     },
@@ -111,8 +111,8 @@
     "requires expert review": 9
   },
   "countryMatch": {
-    "matched": 1073,
-    "total": 1792
+    "matched": 1498,
+    "total": 1660
   },
   "disputed": {
     "family": [

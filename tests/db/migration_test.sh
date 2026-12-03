@@ -168,19 +168,19 @@ seed_twice_and_check() { # seed_twice_and_check <db>
     echo "FAIL: seed is not idempotent ($c1 != $c2)" >&2
     exit 1
   fi
-  if [ "$c1" != "326/324/1792/18/95" ]; then
-    echo "FAIL: unexpected seed counts (expected 326/324/1792/18/95, got $c1)" >&2
+  if [ "$c1" != "326/324/1660/18/95" ]; then
+    echo "FAIL: unexpected seed counts (expected 326/324/1660/18/95, got $c1)" >&2
     exit 1
   fi
-  echo "    seed idempotency OK (326 species, 324 images, 1792 country links)"
+  echo "    seed idempotency OK (326 species, 324 images, 1660 country links)"
 }
 
 check_v5_checkpoint() { # check_v5_checkpoint <db> — state right after 006
   local db="$1" counts quiz_tables
   echo "--- V5.0 upgrade checkpoint (post-006, pre-007): seed intact, no quiz tables"
   counts=$(run_query "$db" "select (select count(*) from species)::text || '/' || (select count(*) from species_images)::text || '/' || (select count(*) from species_countries)::text;")
-  if [ "$counts" != "326/324/1792" ]; then
-    echo "FAIL: V5.0 checkpoint counts changed (expected 326/324/1792, got $counts)" >&2
+  if [ "$counts" != "326/324/1660" ]; then
+    echo "FAIL: V5.0 checkpoint counts changed (expected 326/324/1660, got $counts)" >&2
     exit 1
   fi
   quiz_tables=$(run_query "$db" "select count(*) from information_schema.tables where table_schema='public' and table_name in ('quiz_sessions','quiz_session_questions','quiz_answers','rate_limit_events');")
@@ -188,15 +188,15 @@ check_v5_checkpoint() { # check_v5_checkpoint <db> — state right after 006
     echo "FAIL: V6.0 quiz tables already exist before 007 ($quiz_tables)" >&2
     exit 1
   fi
-  echo "    V5.0 checkpoint OK (326/324/1792, no quiz tables)"
+  echo "    V5.0 checkpoint OK (326/324/1660, no quiz tables)"
 }
 
 check_v6_upgrade() { # check_v6_upgrade <db> — state after 007..010
   local db="$1" counts new_tables new_cols guard
   echo "--- V6.0 upgrade verification (post-007..010): no data loss, new objects present"
   counts=$(run_query "$db" "select (select count(*) from species)::text || '/' || (select count(*) from species_images)::text || '/' || (select count(*) from species_countries)::text;")
-  if [ "$counts" != "326/324/1792" ]; then
-    echo "FAIL: V6.0 upgrade lost seed data (expected 326/324/1792, got $counts)" >&2
+  if [ "$counts" != "326/324/1660" ]; then
+    echo "FAIL: V6.0 upgrade lost seed data (expected 326/324/1660, got $counts)" >&2
     exit 1
   fi
   new_tables=$(run_query "$db" "select count(*) from information_schema.tables where table_schema='public' and table_name in ('quiz_sessions','quiz_session_questions','quiz_answers','rate_limit_events');")
@@ -214,7 +214,7 @@ check_v6_upgrade() { # check_v6_upgrade <db> — state after 007..010
     echo "FAIL: old submit_quiz_result() is not the disabled guard" >&2
     exit 1
   fi
-  echo "    V6.0 upgrade OK (326/324/1792 intact, 4 new tables, 10 new columns, old quiz function disabled)"
+  echo "    V6.0 upgrade OK (326/324/1660 intact, 4 new tables, 10 new columns, old quiz function disabled)"
 }
 
 run_v6_chain() { # run_v6_chain <db> — shared by both paths
@@ -246,8 +246,8 @@ check_v7_upgrade() { # check_v7_upgrade <db> — state after 011..015
   local db="$1" counts new_tables new_cols guard binding helper policy
   echo "--- V7.0 upgrade verification (post-011..015): no data loss, new objects present"
   counts=$(run_query "$db" "select (select count(*) from species)::text || '/' || (select count(*) from species_images)::text || '/' || (select count(*) from species_countries)::text;")
-  if [ "$counts" != "326/324/1792" ]; then
-    echo "FAIL: V7.0 upgrade lost seed data (expected 326/324/1792, got $counts)" >&2
+  if [ "$counts" != "326/324/1660" ]; then
+    echo "FAIL: V7.0 upgrade lost seed data (expected 326/324/1660, got $counts)" >&2
     exit 1
   fi
   new_tables=$(run_query "$db" "select count(*) from information_schema.tables where table_schema='public' and table_name in ('account_deletion_requests');")
@@ -280,7 +280,7 @@ check_v7_upgrade() { # check_v7_upgrade <db> — state after 011..015
     echo "FAIL: 'participants readable' policy does not use is_conversation_participant() after 015" >&2
     exit 1
   fi
-  echo "    V7.0 upgrade OK (326/324/1792 intact, deletion queue + 5 community columns, old quiz function disabled, can_view_post viewer-bound, participants policy fixed)"
+  echo "    V7.0 upgrade OK (326/324/1660 intact, deletion queue + 5 community columns, old quiz function disabled, can_view_post viewer-bound, participants policy fixed)"
 }
 
 run_v7_chain() { # run_v7_chain <db> — shared by both paths
@@ -321,8 +321,8 @@ check_v8_upgrade() { # check_v8_upgrade <db> — state after 016..020
   local db="$1" counts cols states guard lock bump guard018 fn018 fn019
   echo "--- V8.0 upgrade verification (post-016..020): no data loss, new objects present"
   counts=$(run_query "$db" "select (select count(*) from species)::text || '/' || (select count(*) from species_images)::text || '/' || (select count(*) from species_countries)::text;")
-  if [ "$counts" != "326/324/1792" ]; then
-    echo "FAIL: V8.0 upgrade lost seed data (expected 326/324/1792, got $counts)" >&2
+  if [ "$counts" != "326/324/1660" ]; then
+    echo "FAIL: V8.0 upgrade lost seed data (expected 326/324/1660, got $counts)" >&2
     exit 1
   fi
   cols=$(run_query "$db" "select count(*) from information_schema.columns where table_schema='public' and ((table_name='profiles' and column_name='deletion_in_progress') or (table_name='account_deletion_requests' and column_name in ('data_purged_at','storage_cleaned_at','auth_deleted_at','storage_inventory','storage_cleanup','purge_summary','failed_step','last_error','attempt_count')));")
@@ -365,7 +365,7 @@ check_v8_upgrade() { # check_v8_upgrade <db> — state after 016..020
     echo "FAIL: V8.0 owner-folder helper missing, not SECURITY DEFINER, or no search_path (expected 1, got $fn019)" >&2
     exit 1
   fi
-  echo "    V8.0 upgrade OK (326/324/1792 intact, v2 deletion states + guard flag + 21 guard triggers, global version row-lock, 9 new functions, suspension target-role guard, public.is_owner_folder)"
+  echo "    V8.0 upgrade OK (326/324/1660 intact, v2 deletion states + guard flag + 21 guard triggers, global version row-lock, 9 new functions, suspension target-role guard, public.is_owner_folder)"
 }
 
 run_v8_chain() { # run_v8_chain <db> — shared by both paths

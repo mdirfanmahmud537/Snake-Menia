@@ -33,7 +33,7 @@ functions, 79 named triggers (77 in `public` incl. the 21 deletion
 guard triggers + the suspension guard trigger, + 2 on `auth.users`), 120 RLS policies, RLS enabled
 on 47/49 tables** (the only two without RLS are the test-only
 `test_results` / `test_scratch`). Seed counts: 326 species, 324 images,
-1792 species–country links, 18 families, 95 countries.
+1660 species–country links, 18 families, 95 countries.
 Per-path test totals: **400 PASS, 0 FAIL, 9 SKIP** (both paths, fresh +
 existing; V8.0 §20 was 394/0/8 — the +6 PASS are the 019 owner-folder
 suite, and the +1 SKIP is its hosted-Storage-only policy check).
@@ -49,7 +49,7 @@ suite, and the +1 SKIP is its hosted-Storage-only policy check).
 | `species` | `id` text PK (slug), `scientific_name` unique, `family_id` FK, `rating` 0–5 check, `archived`, `verified_at`, `verified_by` | 326 species. Public read excludes `archived`; admins see all. `verified_at`/`verified_by` added by 010 (values from the seed sync, `data/seed_sync.md`) |
 | `species_images` | `id` serial PK, `species_id` FK, `url`, `credit`, `license`, `source_url`, `photographer`, `media_type`, `is_primary` | `UNIQUE(species_id, url)` — makes the seed repeatable. `photographer`/`media_type` added by 010 (data.js `imagePhotographer` / `mediaType`; 315 / 322 images) |
 | `species_references` | `id` serial PK, `species_id` FK, `title`, `url`, `source`, `verified_at` | `verified_at` NULL = unverified |
-| `species_countries` | PK `(species_id, country_code)` | 1792 links |
+| `species_countries` | PK `(species_id, country_code)` | 1660 links |
 
 ### Users & roles
 
