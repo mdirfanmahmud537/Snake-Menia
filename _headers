@@ -1,8 +1,9 @@
 # Snake Menia Premium — Cloudflare Pages headers
-# This file MUST live at the root of the publish directory (the repo root
-# here, because wrangler.toml sets pages_build_output_dir = "."). Cloudflare
-# Pages reads _headers / _redirects from the publish root only — a copy
-# under public/ would be served as /public/_headers and never applied.
+# This file MUST live at the root of the publish directory (dist/ —
+# build_dist.js copies it there — because wrangler.toml sets
+# pages_build_output_dir = "dist"). Cloudflare Pages reads _headers /
+# _redirects from the publish root only — a copy under public/ would
+# be served as /public/_headers and never applied.
 #
 # The Content-Security-Policy below is byte-identical to the <meta> CSP in
 # index.html (checked 2026-12-01). Browsers enforce the INTERSECTION of a

@@ -125,8 +125,8 @@ secret scan fails the build if a real key is ever committed).
    - `CLOUDFLARE_ACCOUNT_ID` = ID from step 3
 5. In GitHub: Actions → "Deploy to Cloudflare Pages (manual)" →
    Run workflow. (It is manual-only by design — nothing auto-deploys.)
-6. First deploy creates the project `snake-menia-premium` at
-   `https://snake-menia-premium.pages.dev`. Verify the homepage loads,
+6. First deploy creates the project `snakemenia` at
+   `https://snakemenia.pages.dev`. Verify the homepage loads,
    then check a species page and the offline page.
 7. Security headers come from `_headers` at the repo root (Cloudflare
    reads `_headers`/`_redirects` from the publish-directory root only).
@@ -219,7 +219,7 @@ duplicate content.
      `https://<your-project-ref>.supabase.co/auth/v1/callback`.
 7. **Redirect URLs:** Dashboard → Authentication → URL Configuration.
    Set Site URL to the deployed frontend origin
-   (e.g. `https://snake-menia-premium.pages.dev`) and add it plus
+   (e.g. `https://snakemenia.pages.dev`) and add it plus
    `http://localhost:8000` (local testing) to Redirect URLs. The app
    derives all auth redirects from `window.location.origin`.
 8. **Verify:** sign up with two test accounts; confirm each sees only

@@ -5,10 +5,10 @@
 # copying the public files). `node scripts/build_dist.js` assembles dist/
 # (public files only — no tests, migrations, .env or reports) and that is
 # what gets published. Deploy with:
-#   node scripts/build_dist.js && wrangler pages deploy dist --project-name=snake-menia-premium
+#   node scripts/build_dist.js && wrangler pages deploy dist --project-name=snakemenia
 # or via the GitHub Actions workflow .github/workflows/deploy-cloudflare.yml
 # (manual only — it never runs automatically).
 
-name = "snake-menia-premium"
+name = "snakemenia"
 compatibility_date = "2026-12-01"
 pages_build_output_dir = "dist"

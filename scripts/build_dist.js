@@ -73,6 +73,7 @@ const INCLUDE_DIRS = [
   'species', // 326 generated species pages
   'assets', // self-hosted Leaflet (V8.0 atlas) + images
   'locales', // native i18n dictionaries (V8.0, 22 languages)
+  '.well-known', // Digital Asset Links (assetlinks.json) — Android TWA / app links
 ];
 const INCLUDE_SUPABASE = [
   // Runtime client modules only. migrations/, seed/ and

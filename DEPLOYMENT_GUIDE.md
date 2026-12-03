@@ -22,7 +22,7 @@ quota-exhaustion behaviour, update procedure, and rollback — is in:
 - Hosting config: `wrangler.toml`, `_headers`, `_redirects` at the repo
   root (Cloudflare Pages reads them from the publish-directory root).
 - Target URLs (planned, not live):
-  - Cloudflare Pages: `https://snake-menia-premium.pages.dev`
+  - Cloudflare Pages: `https://snakemenia.pages.dev`
   - GitHub Pages: `https://mdirfanmahmud537.github.io/Snake-Menia/`
 - Target architecture: static frontend on Cloudflare Pages or GitHub
   Pages + Supabase (PostgreSQL + Auth + Storage) free tier + PWA.

@@ -256,7 +256,7 @@ change that should be reflected in search results:
    canonical/OG/sitemap links comes from the `SITE_BASE_URL` env var
    (default: the already-published GitHub Pages address); pass a
    different base when deploying elsewhere, e.g.
-   `SITE_BASE_URL=https://snake-menia.pages.dev node scripts/generate_species_pages.js`.
+   `SITE_BASE_URL=https://snakemenia.pages.dev node scripts/generate_species_pages.js`.
    The sitemap lists public pages only (home + 326 species + privacy +
    guidelines + install = 330 URLs); account pages (dashboard,
    community, admin, auth, messages) are excluded and carry `noindex`.

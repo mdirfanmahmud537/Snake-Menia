@@ -14,9 +14,9 @@ window.SNAKE_MENIA_CONFIG = {
   // Supabase dashboard (Authentication -> Providers -> Google) on
   // 2026-12-03 with the Google Cloud OAuth client "Snake Menia web"
   // (project "snake-menia"). The "Continue with Google" button now
-  // shows on every page. The OAuth consent screen is in Testing mode,
-  // so only the test user (mdirfanmahmud537@gmail.com) can sign in
-  // with Google until the app is published.
+  // shows on every page. The OAuth consent screen was published to
+  // production on 2026-12-03, so any user with a Google account can
+  // sign in with Google (no longer test users only).
   googleSignInEnabled: true,
   // All auth redirects (Google sign-in, email verification, password recovery)
   // derive from this origin — never hardcode localhost or a GitHub Pages URL.
