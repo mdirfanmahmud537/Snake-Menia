@@ -1,0 +1,99 @@
+# Snake Menia Premium — Deploy to Cloudflare Pages (MANUAL ONLY)
+#
+# This workflow NEVER runs automatically. It runs only when someone clicks
+# "Run workflow" in the Actions tab (workflow_dispatch). Do not add a
+# push/pull_request trigger — the user has not authorized automatic
+# deployment.
+#
+# Setup (one time, in the GitHub repository settings):
+#   1. Create a free Cloudflare account at https://dash.cloudflare.com
+#   2. Create an API token: My Profile -> API Tokens -> Create Token ->
+#      use the "Edit Cloudflare Workers" template (it includes Pages
+#      permissions), or a custom token with Account:Cloudflare Pages:Edit
+#      and Zone:Page Rules:Edit if you add a custom domain later.
+#   3. Find your Account ID on the Cloudflare dashboard (right sidebar).
+#   4. In this repo: Settings -> Secrets and variables -> Actions ->
+#      New repository secret:
+#        CLOUDFLARE_API_TOKEN  = the token from step 2
+#        CLOUDFLARE_ACCOUNT_ID = the account ID from step 3
+#   5. Run this workflow. The build step regenerates the species pages +
+#      sitemap from data.js (so a data change is reflected in the static
+#      pages) and assembles dist/ (public files only). The publish
+#      directory is dist/, not the repository root.
+#
+# Free-plan facts (checked 2026-12-01 against Cloudflare's published
+# limits): 500 builds/month, 1 concurrent build, 20-minute build timeout,
+# 20,000 files per deployment, 25 MiB per file, unlimited static
+# bandwidth/requests, 100 custom domains per project. No card required.
+# The site uses no Pages Functions, so the Workers free quota
+# (100,000 requests/day) does not apply.
+#
+# Alternative host: .github/workflows/deploy-pages.yml (GitHub Pages).
+
+name: Deploy to Cloudflare Pages (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_base_url:
+        description: 'REQUIRED: production base URL for canonical links + sitemap + robots (e.g. https://snake-menia.pages.dev). Production builds have no default base URL.'
+        required: true
+        default: ''
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    name: Publish static site to Cloudflare Pages
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Production builds REQUIRE an explicitly configured production URL
+      # (V7.0 §9): there is no silent fallback to a hardcoded address.
+      # The guard below fails the workflow when the input is empty, and the
+      # generator itself fails when REQUIRE_SITE_BASE_URL=1 is set without
+      # SITE_BASE_URL — two independent checks, so a deployment can never
+      # ship canonical / OG / sitemap / robots URLs for the wrong host.
+      - name: Require an explicit production URL
+        run: |
+          if [ -z "${{ inputs.site_base_url }}" ]; then
+            echo "::error::site_base_url is required — production builds have no default base URL."
+            echo "Enter the production address (e.g. https://snake-menia.pages.dev) when running this workflow."
+            exit 1
+          fi
+
+      # Regenerates species/*.html + sitemap.xml + robots.txt from data.js
+      # whenever the data changed, so the static pages never lag the dataset.
+      # SITE_BASE_URL is the production base (canonical/OG/sitemap/robots);
+      # it is passed explicitly — never defaulted inside the build.
+      - name: Regenerate species pages + sitemap from data.js
+        run: node scripts/generate_species_pages.js
+        env:
+          SITE_BASE_URL: ${{ inputs.site_base_url }}
+          REQUIRE_SITE_BASE_URL: '1'
+
+      # Assembles dist/ (public files only) and verifies it contains no
+      # .env, no service-role key, no migration SQL and no test fixtures.
+      # Also requires SITE_BASE_URL and verifies the generated files embed
+      # exactly that base — a mismatch fails the build instead of shipping
+      # wrong canonical URLs.
+      - name: Build dist/
+        run: node scripts/build_dist.js
+        env:
+          SITE_BASE_URL: ${{ inputs.site_base_url }}
+
+      - name: Publish to Cloudflare Pages
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy dist --project-name=snake-menia-premium
+          # wrangler.toml pins the project name and output directory (dist/).
