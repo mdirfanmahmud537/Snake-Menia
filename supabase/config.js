@@ -10,6 +10,13 @@
 window.SNAKE_MENIA_CONFIG = {
   supabaseUrl: 'https://wmoublutvtsfwfudvejl.supabase.co',
   supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indtb3VibHV0dnRzZndmdWR2ZWpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNjkwMzcsImV4cCI6MjExMTg0NTAzN30.CWswypQMHdbMBgzbPHay0rzz9JO_Mr8lE8PpUnzG5Xk',
+  // Google sign-in is OFF until the Google provider is enabled in the
+  // Supabase dashboard (Authentication -> Providers -> Google) with a
+  // Google Cloud OAuth client (Client ID + Secret). While false, the
+  // "Continue with Google" button is hidden on every page so nobody is
+  // sent to Supabase's "Unsupported provider: provider is not enabled"
+  // error page. Set to true ONLY after the provider is enabled.
+  googleSignInEnabled: false,
   // All auth redirects (Google sign-in, email verification, password recovery)
   // derive from this origin — never hardcode localhost or a GitHub Pages URL.
   // In the Supabase dashboard, add this same origin to

@@ -791,6 +791,10 @@ function resetLocalSessionData(){
 }
 async function initAuth(){
   const area=$('authArea');if(!area)return;
+  // Hide the Google button while the Google provider is disabled in
+  // Supabase (otherwise it dead-ends on a raw "provider is not enabled"
+  // error page). Email sign-in is unaffected.
+  if(Auth&&Auth.applyGoogleSignInVisibility)Auth.applyGoogleSignInVisibility();
   $('closeAuth').addEventListener('click',()=>closeDialogEl('authDialog'));
   $('authDialog').addEventListener('click',e=>{if(e.target===$('authDialog'))closeDialogEl('authDialog');});
   document.querySelectorAll('#authDialog [data-auth-tab]').forEach(b=>b.addEventListener('click',()=>setAuthTab(b.dataset.authTab)));

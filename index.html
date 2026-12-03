@@ -238,10 +238,10 @@
         <div id="authCheckEmail" hidden>
           <p class="auth-note" id="authCheckEmailText" data-i18n="auth.checkEmail">Check your email for the link.</p>
         </div>
-        <p class="auth-divider" data-i18n="auth.or">— or —</p>
+        <p class="auth-divider" data-i18n="auth.or" data-google-only>— or —</p>
         <button class="btn btn-outline auth-google" id="authGoogleBtn" type="button" data-i18n="auth.googleContinue">Continue with Google</button>
         <p class="auth-error" id="authGoogleError" hidden></p>
-        <p class="auth-note" style="margin-top:14px">Google sign-in needs the Google provider enabled in the Supabase dashboard. By signing in you agree to the <a href="privacy.html">privacy policy</a> and <a href="guidelines.html">community guidelines</a>.</p>
+        <p class="auth-note" style="margin-top:14px" data-google-only>Google sign-in needs the Google provider enabled in the Supabase dashboard. By signing in you agree to the <a href="privacy.html">privacy policy</a> and <a href="guidelines.html">community guidelines</a>.</p>
       </div>
     </div>
   </dialog>

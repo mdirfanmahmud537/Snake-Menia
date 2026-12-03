@@ -120,10 +120,40 @@
 
   async function signInWithGoogle() {
     if (!isConfigured()) return { configured: false };
+    // Never redirect to Supabase's Google authorize URL while the provider
+    // is disabled — Supabase answers that with a raw 400 JSON page
+    // ("Unsupported provider: provider is not enabled") instead of an
+    // error the site can show. The button is hidden in that state too;
+    // this guard is the backstop.
+    if (!isGoogleSignInEnabled()) return { configured: true, error: { message: 'Google sign-in is not enabled yet. Please sign in with email instead.' } };
     var sb = await loadClient();
     // Google OAuth needs the provider enabled in the Supabase dashboard
     // (Authentication -> Providers -> Google) with a Google Cloud client.
     return sb.auth.signInWithOAuth({ provider: 'google', options: { redirectTo: authPageUrl() } });
+  }
+
+  // True only when the site owner has enabled the Google provider in the
+  // Supabase dashboard AND flipped googleSignInEnabled in config.js.
+  function isGoogleSignInEnabled() {
+    try {
+      var cfg = (typeof window !== 'undefined' && window.SNAKE_MENIA_CONFIG) || {};
+      return cfg.googleSignInEnabled === true;
+    } catch (e) { return false; }
+  }
+
+  // Hide the "Continue with Google" section (button, divider, error, note)
+  // on the current page while Google sign-in is disabled. Safe to call on
+  // any page: it no-ops when the elements are absent.
+  function applyGoogleSignInVisibility() {
+    if (isGoogleSignInEnabled()) return;
+    try {
+      var btn = document.getElementById('authGoogleBtn');
+      if (btn) btn.hidden = true;
+      var err = document.getElementById('authGoogleError');
+      if (err) err.hidden = true;
+      var marked = document.querySelectorAll('[data-google-only]');
+      for (var i = 0; i < marked.length; i++) marked[i].hidden = true;
+    } catch (e) { /* never break sign-in for a visibility tweak */ }
   }
 
   async function signOut() {
@@ -278,6 +308,7 @@
     isConfigured, loadClient, getInitError, redirectBase, authPageUrl,
     signUp, signIn, signInWithGoogle, signOut, resetPassword, updatePassword,
     getSession, restoreSession, onAuthChange, getUserRole,
-    migrateGuestFavourites, migrateGuestCollections, requestAccountDeletion
+    migrateGuestFavourites, migrateGuestCollections, requestAccountDeletion,
+    isGoogleSignInEnabled, applyGoogleSignInVisibility
   };
 })();
