@@ -2,8 +2,11 @@
 #
 # This workflow NEVER runs automatically. It runs only when someone clicks
 # "Run workflow" in the Actions tab (workflow_dispatch). Do not add a
-# push/pull_request trigger — the user has not authorized automatic
-# deployment.
+# push/pull_request trigger — automatic deployment is handled by the
+# Cloudflare dashboard Git integration (the Pages project is connected
+# to this repository and deploys main automatically), not by this
+# workflow. This workflow exists only for a manual, one-off deploy
+# (e.g. to test a deploy with a different site_base_url).
 #
 # Setup (one time, in the GitHub repository settings):
 #   1. Create a free Cloudflare account at https://dash.cloudflare.com
@@ -36,7 +39,7 @@ on:
   workflow_dispatch:
     inputs:
       site_base_url:
-        description: 'REQUIRED: production base URL for canonical links + sitemap + robots (e.g. https://snake-menia.pages.dev). Production builds have no default base URL.'
+        description: 'REQUIRED: production base URL for canonical links + sitemap + robots (e.g. https://snakemenia.pages.dev). Production builds have no default base URL.'
         required: true
         default: ''
 
@@ -66,7 +69,7 @@ jobs:
         run: |
           if [ -z "${{ inputs.site_base_url }}" ]; then
             echo "::error::site_base_url is required — production builds have no default base URL."
-            echo "Enter the production address (e.g. https://snake-menia.pages.dev) when running this workflow."
+            echo "Enter the production address (e.g. https://snakemenia.pages.dev) when running this workflow."
             exit 1
           fi
 
@@ -95,5 +98,5 @@ jobs:
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=snake-menia-premium
+          command: pages deploy dist --project-name=snakemenia
           # wrangler.toml pins the project name and output directory (dist/).
