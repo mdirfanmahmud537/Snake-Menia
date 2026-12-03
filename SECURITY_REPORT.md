@@ -71,6 +71,13 @@ trigger function `reject_write_while_deleting`), **78 named triggers**
 `suspension_guard_tests.sql` (8/0) + one audit-v8 check (g) →
 **394 PASS / 0 FAIL / 8 SKIP per path**; live inventory post-018:
 **61 SECURITY DEFINER functions, 79 named triggers** (see V8.0 §14).
+§15 live setup (2026-12-03) added migration 019 (storage-schema fix:
+`public.is_owner_folder()` — hosted Supabase denies CREATE inside the
+`storage` schema, error 42501, so 006 can never run there) +
+`owner_folder_tests.sql` (6/0) + audit-v8 allow-lists 10 / 34 →
+**400 PASS / 0 FAIL / 9 SKIP per path**; live inventory post-019:
+**62 SECURITY DEFINER functions, 79 named triggers** (unchanged),
+120 RLS policies (unchanged).
 **V5.0 Phase 2 (2026-12-01) — storage + auth trigger, also tested locally:**
 the runner now also applies `005_auth.sql` + `tests/db/auth_tests.sql`
 (**10 PASS, 0 FAIL** — profile auto-created with role `user`, hostile
@@ -243,15 +250,15 @@ and `is_public` in sync).
 
 - `anon`: SELECT on public encyclopedia tables, public posts/comments/
   reactions, public collections, announcements, `public_sightings`,
-  `leaderboard`; EXECUTE on the nine caller-bound functions only
+  `leaderboard`; EXECUTE on the ten caller-bound functions only
   (the seven policy helpers `is_admin`, `is_moderator`,
   `is_suspended`, `is_blocked_between`, `can_view_post`,
   `media_is_visible`, `is_conversation_participant`, plus
-  `is_moderator_or_admin` and `peer_display_name` — all nine take no
+  `is_moderator_or_admin`, `is_owner_folder` and `peer_display_name` — all ten take no
   unbound user parameter; the five 002 helpers also carry the default
   PUBLIC grant, while `media_is_visible` and
   `is_conversation_participant` are granted to the API roles only;
-  all nine are anon-executable, which is what the policies need).
+  all ten are anon-executable, which is what the policies need).
   No INSERT/UPDATE/DELETE anywhere; no access to
   `sighting_locations`, `user_roles`, private data, or privileged
   functions.
@@ -969,8 +976,10 @@ end-to-end suspension-flow probe against the live test DB, and a
 structural review of the `delete-account` Edge Function v2. Two
 findings: one fixed in this pass (CSP gap); the suspension hole and
 the frame-ancestors gap were fixed in the §20 final pass (see
-Findings 2–3). §20 totals are now **394 PASS / 0 FAIL / 8 SKIP per
-path** (385 + 8 suspension-guard tests + 1 audit-v8 check).
+Findings 2–3); the hosted-Supabase storage-schema block was fixed by
+migration 019 during the §15 live setup (see Finding 5). 019 totals
+are now **400 PASS / 0 FAIL / 9 SKIP per path** (391 SQL + 9 shell;
++6 owner-folder checks + 1 SKIP vs §20).
 
 ### Live inventory (measured, not copied from an old table)
 - 49 tables in `public` (47 application tables with RLS enabled; the
@@ -978,15 +987,16 @@ path** (385 + 8 suspension-guard tests + 1 audit-v8 check).
   `test_scratch`); 3 views (52 rows in `information_schema.tables` —
   tables + views).
 - 120 RLS policies (unchanged since V6.0).
-- 61 SECURITY DEFINER functions (post-018); **0 without `search_path` set**.
+- 62 SECURITY DEFINER functions (post-019); **0 without `search_path` set**.
   79 named triggers; 3 views.
-- Anon-executable functions are exactly the nine caller-bound
+- Anon-executable functions are exactly the ten caller-bound
   functions (`can_view_post`, `is_admin`, `is_blocked_between`,
   `is_conversation_participant`, `is_moderator`,
-  `is_moderator_or_admin`, `is_suspended`, `media_is_visible`,
+  `is_moderator_or_admin`, `is_owner_folder`, `is_suspended`,
+  `media_is_visible`,
   `peer_display_name`). `security_audit_tests.sql` (24/0) and
   `security_audit_v8_tests.sql` (13/0) both pass; the allow-list now
-  holds 33 functions.
+  holds 34 functions.
 - `npm test`: **470 passed, 0 failed** (14 suites). `npm run check`:
   exit 0. `node data/sync_check.js`: 0 mismatches (326/324/1792).
   e2e root: **146 passed, 0 failed** (dist re-run in TEST_REPORT.md
@@ -1064,14 +1074,50 @@ inventory. Not a data-leak risk (the objects stay in a private
 bucket), but the purge is not provably complete for very large
 accounts.
 
-### Stale note (docs only, no action needed now)
-The `supabase/storage_policies.sql` mirror file's header still says
+### Finding 5 (Medium) — migration 006 cannot run on hosted Supabase (42501) — FIXED by migration 019
+During the §15 live setup (2026-12-03) the browser ran migrations
+001–005 successfully, then 006 failed in the Supabase SQL Editor and
+rolled back entirely: `ERROR: 42501: permission denied for schema
+storage` when creating `storage.is_owner_folder()`. The SQL Editor
+runs as role `postgres`, which has no CREATE privilege on the
+`storage` schema on hosted Supabase (it is owned by
+`supabase_storage_admin`) — so NO object can ever be created inside
+that schema, and 006's helper, buckets and all 15 policies never
+landed. The local suite never caught this: the test harness runs as a
+superuser, and the storage block is skipped on plain PostgreSQL.
+**Fix — migration `019_storage_schema_fix.sql` (corrective, 006 not
+edited):** the helper is now `public.is_owner_folder()` (SECURITY
+DEFINER, empty `search_path`, same anon/authenticated/service_role
+grants; language plpgsql so it also compiles on plain PostgreSQL,
+where a language-sql body fails at CREATE time because
+`storage.foldername` does not exist), all 15 policies call it, and
+`is_moderator_or_admin()` is re-created verbatim from 006 §1.
+`cleanup_orphaned_files()` is deliberately NOT re-created here — 009
+replaced 006's deleting version with a dry-run counter, and
+re-creating it would revert that fix. The mirror
+`supabase/storage_policies.sql` was re-synced in the same change
+(`public.is_owner_folder()`, byte-identical to 019 §2; whole-file md5
+`f642b97caab490295b057aa77c81e102`; `media_is_visible()` still
+byte-identical to 014, md5 `7eebed439024b485f08bc0dbe33dcc08`), and
+its header wording was fixed (it now names 019 + 014 as the
+authorities). **Hosted runbook:** on the Supabase project run 019 in
+place of 006 (001–005, 019, 007–018, mirror, seed); locally the chain
+is 001–019 in order. Verified locally: DB **400 PASS / 0 FAIL / 9
+SKIP per path** (fresh + existing, both ALL GREEN), including the new
+`owner_folder_tests.sql` (6/0) and audit-v8 allow-lists 10 / 34.
+The 15 policies themselves are still proven only by the hosted
+re-run — the local suite marks that check SKIP, not passed.
+
+### Stale note (docs only — resolved by 019)
+The `supabase/storage_policies.sql` mirror file's header used to say
 the authoritative migration is 009, though 014 redefined
-`media_is_visible()`. The mirror itself is verified byte-identical
-to 014 (function-definition md5 `7eebed439024b485f08bc0dbe33dcc08`;
-whole-file md5 `37cbc05713ea184bf4066dadd944766f`, unchanged since
-V7.0 final `e0d21c4`). Fix the header wording when the mirror is
-next touched.
+`media_is_visible()`. **Fixed when the mirror was re-synced for 019:**
+the header now names 019 (buckets + policies) and 014 (viewer-bound
+`media_is_visible()`) as the authorities. The mirror is verified
+byte-identical to 014 for `media_is_visible()` (function-definition
+md5 `7eebed439024b485f08bc0dbe33dcc08`) and to 019 §2 for
+`is_owner_folder()`; whole-file md5
+`f642b97caab490295b057aa77c81e102`.
 
 ### Clean — auth audit
 `getUserRole()` reads `user_roles` only and fails closed to `'user'`;

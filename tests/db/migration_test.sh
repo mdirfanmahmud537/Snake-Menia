@@ -24,14 +24,16 @@
 # + security_audit_tests.sql, with a V7.0 verification after 015 (seed
 # counts unchanged, deletion queue + community columns present, old quiz
 # function still the disabled guard, can_view_post viewer-bound,
-# participants policy fixed), then the V8.0 chain 016 -> 017 -> 018 (each applied
-# TWICE for idempotency) + deletion_tests.sql (moved here: it tests the
+# participants policy fixed), then the V8.0 chain 016 -> 017 -> 018 -> 019
+# (each applied TWICE for idempotency) + deletion_tests.sql (moved here: it tests the
 # v2 process_deletion_request contract from 016) + deletion_v2_tests.sql
 # + publish_concurrency_tests.sql + publish_concurrency.sh
-# + suspension_guard_tests.sql + security_audit_v8_tests.sql, with a V8.0
-# verification after 018 (seed counts unchanged, v2 deletion states +
+# + suspension_guard_tests.sql + owner_folder_tests.sql
+# + security_audit_v8_tests.sql, with a V8.0
+# verification after 019 (seed counts unchanged, v2 deletion states +
 # guard flag present, global version row-lock in publish_species_edit,
-# suspension target-role guard trigger present).
+# suspension target-role guard trigger present, public.is_owner_folder
+# present with the right grants).
 #
 # ORDERING CONSTRAINT (do not reorder): rls_tests.sql scenario 9 exercises
 # the OLD submit_quiz_result() and the RLS scenarios insert posts/comments
@@ -51,8 +53,9 @@
 # process_deletion_request contract: purge -> data_purged, never
 # 'completed'); deletion_v2_tests.sql AFTER 016;
 # publish_concurrency_tests.sql + publish_concurrency.sh AFTER 017.
-# suspension_guard_tests.sql AFTER 018; security_audit_v8_tests.sql
-# AFTER 018 (it covers the 018 guard function in check (g)).
+# suspension_guard_tests.sql AFTER 018; owner_folder_tests.sql AFTER 019;
+# security_audit_v8_tests.sql AFTER 019 (it covers public.is_owner_folder
+# in checks (b)/(c) — the ten caller-bound / 34-function allow-lists).
 #
 # Usage:
 #   ./tests/db/migration_test.sh            # both paths
@@ -92,11 +95,32 @@ run_sql() { # run_sql <db> <file>
 # frontend helper may reference it again (it would fail on hosted Supabase
 # and silently do the wrong thing locally). Fail fast before touching a DB.
 check_no_obsolete_role_refs() {
-  if grep -q 'profiles\.role' "$MIG/006_storage.sql" "$MIG/007_trusted_quiz.sql" "$MIG/008_rate_limits.sql" "$MIG/009_storage_refs.sql" "$MIG/010_seed_sync_columns.sql" "$MIG/011_atomic_publish.sql" "$MIG/012_account_deletion.sql" "$MIG/013_community_completion.sql" "$MIG/014_quiz_hardening.sql" "$MIG/015_conversation_policy_fix.sql" "$MIG/016_account_deletion_v2.sql" "$MIG/017_publish_concurrency.sql" "$MIG/018_suspension_target_guard.sql" "$PROJECT_DIR/supabase/storage_policies.sql" "$PROJECT_DIR/supabase/storage.js"; then
-    echo "FAIL: obsolete profiles.role reference in 006/007/008/009/010/011/012/013/014/015/016/017/018 / storage_policies.sql / storage.js" >&2
+  if grep -q 'profiles\.role' "$MIG/006_storage.sql" "$MIG/007_trusted_quiz.sql" "$MIG/008_rate_limits.sql" "$MIG/009_storage_refs.sql" "$MIG/010_seed_sync_columns.sql" "$MIG/011_atomic_publish.sql" "$MIG/012_account_deletion.sql" "$MIG/013_community_completion.sql" "$MIG/014_quiz_hardening.sql" "$MIG/015_conversation_policy_fix.sql" "$MIG/016_account_deletion_v2.sql" "$MIG/017_publish_concurrency.sql" "$MIG/018_suspension_target_guard.sql" "$MIG/019_storage_schema_fix.sql" "$PROJECT_DIR/supabase/storage_policies.sql" "$PROJECT_DIR/supabase/storage.js"; then
+    echo "FAIL: obsolete profiles.role reference in 006/007/008/009/010/011/012/013/014/015/016/017/018/019 / storage_policies.sql / storage.js" >&2
     exit 1
   fi
   echo "--- no obsolete profiles.role references in storage/quiz/rate-limit/publish/deletion/community files"
+}
+
+# 019 relocated is_owner_folder() from the storage schema to public:
+# hosted Supabase denies CREATE inside the storage schema (error 42501),
+# so no migration, policy file or frontend helper may reference
+# storage.is_owner_folder again (it would fail on hosted Supabase).
+# 006 is frozen with the old reference, so only 019 and the mirror are
+# checked here. Fail fast before touching a DB.
+check_019_owner_folder_refs() {
+  # Comment lines are excluded: 019's header and the mirror's header
+  # legitimately NAME storage.is_owner_folder() while explaining the
+  # relocation. Only code references are forbidden.
+  if grep -v '^\s*--' "$MIG/019_storage_schema_fix.sql" "$PROJECT_DIR/supabase/storage_policies.sql" | grep -q 'storage\.is_owner_folder'; then
+    echo "FAIL: storage.is_owner_folder reference in 019 / storage_policies.sql (hosted Supabase denies CREATE in the storage schema — use public.is_owner_folder)" >&2
+    exit 1
+  fi
+  if ! grep -q 'public\.is_owner_folder' "$MIG/019_storage_schema_fix.sql" "$PROJECT_DIR/supabase/storage_policies.sql"; then
+    echo "FAIL: public.is_owner_folder missing from 019 / storage_policies.sql" >&2
+    exit 1
+  fi
+  echo "--- 019 + mirror use public.is_owner_folder (no storage-schema helper reference)"
 }
 
 run_query() { # run_query <db> <sql>  -> prints single value
@@ -283,9 +307,9 @@ run_v7_chain() { # run_v7_chain <db> — shared by both paths
   check_v7_upgrade "$db"
 }
 
-check_v8_upgrade() { # check_v8_upgrade <db> — state after 016..018
-  local db="$1" counts cols states guard lock bump guard018 fn018
-  echo "--- V8.0 upgrade verification (post-016..017): no data loss, new objects present"
+check_v8_upgrade() { # check_v8_upgrade <db> — state after 016..019
+  local db="$1" counts cols states guard lock bump guard018 fn018 fn019
+  echo "--- V8.0 upgrade verification (post-016..019): no data loss, new objects present"
   counts=$(run_query "$db" "select (select count(*) from species)::text || '/' || (select count(*) from species_images)::text || '/' || (select count(*) from species_countries)::text;")
   if [ "$counts" != "326/324/1792" ]; then
     echo "FAIL: V8.0 upgrade lost seed data (expected 326/324/1792, got $counts)" >&2
@@ -326,7 +350,12 @@ check_v8_upgrade() { # check_v8_upgrade <db> — state after 016..018
     echo "FAIL: V8.0 suspension guard function missing or not SECURITY DEFINER (expected 1, got $fn018)" >&2
     exit 1
   fi
-  echo "    V8.0 upgrade OK (326/324/1792 intact, v2 deletion states + guard flag + 21 guard triggers, global version row-lock, 9 new functions, suspension target-role guard)"
+  fn019=$(run_query "$db" "select count(*) from pg_proc where proname='is_owner_folder' and pronamespace='public'::regnamespace and prosecdef and proconfig is not null and exists (select 1 from unnest(proconfig) c where c like 'search_path=%');")
+  if [ "$fn019" != "1" ]; then
+    echo "FAIL: V8.0 owner-folder helper missing, not SECURITY DEFINER, or no search_path (expected 1, got $fn019)" >&2
+    exit 1
+  fi
+  echo "    V8.0 upgrade OK (326/324/1792 intact, v2 deletion states + guard flag + 21 guard triggers, global version row-lock, 9 new functions, suspension target-role guard, public.is_owner_folder)"
 }
 
 run_v8_chain() { # run_v8_chain <db> — shared by both paths
@@ -353,7 +382,12 @@ run_v8_chain() { # run_v8_chain <db> — shared by both paths
   echo "--- applying 018 a second time (idempotency)"
   run_sql "$db" "$MIG/018_suspension_target_guard.sql"
   run_sql "$db" "$TESTS/suspension_guard_tests.sql"
-  echo "--- security audit tests, V8.0 post-018 (grant sweeps + step-function role guards)"
+  echo "--- migration 019 (storage-schema fix: public.is_owner_folder) + owner-folder tests"
+  run_sql "$db" "$MIG/019_storage_schema_fix.sql"
+  echo "--- applying 019 a second time (idempotency)"
+  run_sql "$db" "$MIG/019_storage_schema_fix.sql"
+  run_sql "$db" "$TESTS/owner_folder_tests.sql"
+  echo "--- security audit tests, V8.0 post-019 (grant sweeps + step-function role guards)"
   run_sql "$db" "$TESTS/security_audit_v8_tests.sql"
   check_v8_upgrade "$db"
 }
@@ -362,6 +396,7 @@ run_fresh() {
   local db="snake_menia_test_fresh"
   echo "================ FRESH INSTALL PATH ($db) ================"
   check_no_obsolete_role_refs
+  check_019_owner_folder_refs
   fresh_db "$db"
   run_sql "$db" "$TESTS/setup_test_db.sql"
   run_sql "$db" "$MIG/001_init.sql"
@@ -394,6 +429,7 @@ run_existing() {
   local db="snake_menia_test_existing"
   echo "================ EXISTING INSTALL PATH ($db) ================"
   check_no_obsolete_role_refs
+  check_019_owner_folder_refs
   fresh_db "$db"
   run_sql "$db" "$TESTS/setup_test_db.sql"
   echo "--- old v2.6 migrations (fixtures)"

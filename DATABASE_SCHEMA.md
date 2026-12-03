@@ -8,21 +8,28 @@ PostgreSQL 16 / Supabase. Migration order: `001_init.sql` → `002_rls.sql` →
 `013_community_completion.sql` → `014_quiz_hardening.sql` →
 `015_conversation_policy_fix.sql` →
 `016_account_deletion_v2.sql` → `017_publish_concurrency.sql` →
-`018_suspension_target_guard.sql` → seeds
+`018_suspension_target_guard.sql` → `019_storage_schema_fix.sql` → seeds
 `001_reference.sql`, `002_species.sql` → `storage_policies.sql`.
 
+**Hosted-Supabase runbook difference:** on the hosted project, run 019
+**in place of 006** — 006 fails there with `ERROR 42501: permission
+denied for schema storage` (the SQL Editor's `postgres` role has no
+CREATE privilege on the `storage` schema, so
+`storage.is_owner_folder()` can never be created there). 019 recreates
+all of 006's effects with the helper as `public.is_owner_folder()`.
+Locally the chain is 001–019 in order (006 applies, 019 redoes its
+work with the fix — idempotent).
+
 Verified against local PostgreSQL 16 (see `tests/db/`): **47 application
-tables (+ 2 test-only tables = 49 total), 3 views, 61 SECURITY DEFINER
+tables (+ 2 test-only tables = 49 total), 3 views, 62 SECURITY DEFINER
 functions, 79 named triggers (77 in `public` incl. the 21 deletion
 guard triggers + the suspension guard trigger, + 2 on `auth.users`), 120 RLS policies, RLS enabled
 on 47/49 tables** (the only two without RLS are the test-only
 `test_results` / `test_scratch`). Seed counts: 326 species, 324 images,
 1792 species–country links, 18 families, 95 countries.
-Per-path test totals: **394 PASS, 0 FAIL, 8 SKIP** (both paths, fresh +
-existing; V7.0 was 300/0/8 — the +94 PASS are the V8.0 suites:
-deletion 39 (was 33 under the v2 contract), deletion_v2 45, deletion
-concurrency 2, publish concurrency 15, publish concurrency races 5,
-security audit v8 13, suspension guard 8).
+Per-path test totals: **400 PASS, 0 FAIL, 9 SKIP** (both paths, fresh +
+existing; V8.0 §20 was 394/0/8 — the +6 PASS are the 019 owner-folder
+suite, and the +1 SKIP is its hosted-Storage-only policy check).
 
 ## Tables
 
@@ -301,14 +308,17 @@ target_id)`, `suspensions(user_id, active)`,
   --table=species_countries --table=families --table=countries > seed-data.sql`
   (or a full `pg_dump -Fc`). Keep backups outside the repository.
 - **Restore:** create an empty database, run the migrations in order
-  (001→002→003→004→005→006→007→008→009→010→011→012→013→014), then restore data or re-run
-  the seeds (idempotent). **Do not re-run 003 after 007** (it would
+  (001→002→003→004→005→006→007→008→009→010→011→012→013→014→015→016→017→018→019), then restore data or re-run
+  the seeds (idempotent). On hosted Supabase run 019 in place of 006
+  (see the runbook note at the top of this file). **Do not re-run 003 after 007** (it would
   re-enable the old client-score quiz function — see rule 10 above).
   `supabase/storage_policies.sql` was re-synced to the 014 viewer-bound
   `media_is_visible()` in V7.0 §14–18 (byte-identical, md5
-  `7eebed439024b485f08bc0dbe33dcc08`); apply it after 014, and re-sync
-  it in the same change whenever 014's function changes (see
-  SECURITY_REPORT.md, "V7.0 §14–18").
+  `7eebed439024b485f08bc0dbe33dcc08`) and again for 019 (the
+  `is_owner_folder()` copy is now the public helper, byte-identical to
+  019 §2; whole-file md5 `f642b97caab490295b057aa77c81e102`);
+  apply it after 014, and re-sync it in the same change whenever 014's
+  function changes (see SECURITY_REPORT.md, "V7.0 §14–18").
 - **Reproducible migrations:** 003 is idempotent and safe to re-run; seeds
   are `ON CONFLICT DO NOTHING` (with the `(species_id, url)` arbiter for
   images) and verified to produce identical counts on a second run.

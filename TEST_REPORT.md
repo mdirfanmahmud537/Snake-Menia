@@ -482,3 +482,41 @@ Re-verification of every suite on the final §20 tree (migration 018 + `frame-an
   was lost in the VM restart and is not in the workspace; the e2e
   suite's atlas section (32 checks root + dist) covers the same ground
   and is the atlas verification for this pass.
+
+## Migration 019 — storage-schema fix (§15 live setup, 2026-12-03)
+
+During the §15 live setup the browser ran migrations 001–005 on the
+hosted Supabase project `snake-menia` (ref `wmoublutvtsfwfudvejl`)
+successfully, then 006 failed in the SQL Editor and rolled back
+entirely: `ERROR 42501: permission denied for schema storage` when
+creating `storage.is_owner_folder()` — the SQL Editor's `postgres`
+role has no CREATE privilege on the `storage` schema on hosted
+Supabase. Migration 019 (corrective, 006 not edited) recreates all of
+006's effects with the helper as `public.is_owner_folder()`; the
+mirror `supabase/storage_policies.sql` was re-synced in the same
+change. All counts below are runs performed in this pass (logs
+`/tmp/r19_*.log`), not copied from an earlier pass.
+
+### Test results (real runs, 2026-12-03)
+| Command | Result |
+|---|---|
+| `./tests/db/migration_test.sh` fresh | **400 PASS / 0 FAIL / 9 SKIP, ALL GREEN** (exit 0) — 391 SQL checks + 9 shell-script checks. New: `owner_folder_tests.sql` 6/0 (existence, grants, 4 owner-matching behaviour checks against a stubbed `storage.foldername()`; the 15-policy check is SKIP — hosted-only). Audit-v8 allow-lists now ten caller-bound / 34 functions, still 13/0. All other suites unchanged: RLS 76/0/1, auth 10/0, storage 7/0/4, quiz 29/0, rate limits 19/0/1, storage refs 21/0/1, publish 20/0, community 34/0, deletion 39/0, deletion_v2 45/0, quiz hardening 19/0, storage quota 6/0/1, security audit 24/0, publish concurrency 15/0, suspension guard 8/0. |
+| `./tests/db/migration_test.sh` existing | **400 PASS / 0 FAIL / 9 SKIP, ALL GREEN** (exit 0) — per-suite counts identical to fresh. |
+| `npm test` | **470 passed, 0 failed** (96.3 s) — no test file was changed by 019 except the DB suites. |
+| Live inventory (fresh test DB, post-019) | 62 SECURITY DEFINER functions (was 61), 0 without `search_path`; 79 named triggers; 120 RLS policies; 47 application tables with RLS. `public.is_owner_folder` exists (1); `storage.is_owner_folder` does not exist (0) — the helper lives in `public` only, on both paths. |
+| Mirror sync | `public.is_owner_folder()` definition byte-identical between 019 and `storage_policies.sql` (md5 `b818bb967d3093894c32b5e81087a0ae`); `public.media_is_visible()` still byte-identical between 014 and the mirror (md5 `7eebed439024b485f08bc0dbe33dcc08`); mirror whole-file md5 now `f642b97caab490295b057aa77c81e102` (was `37cbc05713ea184bf4066dadd944766f`). |
+| `create policy on storage.objects` | **NOT proven locally** — the local suite has no storage schema, so 019's guarded policy block is skipped exactly like 006's was. The policy text is checked by a shell grep in `migration_test.sh` (no `storage.is_owner_folder` in code; `public.is_owner_folder` present). The policies themselves are proven only by the hosted Supabase re-run (next step). |
+
+### Notes
+- `public.is_owner_folder()` is `language plpgsql`, not `sql`: a
+  language-sql body is resolved at CREATE time and fails on plain
+  PostgreSQL (no storage schema); plpgsql defers name resolution to
+  first execution — verified in a scratch database before writing 019.
+- `cleanup_orphaned_files()` is deliberately NOT re-created by 019:
+  009 replaced 006's deleting version with a dry-run counter, and
+  re-creating it would revert that fix. 009 provides it when it runs
+  after 019 on the hosted project.
+- The two "readable" policies in 019 are still the 006 substring
+  versions; 009 replaces them with the exact-match
+  `media_is_visible()` versions when it runs after 019, exactly as it
+  did after 006.
