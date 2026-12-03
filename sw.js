@@ -246,8 +246,15 @@ async function handleAsset(event, request, url) {
     // consulted first, so revalidating a precached asset into the runtime
     // cache would leave the stale precached copy shadowing the fresh one
     // forever.
+    // cache:'reload' — a revalidation MUST see the file on the server,
+    // never a stale HTTP-cache entry. Versioned assets are served with a
+    // max-age by GitHub Pages, so a default-mode fetch can return the old
+    // bytes and "revalidate" the cache with stale content (the published
+    // update would then never arrive). The stale copy is still served to
+    // the page immediately; only the background refresh is forced to the
+    // network.
     event.waitUntil(
-      fetch(request)
+      fetch(request, { cache: 'reload' })
         .then(async (response) => {
           if (isCacheableResponse(response, url)) await putRuntime(request, response.clone(), revalidateCache);
           return undefined;
