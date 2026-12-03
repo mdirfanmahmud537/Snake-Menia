@@ -1,0 +1,117 @@
+# Snake Menia Premium — Deploy to GitHub Pages (MANUAL ONLY)
+#
+# This workflow NEVER runs automatically. It runs only when someone clicks
+# "Run workflow" in the Actions tab (workflow_dispatch). Do not add a
+# push/pull_request trigger — the user has not authorized automatic
+# deployment.
+#
+# Setup (one time):
+#   1. In this repo: Settings -> Pages -> Build and deployment ->
+#      Source: "GitHub Actions".
+#   2. Run this workflow. The published URL will be:
+#        https://<username>.github.io/<repo>/
+#      For the planned repo name "Snake-Menia" under user
+#      "mdirfanmahmud537" that is:
+#        https://mdirfanmahmud537.github.io/Snake-Menia/
+#      That address is the workflow's site_base_url input default (passed
+#      explicitly to the generator and the build — production builds have
+#      no silent fallback). If the repository is named differently, pass
+#      its URL as the workflow's site_base_url input instead of editing
+#      files — the generator rewrites the canonical URLs, OG tags,
+#      sitemap and robots.txt from it.
+#   3. GitHub Pages serves the _headers/_redirects files as plain static
+#      files (it does not apply them). Security headers on GitHub Pages
+#      come from the <meta> tags in index.html only (CSP is already there).
+#      For full header control use Cloudflare Pages instead
+#      (.github/workflows/deploy-cloudflare.yml).
+#
+# Free-plan facts (docs.github.com, checked 2026-12-01): free for public
+# repositories; published site <= 1 GB; soft bandwidth limit 100 GB/month;
+# soft limit 10 builds/hour (does NOT apply to custom Actions workflows);
+# deployments time out after 10 minutes. GitHub Pages must not be used
+# for commercial/e-commerce sites.
+#
+# Note: the published artifact is dist/ (assembled by
+# scripts/build_dist.js from the public files only), so node_modules,
+# .git, tests/, migrations and reports never reach Pages.
+
+name: Deploy to GitHub Pages (manual)
+
+on:
+  workflow_dispatch:
+    inputs:
+      site_base_url:
+        description: 'REQUIRED: production base URL for canonical links + sitemap + robots. Default is the planned GitHub Pages address; change it if the repository is named differently.'
+        required: true
+        default: 'https://mdirfanmahmud537.github.io/Snake-Menia/'
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Publish static site to GitHub Pages
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Pages
+        uses: actions/configure-pages@v5
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      # Production builds REQUIRE an explicitly configured production URL
+      # (V7.0 §9): there is no silent fallback to a hardcoded address.
+      # The guard below fails the workflow when the input is empty, and the
+      # generator itself fails when REQUIRE_SITE_BASE_URL=1 is set without
+      # SITE_BASE_URL — two independent checks, so a deployment can never
+      # ship canonical / OG / sitemap / robots URLs for the wrong host.
+      - name: Require an explicit production URL
+        run: |
+          if [ -z "${{ inputs.site_base_url }}" ]; then
+            echo "::error::site_base_url is required — production builds have no default base URL."
+            echo "Enter the production address (e.g. https://mdirfanmahmud537.github.io/Snake-Menia/) when running this workflow."
+            exit 1
+          fi
+
+      # Regenerates species/*.html + sitemap.xml + robots.txt from data.js
+      # whenever the data changed, so the static pages never lag the dataset.
+      # SITE_BASE_URL is the production base (canonical/OG/sitemap/robots);
+      # it is passed explicitly — never defaulted inside the build.
+      - name: Regenerate species pages + sitemap from data.js
+        run: node scripts/generate_species_pages.js
+        env:
+          SITE_BASE_URL: ${{ inputs.site_base_url }}
+          REQUIRE_SITE_BASE_URL: '1'
+
+      # Assembles dist/ (public files only) and verifies it contains no
+      # .env, no service-role key, no migration SQL and no test fixtures.
+      # Also requires SITE_BASE_URL and verifies the generated files embed
+      # exactly that base — a mismatch fails the build instead of shipping
+      # wrong canonical URLs.
+      - name: Build dist/
+        run: node scripts/build_dist.js
+        env:
+          SITE_BASE_URL: ${{ inputs.site_base_url }}
+
+      - name: Upload site artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
