@@ -153,6 +153,14 @@ async function run() {
     if (badExternal.length) console.log('      note: ' + badExternal.length + ' failed external requests (CDN, tolerated): ' + badExternal.slice(0, 3).join(', '));
 
     // ---------- 2. Search + filters ----------
+    // Country dropdown rows are built lazily on first open (homepage perf):
+    // the list is empty at load and must populate when the button is clicked.
+    check('country dropdown: list empty at load (lazy build)', (await page.locator('.country-option').count()) === 0);
+    await page.locator('#countryBtn').click();
+    await page.waitForFunction(() => document.querySelectorAll('.country-option').length === 96, null, { timeout: 10000 });
+    check('country dropdown: 96 options built on first open', (await page.locator('.country-option').count()) === 96);
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(200);
     await page.fill('#search', 'cobra');
     await page.waitForTimeout(600);
     const cobraCards = await page.locator('.snake-card').count();

@@ -402,3 +402,84 @@ split — splitting the ~545KB file would save at most ~150ms against a
 above-fold content itself (a design/product decision, out of scope here).
 INP was not measured in any run (lab has no interaction) and is not
 claimed anywhere.
+
+## 11. Post-V8.0 — above-fold render-path redesign (2026-12-03, homepage perf agent, round 6)
+
+Sixth measurement round, implementing the render-path change §10 called
+for. Method: `scripts/lighthouse_local.js`, Lighthouse 13.6.0, Playwright
+Chromium, Slow-4G throttling, static server on `dist/` (port 8931),
+homepage only. BEFORE measured on the clean tree (HEAD 115aacd, 3 passes);
+AFTER measured after the changes below + dist rebuild (6 passes, two
+3-pass runs — the shared 1.5-CPU VM is noisy, so the range and median
+are reported, not a single best pass).
+
+### 11.1 What changed
+1. **Chunked initial grid hydration** (`script.js` `renderInitial()`):
+   the first 12 cards are below the fold at the 412px Lighthouse viewport,
+   so they no longer build synchronously in the boot task. They render in
+   3 chunks of 4 on `requestIdleCallback` (timeout 150ms); each chunk is a
+   short task, so TBT drops, while all 12 cards still appear within
+   ~100–300ms of first paint. Interaction handlers call `render()`
+   directly (synchronous, unchanged); any synchronous `render()` bumps a
+   token and cancels pending chunks, so a search/filter typed
+   mid-hydration renders the correct set immediately. No
+   `requestIdleCallback` (jsdom, old browsers) → synchronous render, so
+   test harnesses see exactly the same DOM as before.
+2. **content-visibility extended** (`style.css`): the V8.0 §11 skip (lazy
+   sections) now also covers the remaining static below-fold sections —
+   daily, recently-viewed, spotlight, quiz, venom guide, snakebite,
+   safety, about, footer. NOT skipped: `#explore` (the library grid is
+   the first paint after the hero), `#atlas` (Leaflet reads `#map`'s size
+   on init — a skipped subtree would report 0), `#families` (near the
+   fold, small).
+3. **Country dropdown rows lazy** (`script.js`): the 96 option rows (with
+   flag images) build on first open (click / keyboard / select change)
+   instead of at load. All wiring (button label, select sync, keyboard
+   nav, aria-selected sync) attaches at boot and works whether or not the
+   rows exist yet. Re-calling the builder (live-data refresh) clears the
+   rows so the next open rebuilds from the new options. New e2e checks:
+   list empty at load, 96 options built on first open.
+4. **Country directory lazy** (`script.js` `buildAtlas()`): the 95-row
+   atlas directory builds when the atlas nears the viewport (400px
+   rootMargin) instead of at load; test harnesses (`__SM_EAGER_SECTIONS`)
+   and no-`IntersectionObserver` browsers still build it at boot, so the
+   jsdom atlas tests are unchanged.
+5. **Hero paint costs** (`index.html`, `style.css`): the ground-shadow
+   `feGaussianBlur` SVG filter is replaced by a radial-gradient ellipse
+   (same soft shadow, no filter rasterization); `filter:blur(7px)` removed
+   from `.visual-glow` (the radial gradient already fades to transparent).
+   No visual change beyond a slightly less soft glow edge.
+
+### 11.2 Scores — before vs after
+
+| | Perf | LCP | CLS | TBT |
+|---|---|---|---|---|
+| BEFORE (3 passes) | **69, 69, 73** | 2.0s, 2.0s, 1.6s | 0, 0, 0 | 1,980 / 2,110 / 1,460 ms |
+| AFTER (6 passes) | **72, 77, 72, 79, 75, 76** | 1.2–1.6s | 0, 0, 0 | 920 / 1,100 / 1,110 / 1,190 / 1,430 / 2,040 ms |
+
+FCP 1.2–1.6s, Speed Index 2.0–2.3s, A11y 100, Best Practices 96, SEO 100
+throughout. The single ~1s boot long task is gone (longest task 1,086ms →
+~500–550ms); long-task count fell (20 → 9–17); Style & Layout fell
+~30–40% (2,815ms → ~1,700ms). A CDP trace of the final tree shows the
+remaining cost spread across ~13 tasks: a ~200ms first full-document
+layout, script parse+eval (`data.js` ~140ms, `script.js` ~130ms,
+supporting scripts ~125ms), and many 40–90ms tasks — no single remaining
+bottleneck to remove.
+
+### 11.3 Verdict: ≥95 NOT reached (6th round)
+Real improvement (best 73 → 79, median ~69 → ~75.5), but ~16 points
+short of 95. The binding constraint is TBT: best pass 920ms, median
+~1,150ms, against the ≤200ms budget — a ~4.6× gap. The irreducible floor
+on this stack is ~600–800ms of blocking work: `data.js` parse (~140ms)
++ `script.js` parse (~130ms) + supporting scripts (~125ms) + first
+full-document layout (~200ms) + i18n apply, all on a 4×-CPU-throttled
+shared VM. FCP/LCP floor is ~1.2s on Slow-4G (network-bound: 45KB HTML +
+59KB render-blocking CSS). Reaching 95 would need a structural rebuild,
+not a render-path tune: split `data.js` (ruled out in §10 — saves at most
+~150ms), code-split `script.js` into a boot bundle + lazy feature
+modules, inline critical CSS and load the full stylesheet async, and/or
+statically pre-render the 12 cards at build time. Deliberately NOT done
+here: making scripts parser-blocking would move parse time before FCP
+and game the TBT metric while making first paint slower for real users.
+INP was not measured in any run (lab has no interaction) and is not
+claimed anywhere.

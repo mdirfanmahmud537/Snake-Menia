@@ -91,9 +91,9 @@
             <defs>
               <linearGradient id="snakeGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f2d5a0"/><stop offset=".48" stop-color="#e07a4a"/><stop offset="1" stop-color="#7a4a2a"/></linearGradient>
               <pattern id="snakeScales" width="22" height="18" patternUnits="userSpaceOnUse"><path d="M0 9 Q11 -5 22 9 Q11 23 0 9" fill="none" stroke="#eff5d7" stroke-opacity=".26" stroke-width="1.2"/></pattern>
-              <filter id="snakeShadow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="12"/></filter>
+              <radialGradient id="groundShadow" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stop-color="#000" stop-opacity=".3"/><stop offset=".65" stop-color="#000" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>
             </defs>
-            <ellipse cx="297" cy="440" rx="175" ry="22" fill="#000" opacity=".25" filter="url(#snakeShadow)"/>
+            <ellipse cx="297" cy="440" rx="175" ry="22" fill="url(#groundShadow)"/>
             <path class="snake-body-shadow" d="M102 405 C35 340 75 246 178 247 C300 248 404 353 469 286 C524 230 447 161 344 180 C239 199 150 153 190 82 C220 29 326 27 385 74"/>
             <path class="snake-body" d="M102 405 C35 340 75 246 178 247 C300 248 404 353 469 286 C524 230 447 161 344 180 C239 199 150 153 190 82 C220 29 326 27 385 74"/>
             <path class="snake-scale-overlay" d="M102 405 C35 340 75 246 178 247 C300 248 404 353 469 286 C524 230 447 161 344 180 C239 199 150 153 190 82 C220 29 326 27 385 74"/>
