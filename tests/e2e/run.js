@@ -1241,12 +1241,40 @@ async function run() {
         // cannot show the change — the SNAKES global can.
         const kingName = () => pwaPage.evaluate(() => { try { return SNAKES.find((s) => s.id === 'king-cobra').name; } catch (e) { return ''; } });
         await pwaGoto('/');
-        await pwaPage.waitForTimeout(2000); // let the background revalidation finish
+        await pwaPage.waitForTimeout(2000); // let the background revalidation finish in the common case
+        // Wait for the revalidation to actually land in the static cache
+        // before the 2nd load. SWR is async and best-effort: the worker
+        // fetches the new data.js and writes ~684 KB into the cache in the
+        // background, and on a loaded CI runner (slow shared disk for the
+        // LevelDB-backed Cache Storage) that can outlast any fixed wait —
+        // the 2nd load would then serve the stale copy and the check would
+        // fail even though the cache updates a moment later and a real
+        // visitor's next visit shows the new data. So wait for the
+        // precondition (the cache holding the new copy) instead of assuming
+        // a fixed window. The assertion below is UNCHANGED: the 2nd load
+        // must show the new data. If the cache never updates, this times
+        // out and the check fails with that diagnosis.
+        const dataUrl = copyBase + '/data.js?v=9';
+        let revalidated = false;
+        try {
+          await pwaPage.waitForFunction(async (u) => {
+            try {
+              const keys = await caches.keys();
+              const name = keys.find((k) => k.startsWith('snake-menia-v4-static-'));
+              if (!name) return false;
+              const c = await caches.open(name);
+              const r = await c.match(u);
+              if (!r) return false;
+              return (await r.text()).includes('King Cobra SWR-TEST');
+            } catch (e) { return false; }
+          }, dataUrl, { timeout: 30000, polling: 500 });
+          revalidated = true;
+        } catch (e) { revalidated = false; }
         const nameAfter1 = await kingName();
         await pwaGoto('/');
         const nameAfter2 = await kingName();
         check('pwa-deep: background revalidation updates the cache (new data.js visible on the next load)', nameAfter2 === 'King Cobra SWR-TEST',
-          'after 1st reload: ' + nameAfter1 + ' (stale is expected SWR) | after 2nd: ' + nameAfter2);
+          'after 1st reload: ' + nameAfter1 + ' (stale is expected SWR) | after 2nd: ' + nameAfter2 + (revalidated ? '' : ' | background revalidation never landed in the cache within 30s'));
         // Restore data.js so the update test below is not polluted.
         fs.writeFileSync(dataPath, dataBefore);
         // 19e. App update: bump CACHE_VERSION in the copy's sw.js. The new
