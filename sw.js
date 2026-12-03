@@ -223,6 +223,16 @@ async function handleNavigation(event, request) {
 }
 
 async function handleAsset(event, request, url) {
+  // Start the network revalidation SYNCHRONOUSLY (before any cache await):
+  // the fetch begins at t=0, so a busy worker thread cannot delay the
+  // network request, and the same fetch doubles as the network response on
+  // a cache miss (no second fetch for the same URL).
+  // cache:'reload' — a revalidation MUST see the file on the server,
+  // never a stale HTTP-cache entry. Versioned assets are served with a
+  // max-age by GitHub Pages, so a default-mode fetch can return the old
+  // bytes and "revalidate" the cache with stale content (the published
+  // update would then never arrive).
+  const networkFetch = fetch(request, { cache: 'reload' }).catch(() => null);
   // Find the cached copy and remember WHICH cache it came from. The
   // background revalidation must write the fresh copy back into that same
   // cache: caches.match() returns the first match across caches (static
@@ -245,33 +255,27 @@ async function handleAsset(event, request, url) {
     // putRuntime (the single write choke-point): the static precache is
     // consulted first, so revalidating a precached asset into the runtime
     // cache would leave the stale precached copy shadowing the fresh one
-    // forever.
-    // cache:'reload' — a revalidation MUST see the file on the server,
-    // never a stale HTTP-cache entry. Versioned assets are served with a
-    // max-age by GitHub Pages, so a default-mode fetch can return the old
-    // bytes and "revalidate" the cache with stale content (the published
-    // update would then never arrive). The stale copy is still served to
-    // the page immediately; only the background refresh is forced to the
-    // network.
+    // forever. The stale copy is still served to the page immediately;
+    // only the background refresh is forced to the network.
     event.waitUntil(
-      fetch(request, { cache: 'reload' })
-        .then(async (response) => {
-          if (isCacheableResponse(response, url)) await putRuntime(request, response.clone(), revalidateCache);
-          return undefined;
-        })
-        .catch(() => undefined)
+      networkFetch.then(async (response) => {
+        if (response && isCacheableResponse(response, url)) await putRuntime(request, response.clone(), revalidateCache);
+        return undefined;
+      }).catch(() => undefined)
     );
     return cached;
   }
+  // No cached copy: answer with the already-started network fetch.
   try {
-    const response = await fetch(request);
-    if (isCacheableResponse(response, url)) {
-      cacheInBackground(event, request, response);
+    const response = await networkFetch;
+    if (response) {
+      if (isCacheableResponse(response, url)) {
+        cacheInBackground(event, request, response);
+      }
+      return response;
     }
-    return response;
-  } catch (err) {
-    return errorResponseFor(request);
-  }
+  } catch (err) { /* fall through to the error response */ }
+  return errorResponseFor(request);
 }
 
 // --- Lifecycle ------------------------------------------------------------
