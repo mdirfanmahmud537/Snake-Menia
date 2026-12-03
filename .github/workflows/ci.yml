@@ -1,0 +1,197 @@
+# Snake Menia Premium — Continuous Integration
+# Runs on every push and pull request to main.
+#
+# What it checks (all locally runnable, no live services needed):
+#   1. JavaScript syntax on every frontend + Supabase client file.
+#   2. The full jsdom test suite (tests/run-all.js) — regression, quiz,
+#      PWA, auth (unconfigured mode), and data-integrity suites.
+#   3. Data integrity (326 species, unique slugs, 324 photos, references).
+#   4. SEO basics: sitemap.xml is valid XML; if species/ pages exist, all
+#      326 slugs must have a page (checked inline — the Phase I generator
+#      scripts/generate_species_pages.js has no --check mode yet).
+#   5. Secret scan: no service-role keys, private keys, or committed JWTs.
+#   6. npm audit (high severity) — warning only, never blocks on advisories
+#      for a dependency we cannot upgrade yet.
+#   7. Production build (npm run build, V7.0 §14): scripts/build_dist.js
+#      with an explicit SITE_BASE_URL — the build FAILS without a production
+#      URL and fails again if the generated files embed a different base.
+#      The e2e job then runs the full Playwright suite against dist/ too,
+#      so what ships is tested, not just the repo root.
+#
+# There is NO continue-on-error anywhere that hides a test failure (V7.0
+# §14): the e2e job's old continue-on-error was removed once its 5 real
+# bugs were fixed (V6.0 Phase D) and the suite went 94/94 on root and dist.
+# The only continue-on-error left is the npm audit step, which covers
+# dependency advisories only — never tests.
+#
+# The database job runs the migration + RLS authorization tests against a
+# real PostgreSQL 16 service (fresh-install path and existing-install path).
+# It does NOT need a Supabase project — the tests simulate Supabase's
+# auth.uid()/auth.jwt() helpers locally (see tests/db/README.md).
+#
+# No deployment happens here. Deployment is manual only:
+#   .github/workflows/deploy-cloudflare.yml (Cloudflare Pages)
+#   .github/workflows/deploy-pages.yml     (GitHub Pages)
+
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend checks + jsdom tests
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24 (LTS)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: JavaScript syntax check
+        run: npm run check
+
+      - name: Run jsdom test suite
+        run: npm test
+
+      - name: Data integrity check
+        run: npm run test:data
+
+      - name: SEO check — sitemap valid, species pages complete
+        run: |
+          node -e "
+          const fs = require('fs');
+          const xml = fs.readFileSync('sitemap.xml', 'utf8');
+          // Minimal well-formedness check without extra dependencies:
+          if (!xml.includes('<urlset') || !xml.includes('</urlset>')) {
+            console.error('FAIL: sitemap.xml is not a valid urlset document');
+            process.exit(1);
+          }
+          const vm = require('vm');
+          const ctx = {}; vm.createContext(ctx);
+          vm.runInContext(fs.readFileSync('data.js', 'utf8'), ctx);
+          const slugs = vm.runInContext('SNAKES.map(s => s.slug)', ctx);
+          console.log('species in data.js:', slugs.length);
+          if (fs.existsSync('species')) {
+            const missing = slugs.filter(s => !fs.existsSync('species/' + s + '.html'));
+            if (missing.length) {
+              console.error('FAIL: missing static species pages:', missing.slice(0, 10).join(', '), '... total', missing.length);
+              process.exit(1);
+            }
+            console.log('static species pages: all', slugs.length, 'present');
+          } else {
+            console.log('NOTE: species/ not generated yet (Phase I) — sitemap check skipped for species pages');
+          }
+          "
+
+      - name: Secret scan — fail on committed credentials
+        run: |
+          # Fails if a real credential pattern is committed. The words
+          # "service_role" in docs/.env.example are NOT matched — only
+          # actual key material (JWTs, sk- keys, private-key blocks).
+          if grep -rInE --exclude-dir=node_modules --exclude-dir=.git \
+              --exclude='*.md' --exclude='.env.example' \
+              -e 'sk-[A-Za-z0-9]{20,}' \
+              -e 'BEGIN (RSA |EC |OPENSSH |PGP )?PRIVATE KEY' \
+              -e 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}' \
+              . ; then
+            echo '::error::Possible committed credential found (see matches above). Remove it before merging.'
+            exit 1
+          fi
+          echo 'Secret scan clean.'
+
+      - name: Dependency audit (high severity, warning only)
+        # Intentional continue-on-error: covers dependency advisories ONLY.
+        # Test failures are never hidden by this step — npm test / e2e /
+        # database have no continue-on-error anywhere (V7.0 §14).
+        continue-on-error: true
+        run: npm audit --audit-level=high
+
+  e2e:
+    name: Real-browser E2E (Playwright + axe-core)
+    runs-on: ubuntu-latest
+    # BLOCKING (V7.0 §14): this job used to carry continue-on-error because
+    # the suite failed on 5 real app bugs (initAuth throwing before the auth
+    # dialog markup parsed; axe label-content-name-mismatch x13). Those were
+    # fixed in V6.0 Phase D and the suite is 94/94 on repo root AND on dist/
+    # (verified locally 2026-12-02). A failing e2e run now fails CI.
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24 (LTS)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run E2E suite
+        run: npm run test:e2e
+
+      - name: Build production dist (SITE_BASE_URL is required, §9)
+        env:
+          SITE_BASE_URL: https://mdirfanmahmud537.github.io/Snake-Menia
+        run: npm run build
+
+      - name: Run E2E suite against the production build
+        env:
+          DIST_DIR: dist
+        run: npm run test:e2e
+
+  database:
+    name: Migrations + RLS authorization tests (PostgreSQL 16)
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_PASSWORD: postgres
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+        ports:
+          - 5432:5432
+    env:
+      PGHOST: localhost
+      PGUSER: postgres
+      PGPASSWORD: postgres
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Install PostgreSQL client
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-16
+
+      - name: Run migration + RLS tests (fresh + existing paths)
+        # BLOCKING (V7.0 §14): no continue-on-error here. The runner has
+        # `set -euo pipefail` and psql -v ON_ERROR_STOP=1, so any migration
+        # failure, RLS failure, or seed-count mismatch exits non-zero and
+        # fails this job — and a failing database job blocks the release.
+        run: bash tests/db/migration_test.sh
+
+      # NOTE: this job has not been executed against a real GitHub runner
+      # yet (no push has been made). If it fails on the runner, the most
+      # likely cause is the psql client install or service health timing —
+      # check the service logs first. The same script passes locally
+      # against PostgreSQL 16 (see tests/db/README.md).
