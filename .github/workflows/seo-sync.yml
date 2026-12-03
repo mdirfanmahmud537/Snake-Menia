@@ -1,0 +1,94 @@
+# Snake Menia Premium — SEO sync check (V8.0 §9)
+#
+# Detects drift between data.js and the generated SEO files:
+#   species/*.html (326 static species pages), sitemap.xml (330 URLs),
+#   robots.txt (Sitemap line).
+# The generator scripts/generate_species_pages.js is deterministic (verified:
+# two consecutive runs produce byte-identical output), so ANY diff after a
+# fresh regeneration means a data.js or generator change was not followed by
+# a regeneration — and the published pages/sitemap would be stale.
+#
+# DETECTION ONLY. This workflow never commits, never pushes, never deploys.
+# If it fails, regenerate locally and commit the result:
+#   SITE_BASE_URL=https://mdirfanmahmud537.github.io/Snake-Menia \
+#     REQUIRE_SITE_BASE_URL=1 node scripts/generate_species_pages.js
+#   git add species/ sitemap.xml robots.txt && git commit
+#
+# It does not need npm dependencies: the generator uses Node builtins only.
+# The full test suite (including the sitemap presence check) still runs in
+# ci.yml; this job is the content-sync check ci.yml does not do.
+
+name: SEO sync check
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - data.js
+      - scripts/generate_species_pages.js
+      - species/**
+      - sitemap.xml
+      - robots.txt
+  pull_request:
+    branches: [main]
+    paths:
+      - data.js
+      - scripts/generate_species_pages.js
+      - species/**
+      - sitemap.xml
+      - robots.txt
+
+permissions:
+  contents: read
+
+jobs:
+  seo-sync:
+    name: Species pages + sitemap in sync with data.js
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24 (LTS)
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Regenerate species pages, sitemap, robots.txt
+        env:
+          SITE_BASE_URL: https://mdirfanmahmud537.github.io/Snake-Menia
+          REQUIRE_SITE_BASE_URL: '1'
+        run: node scripts/generate_species_pages.js
+
+      - name: Fail if regeneration changed anything
+        run: |
+          if [ -n "$(git status --porcelain -- species/ sitemap.xml robots.txt)" ]; then
+            echo '::error::Generated SEO files are out of sync with data.js.'
+            echo 'The regeneration above changed:'
+            git status --porcelain -- species/ sitemap.xml robots.txt | head -n 20
+            git diff --stat -- species/ sitemap.xml robots.txt | tail -n 3
+            echo 'Fix locally (do not edit generated files by hand):'
+            echo '  SITE_BASE_URL=https://mdirfanmahmud537.github.io/Snake-Menia \'
+            echo '    REQUIRE_SITE_BASE_URL=1 node scripts/generate_species_pages.js'
+            echo '  git add species/ sitemap.xml robots.txt && git commit'
+            exit 1
+          fi
+          echo 'Generated SEO files are in sync with data.js.'
+
+      - name: Sitemap covers every species
+        run: |
+          node -e "
+          const fs = require('fs');
+          const vm = require('vm');
+          const ctx = {}; vm.createContext(ctx);
+          vm.runInContext(fs.readFileSync('data.js', 'utf8'), ctx);
+          const slugs = vm.runInContext('SNAKES.map(s => s.slug)', ctx);
+          const xml = fs.readFileSync('sitemap.xml', 'utf8');
+          const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+          const missing = slugs.filter((s) => !locs.some((l) => l.endsWith('/species/' + s + '.html')));
+          if (missing.length) {
+            console.error('FAIL: sitemap is missing species URLs:', missing.slice(0, 10).join(', '), '... total', missing.length);
+            process.exit(1);
+          }
+          console.log('sitemap covers all', slugs.length, 'species (' + locs.length + ' URLs total)');
+          "
