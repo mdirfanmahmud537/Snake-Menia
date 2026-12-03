@@ -1,11 +1,17 @@
-# Snake Menia Premium — Deploy to GitHub Pages (MANUAL ONLY)
+# Snake Menia Premium — Deploy to GitHub Pages (MANUAL ONLY, DORMANT)
 #
-# This workflow NEVER runs automatically. It runs only when someone clicks
-# "Run workflow" in the Actions tab (workflow_dispatch). Do not add a
-# push/pull_request trigger — the user has not authorized automatic
-# deployment.
+# This workflow NEVER runs automatically, and it is DORMANT: the live
+# GitHub Pages site (https://mdirfanmahmud537.github.io/Snake-Menia/)
+# is served from the branch root — Settings -> Pages -> Build and
+# deployment -> Source: "Deploy from a branch", branch main, folder /.
+# It does NOT come from this workflow. Do NOT run this workflow unless
+# the Pages source is first switched to "GitHub Actions" (and the
+# branch-root deployment is understood to stop). It runs only when
+# someone clicks "Run workflow" in the Actions tab (workflow_dispatch).
+# Do not add a push/pull_request trigger — the user has not authorized
+# automatic deployment.
 #
-# Setup (one time):
+# Setup (one time, only if this workflow is ever used):
 #   1. In this repo: Settings -> Pages -> Build and deployment ->
 #      Source: "GitHub Actions".
 #   2. Run this workflow. The published URL will be:
@@ -33,7 +39,9 @@
 #
 # Note: the published artifact is dist/ (assembled by
 # scripts/build_dist.js from the public files only), so node_modules,
-# .git, tests/, migrations and reports never reach Pages.
+# .git, tests/, migrations and reports never reach Pages. (That applies
+# only when this workflow runs; the live branch-root site serves the
+# repository files directly.)
 
 name: Deploy to GitHub Pages (manual)
 
