@@ -110,12 +110,23 @@ jobs:
           # Fails if a real credential pattern is committed. The words
           # "service_role" in docs/.env.example are NOT matched — only
           # actual key material (JWTs, sk- keys, private-key blocks).
+          #
+          # ALLOWLIST (exact value only): the Supabase ANON key is PUBLIC BY
+          # DESIGN — Supabase's own docs say the anon/publishable key is safe
+          # to embed in client-side code, and RLS protects the data. The live
+          # site cannot work without it in supabase/config.js (and its built
+          # copies in dist/ and bundle/). ONLY this exact JWT is allowlisted:
+          # any OTHER JWT (e.g. a service_role key, which carries
+          # role "service_role" in its payload instead of "anon") still fails
+          # the scan. If the anon key is ever rotated, update this value —
+          # that is a deliberate review point, not a silent pass.
+          ANON_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indtb3VibHV0dnRzZndmdWR2ZWpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNjkwMzcsImV4cCI6MjExMTg0NTAzN30.CWswypQMHdbMBgzbPHay0rzz9JO_Mr8lE8PpUnzG5Xk'
           if grep -rInE --exclude-dir=node_modules --exclude-dir=.git \
               --exclude='*.md' --exclude='.env.example' \
               -e 'sk-[A-Za-z0-9]{20,}' \
               -e 'BEGIN (RSA |EC |OPENSSH |PGP )?PRIVATE KEY' \
               -e 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9\.[A-Za-z0-9_-]{20,}\.[A-Za-z0-9_-]{20,}' \
-              . ; then
+              . | grep -vF "$ANON_KEY"; then
             echo '::error::Possible committed credential found (see matches above). Remove it before merging.'
             exit 1
           fi
@@ -199,6 +210,16 @@ jobs:
           echo "deb [signed-by=/usr/share/keyrings/postgresql.gpg] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
           sudo apt-get update -qq
           sudo apt-get install -y -qq postgresql-client-16
+
+      - name: Make DB test scripts executable
+        # migration_test.sh invokes the concurrency helpers
+        # (quiz/deletion/publish_concurrency.sh) DIRECTLY, not via `bash`,
+        # so they need the exec bit to run. Git tracks them as 100755, but
+        # the checkout on the runner was not executable — run #30 died with
+        # "Permission denied" (exit 126) at the first direct invocation
+        # (migration_test.sh line 312). chmod here, on the runner, so the
+        # job never depends on the checkout mode again.
+        run: chmod +x tests/db/*.sh
 
       - name: Run migration + RLS tests (fresh + existing paths)
         # BLOCKING (V7.0 §14): no continue-on-error here. The runner has
