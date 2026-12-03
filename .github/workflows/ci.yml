@@ -64,6 +64,14 @@ jobs:
       - name: JavaScript syntax check
         run: npm run check
 
+      - name: Build production dist (SITE_BASE_URL is required, §9)
+        # The i18n test requires a built dist/ (it checks dist includes
+        # locale assets) and dist/ is gitignored, so a fresh checkout has
+        # no dist/ until this step builds it. Must run BEFORE npm test.
+        env:
+          SITE_BASE_URL: https://mdirfanmahmud537.github.io/Snake-Menia
+        run: npm run build
+
       - name: Run jsdom test suite
         run: npm test
 
@@ -181,7 +189,16 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Install PostgreSQL client
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq postgresql-client-16
+        # postgresql-client-16 is NOT in Ubuntu's default repos — add the
+        # official PostgreSQL APT repository (PGDG) + key first, then
+        # install. PGDG guarantees psql 16 (do not downgrade to the
+        # `postgresql-client` meta-package).
+        run: |
+          sudo apt-get install -y -qq curl ca-certificates lsb-release
+          curl -fsSL https://www.postgresql.org/media/keys/ACCC4CF8.asc | sudo gpg --dearmor -o /usr/share/keyrings/postgresql.gpg
+          echo "deb [signed-by=/usr/share/keyrings/postgresql.gpg] https://apt.postgresql.org/pub/repos/apt $(lsb_release -cs)-pgdg main" | sudo tee /etc/apt/sources.list.d/pgdg.list
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq postgresql-client-16
 
       - name: Run migration + RLS tests (fresh + existing paths)
         # BLOCKING (V7.0 §14): no continue-on-error here. The runner has
