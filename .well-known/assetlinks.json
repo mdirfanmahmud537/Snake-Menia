@@ -1,0 +1,8 @@
+[{
+  "relation": ["delegate_permission/common.handle_all_urls", "delegate_permission/common.use_as_origin"],
+  "target": {
+    "namespace": "android_app",
+    "package_name": "com.mdirfanmahmud537.snakemenia",
+    "sha256_cert_fingerprints": ["9B:E5:2F:60:4A:20:34:F2:E6:80:8C:D9:18:C7:39:C0:DD:04:91:B9:39:F1:6A:72:76:17:43:30:19:41:91:B9"]
+  }
+}]
