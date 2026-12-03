@@ -42,9 +42,13 @@
      later, moving the footer up ~900px (CLS 0.12–0.14). The [hidden]
      attribute on #unconfiguredState is overridden here on purpose:
      author CSS beats the UA [hidden] rule, and auth.js still toggles
-     the same states at runtime, so the two agree. */
+     the same states at runtime, so the two agree. The !important is
+     required since the global [hidden]{display:none!important} in
+     style.css (added to fix the stacked auth forms) would otherwise
+     win; this selector outranks it by specificity, so the notice
+     still shows on first paint. */
   html.auth-unconfigured #authCard{display:none}
-  html.auth-unconfigured #unconfiguredState{display:block}
+  html.auth-unconfigured #unconfiguredState{display:block!important}
 </style>
 <script src="supabase/config.js"></script>
 <script>
@@ -274,7 +278,26 @@
       show($('signedInState'), true);
       $('signedInText').textContent = 'Signed in as ' + (restored.session.user.email || 'member') + '.';
       $('authPageSignOut').addEventListener('click', async function () {
-        await Auth.signOut();
+        // Verify the session is actually gone before reloading (same fix
+        // as the dashboard sign-out: a failed sign-out must not silently
+        // leave the user signed in).
+        try { await Auth.signOut(); } catch (e) { /* verify below */ }
+        var stillSignedIn = false;
+        try {
+          var s = await Auth.getSession();
+          stillSignedIn = !!(s && s.session);
+        } catch (e) { stillSignedIn = false; }
+        if (stillSignedIn) {
+          try { await Auth.signOut(); } catch (e2) { /* verify below */ }
+          try {
+            var s2 = await Auth.getSession();
+            stillSignedIn = !!(s2 && s2.session);
+          } catch (e3) { stillSignedIn = false; }
+        }
+        if (stillSignedIn) {
+          $('signedInText').textContent = 'Sign-out did not complete — please try again.';
+          return;
+        }
         location.reload();
       });
       return;
@@ -304,13 +327,18 @@
       var pw = $('authSignupPassword').value;
       if (!email || pw.length < 8) { err('authSignupError', 'Enter an email and a password of at least 8 characters.'); return; }
       err('authSignupError', '');
+      // Disable the button while the request is in flight: a double-click
+      // sends two signup emails, and each new email invalidates the previous
+      // verification token (the earlier link then fails with otp_expired).
+      var btn = $('authSignupForm').querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
       try {
         var res = await Auth.signUp(email, pw, name);
-        if (res.error) { err('authSignupError', res.error.message || 'Could not create the account.'); return; }
+        if (res.error) { err('authSignupError', res.error.message || 'Could not create the account.'); if (btn) btn.disabled = false; return; }
         show($('authSignupForm'), false);
         show($('authCheckEmail'), true);
         $('authCheckEmailText').textContent = 'Check your email — we sent a verification link to ' + email + '. Open it to finish creating your account.';
-      } catch (ex) { err('authSignupError', (ex && ex.message) || 'Could not create the account.'); }
+      } catch (ex) { err('authSignupError', (ex && ex.message) || 'Could not create the account.'); if (btn) btn.disabled = false; }
     });
     $('authForgotForm').addEventListener('submit', async function (e) {
       e.preventDefault();

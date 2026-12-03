@@ -183,10 +183,10 @@ async function run() {
       !/\.translate-widget|\.bangla-btn/.test(styleCss));
   }
   {
-    c.check('sw.js precaches i18n core + selector + en/bn dictionaries (CACHE_VERSION v8.0.0)',
+    c.check('sw.js precaches i18n core + selector + en/bn dictionaries (CACHE_VERSION semver)',
       swSrc.includes("'./js/i18n.js?v=9'") && swSrc.includes("'./js/language-selector.js?v=9'")
       && swSrc.includes("'./locales/en.json'") && swSrc.includes("'./locales/bn.json'")
-      && /const CACHE_VERSION = 'v8\.0\.0'/.test(swSrc));
+      && /const CACHE_VERSION = 'v\d+\.\d+\.\d+'/.test(swSrc));
     c.check('build_dist.js allowlists i18n scripts + locales dir',
       buildDistSrc.includes("'js/i18n.js'") && buildDistSrc.includes("'js/language-selector.js'")
       && buildDistSrc.includes("'locales'"));

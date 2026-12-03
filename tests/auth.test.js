@@ -195,6 +195,23 @@ function bootPage(file, url, opts) {
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function run() {
+  // ---- 0. [hidden] must actually hide (auth-forms regression) ----
+  // .auth-form{display:grid} in index.html/auth.html overrode the UA
+  // [hidden] rule, so all three auth forms rendered at once. style.css
+  // now carries a global [hidden]{display:none!important}; the ONE
+  // deliberate exception is auth.html's first-paint unconfigured notice,
+  // which must stay !important too or the global rule hides it.
+  {
+    const css = fs.readFileSync(dir + 'style.css', 'utf8');
+    check('source: [hidden]{display:none!important} in style.css', /\[hidden\]\{display:none!important\}/.test(css));
+    const authHtml = fs.readFileSync(dir + 'auth.html', 'utf8');
+    check('source: auth.html unconfigured override is !important', /html\.auth-unconfigured #unconfiguredState\{display:block!important\}/.test(authHtml));
+    const idxHtml = fs.readFileSync(dir + 'index.html', 'utf8');
+    check('source: auth forms still carry hidden in markup (index + auth page)',
+      /id="authSignupForm" class="auth-form" hidden/.test(idxHtml) && /id="authForgotForm" class="auth-form" hidden/.test(idxHtml)
+      && /id="authSignupForm" class="auth-form" hidden/.test(authHtml) && /id="authForgotForm" class="auth-form" hidden/.test(authHtml));
+  }
+
   // ---- 1. index.html loads clean, unconfigured ----
   {
     const { window, document, errors } = bootIndex();

@@ -18,7 +18,14 @@
 // asset. Also bump the ?v= query strings in index.html to match.
 // (V8.0 final pass: unified to v8.0.0. The value must
 // stay plain semver vX.Y.Z: tests/pwa.test.js asserts that shape.)
-const CACHE_VERSION = 'v8.0.0';
+// v8.0.1 (2026-12-03): the Google-sign-in hiding fix (afb8c2a) changed
+// precached files (script.js, auth.html, index.html) but did NOT bump this
+// version, so browsers kept the old service worker and its v8.0.0 cache and
+// kept serving the old "Continue with Google" button (and even older
+// Apple/Amazon buttons) long after the fix was pushed. The worker only
+// updates when sw.js itself changes, so EVERY release that touches a
+// precached asset must bump this — no exceptions.
+const CACHE_VERSION = 'v8.0.1';
 const CACHE_PREFIX = 'snake-menia-';
 const STATIC_CACHE = 'snake-menia-v4-static-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'snake-menia-v4-runtime-' + CACHE_VERSION;

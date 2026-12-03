@@ -10,13 +10,14 @@
 window.SNAKE_MENIA_CONFIG = {
   supabaseUrl: 'https://wmoublutvtsfwfudvejl.supabase.co',
   supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indtb3VibHV0dnRzZndmdWR2ZWpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNjkwMzcsImV4cCI6MjExMTg0NTAzN30.CWswypQMHdbMBgzbPHay0rzz9JO_Mr8lE8PpUnzG5Xk',
-  // Google sign-in is OFF until the Google provider is enabled in the
-  // Supabase dashboard (Authentication -> Providers -> Google) with a
-  // Google Cloud OAuth client (Client ID + Secret). While false, the
-  // "Continue with Google" button is hidden on every page so nobody is
-  // sent to Supabase's "Unsupported provider: provider is not enabled"
-  // error page. Set to true ONLY after the provider is enabled.
-  googleSignInEnabled: false,
+  // Google sign-in is ON. The Google provider was enabled in the
+  // Supabase dashboard (Authentication -> Providers -> Google) on
+  // 2026-12-03 with the Google Cloud OAuth client "Snake Menia web"
+  // (project "snake-menia"). The "Continue with Google" button now
+  // shows on every page. The OAuth consent screen is in Testing mode,
+  // so only the test user (mdirfanmahmud537@gmail.com) can sign in
+  // with Google until the app is published.
+  googleSignInEnabled: true,
   // All auth redirects (Google sign-in, email verification, password recovery)
   // derive from this origin — never hardcode localhost or a GitHub Pages URL.
   // In the Supabase dashboard, add this same origin to

@@ -445,7 +445,29 @@
       const signOutBtn = $('signOutBtn');
       signOutBtn.hidden = false;
       signOutBtn.addEventListener('click', async function () {
-        await Auth.signOut();
+        // Sign-out must actually end the session. The old handler awaited
+        // Auth.signOut() and reloaded with no error handling and no check,
+        // so a failed sign-out left the user signed in silently (the home
+        // header still showed them afterwards). Mirror the home page's
+        // pattern (script.js): sign out, VERIFY the session is gone, retry
+        // once, and only reload when the session is confirmed gone.
+        signOutBtn.disabled = true;
+        async function sessionStillExists() {
+          try {
+            var s = await Auth.getSession();
+            return !!(s && s.session);
+          } catch (e) { return false; } // cannot verify: the reload re-checks
+        }
+        try { await Auth.signOut(); } catch (e) { /* verify below */ }
+        if (await sessionStillExists()) {
+          try { await Auth.signOut(); } catch (e2) { /* verify below */ }
+        }
+        syncUserId = null;
+        signOutBtn.disabled = false;
+        if (await sessionStillExists()) {
+          toast('Sign-out did not complete — please try again.');
+          return;
+        }
         window.location.reload();
       });
       // Load the server profile (read-only display; local edits still apply locally)
