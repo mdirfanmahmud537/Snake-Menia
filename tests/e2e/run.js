@@ -1055,6 +1055,16 @@ async function run() {
       check('images: king cobra detail photo renders (naturalWidth > 0)', !!(detail && detail.w > 0), detail ? detail.src + ' w=' + detail.w : 'detail photo did not load');
       check('images: king cobra detail photo is served locally', !!(detail && detail.src.includes('/assets/snakes/')), detail ? detail.src : 'no detail img');
       check('images: detail photo credit + licence shown', !!(detail && /Licence:/.test(detail.credit || '')), detail ? (detail.credit || '') : 'no credit');
+      // Detail COUNTRIES field renders country names, never the __FLAGS__ placeholder
+      // (regression: the live site showed "__FLAGS__" — the openDetail label is
+      // 'COUNTRIES (APPROXIMATE)' but the render condition checked 'COUNTRIES').
+      const countries = await page.evaluate(() => {
+        const fields = [...document.querySelectorAll('#detailDialog .detail-field')];
+        const f = fields.find((d) => d.querySelector('span') && d.querySelector('span').textContent.trim() === 'COUNTRIES (APPROXIMATE)');
+        const b = f ? f.querySelector('b') : null;
+        return b ? b.textContent : '';
+      });
+      check('detail: COUNTRIES field lists country names (no __FLAGS__ placeholder)', countries.includes('India') && !countries.includes('__FLAGS__'), countries.slice(0, 160));
     }
     // No-photo species page stays honest.
     {
