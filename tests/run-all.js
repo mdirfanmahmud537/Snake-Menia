@@ -17,7 +17,7 @@ const SUITES = [
   ['Data integrity', './data.test.js'],
   ['SEO (Phase I)', './seo.test.js'],
   ['PWA', './pwa.test.js'],
-  ['Auth (unconfigured)', './auth.test.js'],
+  ['Auth (unconfigured + configured, mocked client)', './auth.test.js'],
   ['Sync (backend, mocked)', './sync.test.js'],
   ['Storage (unconfigured)', './storage.test.js'],
   ['Community + messaging (unconfigured)', './community.test.js'],

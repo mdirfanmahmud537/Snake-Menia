@@ -474,6 +474,14 @@
 
   // ---------- init ----------
   function init() {
+    // State for this page's session. Declared at the TOP of init(): the
+    // deletion-status check below (line ~687) reads currentAccount, and a
+    // `let` declared later in the same function would throw a temporal-dead-
+    // zone ReferenceError on every configured load (the unconfigured path
+    // short-circuits on isConfigured() before touching it, which is why
+    // this stayed hidden until config.js went live).
+    let currentAccount = null;
+    let authUnsub = null;
     const menuBtn = $('menuToggle');
     if (menuBtn) menuBtn.addEventListener('click', function () {
       const nav = $('mainNav'); const open = nav.classList.toggle('open');
@@ -727,8 +735,7 @@
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
     });
 
-    let currentAccount = null;
-    let authUnsub = null;
+    // (currentAccount / authUnsub are declared at the top of init().)
 
     // ---------- avatar upload + full data export (V6.0 Phase B) ----------
     // Avatar: a real file upload to the public avatars bucket (EXIF

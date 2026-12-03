@@ -5,7 +5,11 @@
 // Requires: playwright 1.65.1 + @axe-core/playwright (devDependencies) and a
 // Chromium build (npx playwright install chromium). No live Supabase
 // credentials are needed: auth/dashboard/community/admin are verified in
-// their honest UNCONFIGURED states. Serves the project root (or DIST_DIR)
+// their CONFIGURED states (config.js is live since 2026-12-03), and the
+// community upload flow runs against a MOCKED Supabase client installed
+// via addInitScript in its own context (the sandbox browser cannot load
+// the supabase-js CDN) — no live upload happens and none is claimed.
+// Serves the project root (or DIST_DIR)
 // over local HTTP (localhost is a secure context, so the service worker
 // registers). The local server also applies the _headers file (CSP etc.) so
 // pages without a <meta> CSP are still tested under the production policy.
@@ -216,15 +220,22 @@ async function run() {
     const mapPresent = await page.locator('#map').count() > 0;
     check('atlas: #map element present', mapPresent);
 
-    // ---------- 7. Auth dialog, unconfigured ----------
+    // ---------- 7. Auth dialog, configured ----------
+    // config.js is live now (2026-12-03), so the dialog shows the real
+    // sign-in form. The old "not connected" state only appears when the
+    // site is unconfigured (covered by the jsdom auth suite).
     const signInBtn = page.locator('#authSigninBtn').first();
     if (await signInBtn.count()) {
       await signInBtn.click();
       await page.waitForTimeout(600);
       const dialogOpen = await page.locator('#authDialog[open]').isVisible().catch(() => false);
       const unconfVisible = await page.locator('#authUnconfigured').isVisible().catch(() => false);
+      const formsVisible = await page.locator('#authForms').isVisible().catch(() => false);
       check('auth: dialog opens', dialogOpen, dialogOpen ? '' : 'Sign-in button is dead: initAuth() throws on missing #closeAuth because script.js (line 192) runs before the auth dialog markup (line 193) is parsed — see PERFORMANCE_REPORT.md / parent report');
-      check('auth: dialog shows honest unconfigured state', unconfVisible);
+      check('auth: dialog shows the configured sign-in form (not the unconnected state)', formsVisible && !unconfVisible);
+      check('auth: sign-in form has email + password fields',
+        await page.locator('#authSigninEmail').isVisible().catch(() => false) &&
+        await page.locator('#authSigninPassword').isVisible().catch(() => false));
       await page.keyboard.press('Escape');
     } else {
       check('auth: sign-in button exists', false, 'no #authSigninBtn found');
@@ -584,44 +595,129 @@ async function run() {
     const cspHits = await page.evaluate(() => window.__cspHits || []);
     check('csp: blob: image loads under the page CSP (no violation)', blobOk.loaded && blobOk.naturalWidth === 1 && blobOk.isBlob && cspHits.length === 0,
       JSON.stringify(blobOk) + ' violations=' + cspHits.join(';'));
-    // (c) Community upload widget in the honest UNCONFIGURED state: picking
-    // a file must show the "needs a connected account" message, not crash
-    // and not create a preview. The full select → preview → upload →
-    // cancel → removal flow needs a live Supabase project and is NOT
-    // verified here (blocked on credentials — see final report).
+    // (c) Community upload widget, CONFIGURED, against a MOCKED Supabase
+    // client. The sandbox browser cannot load the supabase-js CDN (it fails
+    // there), so the full select → preview → upload → remove flow is
+    // verified with a test double installed before any page script runs
+    // (addInitScript) and the real CDN URL routed away, so the mock can
+    // never be replaced by the live library. No live upload happens and
+    // none is claimed: the mock records every upload call for assertion.
+    // The unconfigured "needs a connected account" path is covered by the
+    // jsdom auth + community suites; this flow covers the configured widget
+    // code (preview, quota check, EXIF strip via the real canvas, uuid
+    // path, signed URL, remove/cleanup) end to end.
     {
       // Per-process filename: several agents run this suite concurrently and
       // the shared /tmp path used to be deleted by another run (line 622
       // cleanup) between this run's write and setInputFiles.
       const imgPath = path.join(os.tmpdir(), 'snake-menia-e2e-test-' + process.pid + '.png');
       fs.writeFileSync(imgPath, PNG_1X1);
-      await gotoStable('/community.html');
-      await page.waitForTimeout(1500);
-      const widget = page.locator('.upload-widget input[type="file"]').first();
+      const upCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const upErrors = [];
+      upCtx.on('pageerror', (e) => upErrors.push(String(e)));
+      // Never let the real CDN library load in this context: the mock below
+      // must be the only `window.supabase` the page ever sees.
+      await upCtx.route('**/*', (route) => {
+        const u = route.request().url();
+        if (/cdn\.jsdelivr\.net/.test(u)) return route.abort();
+        return route.continue();
+      });
+      await upCtx.addInitScript(() => {
+        window.__e2eMockUploads = [];
+        const user = { id: 'e2e-test-user', email: 'e2e@test.invalid' };
+        const qb = () => ({
+          select() { return this; }, eq() { return this; }, neq() { return this; },
+          in() { return this; }, gte() { return this; }, lte() { return this; },
+          order() { return this; }, limit() { return this; }, range() { return this; },
+          insert() { return this; }, update() { return this; }, delete() { return this; },
+          upsert() { return this; },
+          single: async () => ({ data: null, error: null }),
+          maybeSingle: async () => ({ data: null, error: null }),
+          then(resolve) { return Promise.resolve({ data: [], error: null }).then(resolve); },
+        });
+        window.supabase = {
+          createClient() {
+            return {
+              auth: {
+                getSession: async () => ({ data: { session: { user, access_token: 'mock-token' } }, error: null }),
+                getUser: async () => ({ data: { user }, error: null }),
+                signUp: async () => ({ data: {}, error: null }),
+                signInWithPassword: async () => ({ data: {}, error: null }),
+                signInWithOAuth: async () => ({ data: {}, error: null }),
+                signOut: async () => ({ error: null }),
+                resetPasswordForEmail: async () => ({ data: {}, error: null }),
+                updateUser: async () => ({ data: {}, error: null }),
+                onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+              },
+              from: () => qb(),
+              storage: {
+                from: (bucket) => ({
+                  upload: async (p, file) => { window.__e2eMockUploads.push({ bucket, path: p, size: file.size, type: file.type }); return { error: null }; },
+                  createSignedUrl: async (p) => ({ data: { signedUrl: 'https://mock.invalid/signed/' + bucket + '/' + p }, error: null }),
+                  getPublicUrl: (p) => ({ data: { publicUrl: 'https://mock.invalid/public/' + bucket + '/' + p } }),
+                  remove: async () => ({ error: null }),
+                }),
+              },
+              channel: () => ({ on: () => ({ subscribe: () => ({}) }) }),
+              removeChannel: () => {},
+              rpc: async () => ({ data: null, error: null }),
+              functions: { invoke: async () => ({ data: { ok: true }, error: null }) },
+            };
+          },
+        };
+      });
+      const upPage = await upCtx.newPage();
+      await upPage.goto(base + '/community.html', { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await upPage.waitForTimeout(1500);
+      const widget = upPage.locator('.upload-widget input[type="file"]').first();
       const widgetExists = (await widget.count()) > 0;
       check('upload: community composer has a file input (upload widget rendered)', widgetExists);
       if (widgetExists) {
-        const errsBefore = consoleErrors.length;
         await widget.setInputFiles(imgPath);
-        await page.waitForTimeout(800);
-        const state = await page.evaluate(() => {
+        // Wait for the mocked upload to finish (progress text flips to Uploaded.).
+        await upPage.waitForFunction(() => {
+          const t = document.querySelector('.upload-widget .upload-status');
+          return t && t.textContent === 'Uploaded.';
+        }, null, { timeout: 15000 }).catch(() => {});
+        const state = await upPage.evaluate(() => {
           const w = document.querySelector('.upload-widget');
           const preview = w ? w.querySelector('.upload-preview') : null;
           const img = preview ? preview.querySelector('img') : null;
           const status = w ? w.querySelector('.upload-status-text') : null;
+          const progress = w ? w.querySelector('.upload-status') : null;
           const removeBtn = preview ? preview.querySelector('button') : null;
           return {
             previewHidden: preview ? preview.hidden : null,
             previewSrc: img ? (img.getAttribute('src') || '') : null,
             statusText: status ? status.textContent : '',
+            statusIsError: status ? status.classList.contains('upload-error') : null,
+            progressText: progress ? progress.textContent : '',
             removeExists: !!removeBtn,
+            uploads: window.__e2eMockUploads || [],
           };
         });
-        check('upload: unconfigured file pick shows the honest "needs a connected account" message', /connected account|connect Supabase/i.test(state.statusText || ''), state.statusText);
-        check('upload: unconfigured pick creates no blob preview', state.previewHidden === true && !state.previewSrc, 'src=' + state.previewSrc);
+        check('upload (mocked client): file pick creates a blob preview', state.previewHidden === false && (state.previewSrc || '').startsWith('blob:'), 'src=' + (state.previewSrc || '').slice(0, 40));
+        check('upload (mocked client): upload reaches the post-images bucket with a user-scoped uuid path (never the user filename)',
+          state.uploads.length === 1 && state.uploads[0].bucket === 'post-images' &&
+          /^e2e-test-user\/post-[0-9a-f-]+\.png$/.test(state.uploads[0].path) &&
+          !state.uploads[0].path.includes('snake-menia-e2e-test'),
+          JSON.stringify(state.uploads));
+        check('upload (mocked client): upload completes with no error status', state.progressText === 'Uploaded.' && state.statusIsError === false, 'progress=' + state.progressText + ' status=' + state.statusText);
         check('upload: remove-photo button exists in the widget', state.removeExists);
-        check('upload: file pick causes no JS exception', consoleErrors.length === errsBefore, consoleErrors.slice(errsBefore, errsBefore + 2).join(' | '));
+        if (state.removeExists) {
+          await upPage.locator('.upload-widget .upload-preview button').first().click();
+          await upPage.waitForTimeout(400);
+          const after = await upPage.evaluate(() => {
+            const w = document.querySelector('.upload-widget');
+            const preview = w ? w.querySelector('.upload-preview') : null;
+            const status = w ? w.querySelector('.upload-status-text') : null;
+            return { previewHidden: preview ? preview.hidden : null, statusText: status ? status.textContent : '' };
+          });
+          check('upload (mocked client): remove-photo resets the widget', after.previewHidden === true && /Photo removed/.test(after.statusText), JSON.stringify(after));
+        }
+        check('upload (mocked client): file pick + upload cause no JS exception', upErrors.length === 0, upErrors.slice(0, 2).join(' | '));
       }
+      await upCtx.close();
       try { fs.unlinkSync(imgPath); } catch (e) { /* ignore */ }
     }
 
