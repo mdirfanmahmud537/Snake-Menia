@@ -8,17 +8,24 @@ PostgreSQL 16 / Supabase. Migration order: `001_init.sql` → `002_rls.sql` →
 `013_community_completion.sql` → `014_quiz_hardening.sql` →
 `015_conversation_policy_fix.sql` →
 `016_account_deletion_v2.sql` → `017_publish_concurrency.sql` →
-`018_suspension_target_guard.sql` → `019_storage_schema_fix.sql` → seeds
+`018_suspension_target_guard.sql` → `019_storage_schema_fix.sql` →
+`020_storage_rls_fix.sql` → seeds
 `001_reference.sql`, `002_species.sql` → `storage_policies.sql`.
 
-**Hosted-Supabase runbook difference:** on the hosted project, run 019
-**in place of 006** — 006 fails there with `ERROR 42501: permission
+**Hosted-Supabase runbook difference:** on the hosted project, run 020
+**in place of 006 and 019** — 006 fails there with `ERROR 42501: permission
 denied for schema storage` (the SQL Editor's `postgres` role has no
 CREATE privilege on the `storage` schema, so
-`storage.is_owner_folder()` can never be created there). 019 recreates
-all of 006's effects with the helper as `public.is_owner_folder()`.
-Locally the chain is 001–019 in order (006 applies, 019 redoes its
-work with the fix — idempotent).
+`storage.is_owner_folder()` can never be created there), and 019 fails
+there too, at `alter table storage.objects enable row level security`
+(`ERROR 42501: must be owner of table objects` — the SQL Editor's
+`postgres` role is not the owner of `storage.objects`). 020 recreates
+all of 006's effects with the helper as `public.is_owner_folder()` and
+without the ALTER line (RLS on `storage.objects` is enabled by Supabase
+by default — verify with `select relrowsecurity from pg_class where
+oid = 'storage.objects'::regclass;`).
+Locally the chain is 001–020 in order (006 and 019 apply, 020 redoes
+their work with the fix — idempotent).
 
 Verified against local PostgreSQL 16 (see `tests/db/`): **47 application
 tables (+ 2 test-only tables = 49 total), 3 views, 62 SECURITY DEFINER
@@ -308,15 +315,16 @@ target_id)`, `suspensions(user_id, active)`,
   --table=species_countries --table=families --table=countries > seed-data.sql`
   (or a full `pg_dump -Fc`). Keep backups outside the repository.
 - **Restore:** create an empty database, run the migrations in order
-  (001→002→003→004→005→006→007→008→009→010→011→012→013→014→015→016→017→018→019), then restore data or re-run
-  the seeds (idempotent). On hosted Supabase run 019 in place of 006
+  (001→002→003→004→005→006→007→008→009→010→011→012→013→014→015→016→017→018→019→020), then restore data or re-run
+  the seeds (idempotent). On hosted Supabase run 020 in place of 006 and 019
   (see the runbook note at the top of this file). **Do not re-run 003 after 007** (it would
   re-enable the old client-score quiz function — see rule 10 above).
   `supabase/storage_policies.sql` was re-synced to the 014 viewer-bound
   `media_is_visible()` in V7.0 §14–18 (byte-identical, md5
   `7eebed439024b485f08bc0dbe33dcc08`) and again for 019 (the
   `is_owner_folder()` copy is now the public helper, byte-identical to
-  019 §2; whole-file md5 `f642b97caab490295b057aa77c81e102`);
+  019 §2 / 020 §2) and again for 020 (the ALTER TABLE line removed;
+  whole-file md5 `9aee5e90f2dd2d376c581676718b543c`);
   apply it after 014, and re-sync it in the same change whenever 014's
   function changes (see SECURITY_REPORT.md, "V7.0 §14–18").
 - **Reproducible migrations:** 003 is idempotent and safe to re-run; seeds

@@ -75,7 +75,11 @@ trigger function `reject_write_while_deleting`), **78 named triggers**
 `public.is_owner_folder()` — hosted Supabase denies CREATE inside the
 `storage` schema, error 42501, so 006 can never run there) +
 `owner_folder_tests.sql` (6/0) + audit-v8 allow-lists 10 / 34 →
-**400 PASS / 0 FAIL / 9 SKIP per path**; live inventory post-019:
+**400 PASS / 0 FAIL / 9 SKIP per path**; 019 then FAILED on hosted
+Supabase at its `alter table storage.objects enable row level security`
+line (42501, not the owner of `storage.objects`), so migration 020
+(identical to 019 minus that line) supersedes it — DB totals unchanged
+at **400/0/9**; live inventory post-020:
 **62 SECURITY DEFINER functions, 79 named triggers** (unchanged),
 120 RLS policies (unchanged).
 **V5.0 Phase 2 (2026-12-01) — storage + auth trigger, also tested locally:**
@@ -1074,7 +1078,7 @@ inventory. Not a data-leak risk (the objects stay in a private
 bucket), but the purge is not provably complete for very large
 accounts.
 
-### Finding 5 (Medium) — migration 006 cannot run on hosted Supabase (42501) — FIXED by migration 019
+### Finding 5 (Medium) — migration 006 cannot run on hosted Supabase (42501) — FIXED by migration 020 (019 also failed)
 During the §15 live setup (2026-12-03) the browser ran migrations
 001–005 successfully, then 006 failed in the Supabase SQL Editor and
 rolled back entirely: `ERROR: 42501: permission denied for schema
@@ -1100,24 +1104,41 @@ re-creating it would revert that fix. The mirror
 `f642b97caab490295b057aa77c81e102`; `media_is_visible()` still
 byte-identical to 014, md5 `7eebed439024b485f08bc0dbe33dcc08`), and
 its header wording was fixed (it now names 019 + 014 as the
-authorities). **Hosted runbook:** on the Supabase project run 019 in
-place of 006 (001–005, 019, 007–018, mirror, seed); locally the chain
-is 001–019 in order. Verified locally: DB **400 PASS / 0 FAIL / 9
-SKIP per path** (fresh + existing, both ALL GREEN), including the new
-`owner_folder_tests.sql` (6/0) and audit-v8 allow-lists 10 / 34.
+authorities). **019 then FAILED on the hosted project** at its
+`alter table storage.objects enable row level security` line
+(`ERROR: 42501: must be owner of table objects` — the SQL Editor's
+`postgres` role is not the owner of `storage.objects`; ALTER TABLE
+needs ownership). **Fix — migration `020_storage_rls_fix.sql`
+(corrective, 006 and 019 not edited):** identical to 019 except that
+line is removed — RLS on `storage.objects` is enabled by Supabase by
+default, so the line is redundant there (verify with `select
+relrowsecurity from pg_class where oid =
+'storage.objects'::regclass;`). The mirror was re-synced again in the
+same change (whole-file md5
+`9aee5e90f2dd2d376c581676718b543c`; `is_owner_folder()` still
+byte-identical to 019 §2 / 020 §2, md5 `b818bb967d3093894c32b5e81087a0ae`;
+`media_is_visible()` still byte-identical to 014), and its header now
+names 020 + 014 as the authorities. **Hosted runbook:** on the
+Supabase project run 020 in place of 006 AND 019 (001–005, 020,
+007–018, mirror, seed); locally the chain is 001–020 in order.
+Verified locally: DB **400 PASS / 0 FAIL / 9 SKIP per path**
+(unchanged — 020 adds no new suite; the `check_020_storage_refs`
+shell guard now also forbids `alter table storage.objects` in 020 /
+the mirror), including the new `owner_folder_tests.sql` (6/0) and
+audit-v8 allow-lists 10 / 34.
 The 15 policies themselves are still proven only by the hosted
 re-run — the local suite marks that check SKIP, not passed.
 
-### Stale note (docs only — resolved by 019)
+### Stale note (docs only — resolved by 019, re-synced by 020)
 The `supabase/storage_policies.sql` mirror file's header used to say
 the authoritative migration is 009, though 014 redefined
-`media_is_visible()`. **Fixed when the mirror was re-synced for 019:**
-the header now names 019 (buckets + policies) and 014 (viewer-bound
-`media_is_visible()`) as the authorities. The mirror is verified
-byte-identical to 014 for `media_is_visible()` (function-definition
-md5 `7eebed439024b485f08bc0dbe33dcc08`) and to 019 §2 for
-`is_owner_folder()`; whole-file md5
-`f642b97caab490295b057aa77c81e102`.
+`media_is_visible()`. **Fixed when the mirror was re-synced for 019
+and again for 020:** the header now names 020 (buckets + policies)
+and 014 (viewer-bound `media_is_visible()`) as the authorities. The
+mirror is verified byte-identical to 014 for `media_is_visible()`
+(function-definition md5 `7eebed439024b485f08bc0dbe33dcc08`) and to
+019 §2 / 020 §2 for `is_owner_folder()`; whole-file md5
+`9aee5e90f2dd2d376c581676718b543c`.
 
 ### Clean — auth audit
 `getUserRole()` reads `user_roles` only and fails closed to `'user'`;

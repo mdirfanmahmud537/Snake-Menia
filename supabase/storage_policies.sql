@@ -1,9 +1,12 @@
 -- Snake Menia Premium — Supabase Storage buckets & policies
 -- MIRROR FILE. The authoritative migrations are
--- supabase/migrations/019_storage_schema_fix.sql (buckets + the 15
--- policies; 019 superseded 006, whose storage.is_owner_folder() cannot
--- be created on hosted Supabase — the SQL Editor's postgres role has no
--- CREATE privilege on the storage schema, error 42501) and
+-- supabase/migrations/020_storage_rls_fix.sql (buckets + the 15
+-- policies; 020 superseded 019, which failed on hosted Supabase because
+-- the "alter table storage.objects enable row level security" line needs
+-- table ownership the SQL Editor's postgres role does not have — error
+-- 42501; 019 had superseded 006, whose storage.is_owner_folder() cannot
+-- be created on hosted Supabase — no CREATE privilege on the storage
+-- schema, error 42501) and
 -- supabase/migrations/014_quiz_hardening.sql (the viewer-bound
 -- public.media_is_visible() copied below; 009 first defined it, 014
 -- added the viewer binding).
@@ -11,7 +14,7 @@
 -- human-readable SQL for running by hand in the Supabase SQL editor.
 -- If the two disagree, the migrations win — re-run them instead.
 -- Run AFTER supabase/migrations/001_init.sql, 002_rls.sql, 003, 004, 005,
--- 019_storage_schema_fix.sql (in place of 006 on hosted Supabase),
+-- 020_storage_rls_fix.sql (in place of 006 and 019 on hosted Supabase),
 -- 007, 008, 009_storage_refs.sql and 014_quiz_hardening.sql (the
 -- policies below delegate to public.media_is_visible(), which is defined
 -- by 014; the definition is also copied below so this file stays
@@ -66,8 +69,8 @@ on conflict (id) do update
 --   <user-id>/<uuid>.jpg
 -- 019 relocated this helper from the storage schema to public (hosted
 -- Supabase denies CREATE inside the storage schema — 42501). This copy
--- is byte-identical to 019 §2; language plpgsql so it also compiles on
--- plain PostgreSQL (see 019's header for why).
+-- is byte-identical to 019 §2 and 020 §2; language plpgsql so it also compiles on
+-- plain PostgreSQL (see 019's/020's header for why).
 create or replace function public.is_owner_folder(name text) returns boolean
 language plpgsql security definer stable set search_path = '' as $$
 begin
@@ -127,7 +130,11 @@ end;
 $$;
 grant execute on function public.media_is_visible(text, text, uuid) to anon, authenticated, service_role;
 
-alter table storage.objects enable row level security;
+-- NOTE (020): the "alter table storage.objects enable row level security"
+-- line was removed — the SQL Editor's postgres role is not the owner of
+-- storage.objects on hosted Supabase (42501). RLS is enabled by default
+-- there; verify with: select relrowsecurity from pg_class where
+-- oid = 'storage.objects'::regclass; (must return true).
 
 -- ---------- drop legacy policies (the V4.0 public-bucket defect) ----------
 -- The three public read policies below exposed private community media and

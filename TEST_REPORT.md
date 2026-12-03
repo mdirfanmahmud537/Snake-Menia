@@ -504,8 +504,8 @@ change. All counts below are runs performed in this pass (logs
 | `./tests/db/migration_test.sh` existing | **400 PASS / 0 FAIL / 9 SKIP, ALL GREEN** (exit 0) — per-suite counts identical to fresh. |
 | `npm test` | **470 passed, 0 failed** (96.3 s) — no test file was changed by 019 except the DB suites. |
 | Live inventory (fresh test DB, post-019) | 62 SECURITY DEFINER functions (was 61), 0 without `search_path`; 79 named triggers; 120 RLS policies; 47 application tables with RLS. `public.is_owner_folder` exists (1); `storage.is_owner_folder` does not exist (0) — the helper lives in `public` only, on both paths. |
-| Mirror sync | `public.is_owner_folder()` definition byte-identical between 019 and `storage_policies.sql` (md5 `b818bb967d3093894c32b5e81087a0ae`); `public.media_is_visible()` still byte-identical between 014 and the mirror (md5 `7eebed439024b485f08bc0dbe33dcc08`); mirror whole-file md5 now `f642b97caab490295b057aa77c81e102` (was `37cbc05713ea184bf4066dadd944766f`). |
-| `create policy on storage.objects` | **NOT proven locally** — the local suite has no storage schema, so 019's guarded policy block is skipped exactly like 006's was. The policy text is checked by a shell grep in `migration_test.sh` (no `storage.is_owner_folder` in code; `public.is_owner_folder` present). The policies themselves are proven only by the hosted Supabase re-run (next step). |
+| Mirror sync | `public.is_owner_folder()` definition byte-identical between 019/020 and `storage_policies.sql` (md5 `b818bb967d3093894c32b5e81087a0ae`); `public.media_is_visible()` still byte-identical between 014 and the mirror (md5 `7eebed439024b485f08bc0dbe33dcc08`); mirror whole-file md5 now `9aee5e90f2dd2d376c581676718b543c` (was `f642b97caab490295b057aa77c81e102` — the 019 version; the only change is the removed ALTER TABLE line). |
+| `create policy on storage.objects` | **NOT proven locally** — the local suite has no storage schema, so 019's/020's guarded policy block is skipped exactly like 006's was. The policy text is checked by a shell grep in `migration_test.sh` (`check_020_storage_refs`: no `storage.is_owner_folder` in code, no `alter table storage.objects` in 020/the mirror, `public.is_owner_folder` present). The policies themselves are proven only by the hosted Supabase re-run (next step). |
 
 ### Notes
 - `public.is_owner_folder()` is `language plpgsql`, not `sql`: a
@@ -520,3 +520,39 @@ change. All counts below are runs performed in this pass (logs
   versions; 009 replaces them with the exact-match
   `media_is_visible()` versions when it runs after 019, exactly as it
   did after 006.
+
+## Migration 020 — storage RLS fix (§15 live setup, 2026-12-03)
+
+Migration 019 (corrective, 006 not edited) fixed the CREATE issue but
+FAILED on the hosted project at its `alter table storage.objects
+enable row level security` line: `ERROR: 42501: must be owner of table
+objects` — the SQL Editor's `postgres` role is not the owner of
+`storage.objects` on hosted Supabase, and ALTER TABLE needs ownership.
+Migration 020 (corrective, 006 and 019 not edited) is identical to
+019 except that line is removed — RLS on `storage.objects` is enabled
+by Supabase by default, so the line is redundant there. The hosted
+runbook is now: 001–005, then 020 in place of 006 AND 019, then
+007–018, mirror, seed. The mirror `supabase/storage_policies.sql` was
+re-synced in the same change (same removal; whole-file md5
+`9aee5e90f2dd2d376c581676718b543c`; `is_owner_folder()` still
+byte-identical to 019 §2 / 020 §2, md5
+`b818bb967d3093894c32b5e81087a0ae`; `media_is_visible()` still
+byte-identical to 014).
+
+### Test results (real runs, 2026-12-03)
+
+| Command | Result |
+|---|---|
+| `./tests/db/migration_test.sh` fresh | **400 PASS / 0 FAIL / 9 SKIP, ALL GREEN** (exit 0) — 391 SQL checks + 9 shell-script checks. Unchanged from the 019 pass: 020 adds no new suite (it redoes 019's helpers/policies identically minus the ALTER line); the `check_019_owner_folder_refs` shell guard is renamed `check_020_storage_refs` and now also forbids `alter table storage.objects` in 020/the mirror. |
+| `./tests/db/migration_test.sh` existing | **400 PASS / 0 FAIL / 9 SKIP, ALL GREEN** (exit 0) — per-suite counts identical to fresh. |
+| `npm test` | Not re-run for 020 (no JS changed; the 019 pass was 470/0). |
+
+### Notes
+
+- The `create policy on storage.objects` question is still open until
+  the hosted re-run: if the browser's 020 run fails at a `create
+  policy` statement with 42501, the fallback is the Supabase
+  Dashboard's Storage → Policies UI (which creates policies through
+  the Storage API, not SQL). The browser task verifies RLS is on with
+  `select relrowsecurity from pg_class where oid =
+  'storage.objects'::regclass;` (must return true) after 020 succeeds.
