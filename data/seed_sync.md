@@ -5,12 +5,13 @@ What this is: the exact list of fields the DB/seed agent must copy from
 needed first). Nothing here is a guess — every line was produced by running
 `node data/sync_check.js` (exit 1 while mismatches remain; exit 0 when clean).
 
-## Current sync state (2026-12-02, after the V8.0 §7 science pass)
+## Current sync state (2026-12-03, after the distribution correction)
 
 - Species rows: **326 / 326 in sync** (id, common name, scientific name,
   rating, last_reviewed all match). Country links:
-  **1,792 / 1,792 in sync** (was 1,806 — 14 unsupported country claims
-  removed in V8.0 after a live Reptile Database re-check). Image URLs +
+  **1,660 / 1,660 in sync** (was 1,792 — the 2026-12-03 distribution
+  correction removed 661 country claims not in the Reptile Database
+  text and added 529 that were; 233 species changed). Image URLs +
   credits: in sync.
 - **`node data/sync_check.js` reports 0 mismatches** (was 18 at the
   start of the V8.0 §7 sync: 6 VERIFICATION + 1 SCIENTIFIC NAME +
@@ -23,7 +24,12 @@ needed first). Nothing here is a guess — every line was produced by running
     line count may change). The base seed cannot set `verified_at` /
     `verified_by` / `photographer` / `source_url` / `media_type` (those
     columns are added by migration 010, which runs after the base seed) —
-    those are set by the overlay instead.
+    those are set by the overlay instead. **2026-12-03 extension:**
+    the script now also INSERTS missing country links (after the
+    species' last remaining country-link line, falling back to the
+    image line, then the species row) — used for the distribution
+    correction: **661 country-link rows deleted + 529 added**, line
+    count 2,446 → 2,314; `node data/sync_check.js` still 0 mismatches.
   - `scripts/generate_seed.js` (extended in V8.0) — the overlay
     (`scripts/generated_references.sql`) now emits 326 species rollup
     UPDATEs carrying the **full display tuple** (scientific_name /

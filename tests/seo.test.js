@@ -126,7 +126,9 @@ async function run() {
   const v8 = execSync(`grep -rn '?v=8' --include='*.html' --include='*.js' ${DIR} --exclude-dir=node_modules --exclude-dir=tests --exclude-dir=species | grep -v test_ || true`, { encoding: 'utf8' }).trim();
   c.check('no ?v=8 references left in app files', v8 === '', v8.slice(0, 120));
   const sw = fs.readFileSync(path.join(DIR, 'sw.js'), 'utf8');
-  c.check('sw.js CACHE_VERSION is v8.0.0', sw.includes("const CACHE_VERSION = 'v8.0.0'"));
+  // Version-agnostic on purpose (same as pwa.test.js): the release process
+  // bumps CACHE_VERSION, so pinning a literal version breaks on every bump.
+  c.check('sw.js CACHE_VERSION is plain semver (vX.Y.Z)', /const CACHE_VERSION = 'v\d+\.\d+\.\d+'/.test(sw));
   c.check('sw.js precache uses ?v=9', sw.includes('./style.css?v=9') && sw.includes('./script.js?v=9') && sw.includes('./data.js?v=9'));
   c.check('sw.js precache includes auth.html', sw.includes("'./auth.html'"));
   c.check('index footer stamp is v8.0', fs.readFileSync(path.join(DIR, 'index.html'), 'utf8').includes('v8.0'));

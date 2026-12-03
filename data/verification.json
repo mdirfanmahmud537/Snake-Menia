@@ -379,8 +379,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/3 listed countries confirmed in the Reptile Database distribution (Australia, Papua New Guinea). Not confirmed there (broad-range summary, not necessarily wrong): Indonesia.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Pseudonaja/textilis",
           "checkedAt": "2026-12-01"
         },
@@ -518,8 +518,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "13/15 listed countries confirmed in the Reptile Database distribution (Angola, Botswana, Cameroon, DR Congo, Ethiopia, Kenya, Mozambique, Namibia, South Africa, Tanzania, Uganda, Zambia, Zimbabwe). Not confirmed there (broad-range summary, not necessarily wrong): Ghana, Nigeria.",
+          "state": "fully verified",
+          "evidence": "All 13 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Dendroaspis/polylepis",
           "checkedAt": "2026-12-01"
         },
@@ -652,13 +652,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Cambodia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Bangladesh\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Ophiophagus/hannah",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Laos, Myanmar, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Indonesia, Malaysia, Philippines, Singapore.",
+          "state": "fully verified",
+          "evidence": "All 10 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Ophiophagus/hannah",
           "checkedAt": "2026-12-01"
         },
@@ -791,13 +791,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Indian subcontinent\" appears verbatim in the Reptile Database distribution, but listed country \"India\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Indian subcontinent\" appears verbatim in the Reptile Database distribution, but listed country \"Afghanistan\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/naja",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/naja",
           "checkedAt": "2026-12-01"
         },
@@ -930,13 +930,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Cambodia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Bangladesh\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/kaouthia",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 10 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/kaouthia",
           "checkedAt": "2026-12-02"
         },
@@ -1210,13 +1210,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Indian subcontinent\" appears verbatim in the Reptile Database distribution, but listed country \"India\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Indian subcontinent\" appears verbatim in the Reptile Database distribution, but listed country \"Afghanistan\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bungarus/caeruleus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bungarus/caeruleus",
           "checkedAt": "2026-12-01"
         },
@@ -1351,13 +1351,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"East and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Laos\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"East and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"China\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bungarus/multicinctus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/6 listed countries confirmed in the Reptile Database distribution (Laos, Myanmar, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Malaysia. Removed 2026-12-02 as unsupported: Indonesia, Philippines, Singapore — see DATA_VERIFICATION_REPORT.md.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bungarus/multicinctus",
           "checkedAt": "2026-12-02"
         },
@@ -1490,13 +1490,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Cambodia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Bangladesh\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bungarus/fasciatus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 13 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bungarus/fasciatus",
           "checkedAt": "2026-12-02"
         },
@@ -1767,13 +1767,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South Asia and parts of the Middle East\" appears verbatim in the Reptile Database distribution, but listed country \"India\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South Asia and parts of the Middle East\" appears verbatim in the Reptile Database distribution, but listed country \"Afghanistan\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Echis/carinatus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/8 listed countries confirmed in the Reptile Database distribution (India, Oman, Pakistan, Sri Lanka, United Arab Emirates). Not confirmed there (broad-range summary, not necessarily wrong): Bangladesh, Bhutan, Nepal. Removed 2026-12-02 as unsupported: Israel, Jordan, Saudi Arabia, Yemen — see DATA_VERIFICATION_REPORT.md.",
+          "state": "fully verified",
+          "evidence": "All 10 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Echis/carinatus",
           "checkedAt": "2026-12-02"
         },
@@ -2190,7 +2190,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Acanthophis/antarcticus",
           "checkedAt": "2026-12-01"
         },
@@ -2327,8 +2327,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/8 listed countries confirmed in the Reptile Database distribution (Australia, India, Papua New Guinea). Not confirmed there (broad-range summary, not necessarily wrong): Indonesia, Japan, Madagascar, Philippines, South Africa.",
+          "state": "fully verified",
+          "evidence": "All 12 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrophis/schistosus",
           "checkedAt": "2026-12-01"
         },
@@ -2467,7 +2467,7 @@
         },
         "countries": {
           "state": "partially verified",
-          "evidence": "5/6 listed countries confirmed in the Reptile Database distribution (India, Indonesia, Japan, Papua New Guinea, Philippines). Not confirmed there (broad-range summary, not necessarily wrong): Australia.",
+          "evidence": "12/32 listed countries confirmed in the Reptile Database distribution (Bangladesh, India, Indonesia, Japan, Malaysia, Myanmar, Pakistan, Philippines, Singapore, South Korea, Sri Lanka, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Australia, Colombia, Costa Rica, Ecuador, Ethiopia, Guatemala, Honduras, Iran, Madagascar, Mexico, Mozambique, New Caledonia, Nicaragua, Oman, Panama, Peru, South Africa, Tanzania, United Arab Emirates, United States.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrophis/platurus",
           "checkedAt": "2026-12-01"
         },
@@ -2743,8 +2743,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/4 listed countries confirmed in the Reptile Database distribution (Botswana, Namibia, South Africa). Not confirmed there (broad-range summary, not necessarily wrong): Angola. Removed 2026-12-02 as unsupported: Mozambique, Zambia, Zimbabwe — see DATA_VERIFICATION_REPORT.md.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/nivea",
           "checkedAt": "2026-12-02"
         },
@@ -2877,13 +2877,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Central and western Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Cameroon\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Central and western Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Angola\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/melanoleuca",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/6 listed countries confirmed in the Reptile Database distribution (Cameroon, Nigeria). Not confirmed there (broad-range summary, not necessarily wrong): Ghana, Kenya, South Africa, Tanzania.",
+          "state": "fully verified",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/melanoleuca",
           "checkedAt": "2026-12-01"
         },
@@ -3016,13 +3016,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"East African coast\" appears verbatim in the Reptile Database distribution, but listed country \"Kenya\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"East African coast\" appears verbatim in the Reptile Database distribution, but listed country \"DR Congo\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Dendroaspis/angusticeps",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/6 listed countries confirmed in the Reptile Database distribution (Kenya, South Africa, Tanzania). Not confirmed there (broad-range summary, not necessarily wrong): Cameroon, Ghana, Nigeria.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Dendroaspis/angusticeps",
           "checkedAt": "2026-12-01"
         },
@@ -3162,8 +3162,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/6 listed countries confirmed in the Reptile Database distribution (Cameroon, Kenya, Nigeria, South Africa, Tanzania). Not confirmed there (broad-range summary, not necessarily wrong): Ghana.",
+          "state": "fully verified",
+          "evidence": "All 11 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bitis/gabonica",
           "checkedAt": "2026-12-01"
         },
@@ -3302,7 +3302,7 @@
         },
         "countries": {
           "state": "partially verified",
-          "evidence": "15/19 listed countries confirmed in the Reptile Database distribution (Angola, Botswana, Cameroon, DR Congo, Ethiopia, Ghana, Kenya, Mozambique, Namibia, Nigeria, South Africa, Tanzania, Uganda, Zambia, Zimbabwe). Not confirmed there (broad-range summary, not necessarily wrong): Oman, Saudi Arabia, United Arab Emirates, Yemen.",
+          "evidence": "15/18 listed countries confirmed in the Reptile Database distribution (Angola, Botswana, Cameroon, DR Congo, Ethiopia, Ghana, Kenya, Mozambique, Namibia, Nigeria, South Africa, Tanzania, Uganda, Zambia, Zimbabwe). Not confirmed there (broad-range summary, not necessarily wrong): Morocco, Oman, Saudi Arabia.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bitis/arietans",
           "checkedAt": "2026-12-01"
         },
@@ -3717,8 +3717,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "10/19 listed countries confirmed in the Reptile Database distribution (Belize, Colombia, Costa Rica, Ecuador, Guatemala, Honduras, Mexico, Nicaragua, Panama, Venezuela). Not confirmed there (broad-range summary, not necessarily wrong): Argentina, Bolivia, Brazil, French Guiana, Guyana, Paraguay, Peru, Suriname, Uruguay.",
+          "state": "fully verified",
+          "evidence": "All 10 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bothrops/asper",
           "checkedAt": "2026-12-01"
         },
@@ -3856,8 +3856,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "9/19 listed countries confirmed in the Reptile Database distribution (Bolivia, Brazil, Colombia, Ecuador, French Guiana, Guyana, Peru, Suriname, Venezuela). Not confirmed there (broad-range summary, not necessarily wrong): Argentina, Belize, Costa Rica, Guatemala, Honduras, Mexico, Nicaragua, Panama, Paraguay, Uruguay.",
+          "state": "fully verified",
+          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Lachesis/muta",
           "checkedAt": "2026-12-01"
         },
@@ -4134,8 +4134,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/11 listed countries confirmed in the Reptile Database distribution (Algeria, Egypt, Libya, Morocco). Not confirmed there (broad-range summary, not necessarily wrong): Israel, Jordan, Oman, Saudi Arabia, Tunisia, United Arab Emirates, Yemen.",
+          "state": "fully verified",
+          "evidence": "All 12 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/haje",
           "checkedAt": "2026-12-01"
         },
@@ -4274,7 +4274,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/mossambica",
           "checkedAt": "2026-12-01"
         },
@@ -4413,8 +4413,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "10/15 listed countries confirmed in the Reptile Database distribution (Angola, Cameroon, DR Congo, Ethiopia, Ghana, Kenya, Nigeria, Tanzania, Uganda, Zambia). Not confirmed there (broad-range summary, not necessarily wrong): Botswana, Mozambique, Namibia, South Africa, Zimbabwe.",
+          "state": "fully verified",
+          "evidence": "All 10 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/nigricollis",
           "checkedAt": "2026-12-01"
         },
@@ -4553,8 +4553,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "6/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Laos, Malaysia, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Myanmar, Philippines, Singapore.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Calloselasma/rhodostoma",
           "checkedAt": "2026-12-01"
         },
@@ -4686,13 +4686,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Cambodia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Bhutan\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Trimeresurus/albolabris",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "6/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Laos, Myanmar, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Malaysia, Philippines, Singapore.",
+          "state": "fully verified",
+          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Trimeresurus/albolabris",
           "checkedAt": "2026-12-01"
         },
@@ -5085,13 +5085,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Eastern and central United States\" appears verbatim in the Reptile Database distribution, but listed country \"United States\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Eastern and central United States\" appears verbatim in the Reptile Database distribution, but listed country \"Mexico\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Agkistrodon/contortrix",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Agkistrodon/contortrix",
           "checkedAt": "2026-12-01"
         },
@@ -5203,13 +5203,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Europe and northern Asia\" appears verbatim in the Reptile Database distribution, but listed country \"France\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Europe and northern Asia\" appears verbatim in the Reptile Database distribution, but listed country \"China\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Vipera/berus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/7 listed countries confirmed in the Reptile Database distribution (France, Germany, Italy, United Kingdom). Not confirmed there (broad-range summary, not necessarily wrong): Greece, Portugal, Spain.",
+          "state": "fully verified",
+          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Vipera/berus",
           "checkedAt": "2026-12-01"
         },
@@ -5465,8 +5465,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "7/11 listed countries confirmed in the Reptile Database distribution (Algeria, Egypt, Israel, Jordan, Libya, Morocco, Tunisia). Not confirmed there (broad-range summary, not necessarily wrong): Oman, Saudi Arabia, United Arab Emirates, Yemen.",
+          "state": "fully verified",
+          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Cerastes/cerastes",
           "checkedAt": "2026-12-01"
         },
@@ -5599,13 +5599,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Eastern United States\" appears verbatim in the Reptile Database distribution, but listed country \"United States\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Eastern United States\" appears verbatim in the Reptile Database distribution, but listed country \"Canada\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Crotalus/horridus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Crotalus/horridus",
           "checkedAt": "2026-12-01"
         },
@@ -5721,8 +5721,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "7/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Malaysia, Myanmar, Philippines, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Laos, Singapore.",
+          "state": "fully verified",
+          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Boiga/dendrophila",
           "checkedAt": "2026-12-01"
         },
@@ -5828,13 +5828,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Indonesia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"India\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Chrysopelea/paradisi",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "6/9 listed countries confirmed in the Reptile Database distribution (Indonesia, Malaysia, Myanmar, Philippines, Singapore, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Laos, Vietnam.",
+          "state": "fully verified",
+          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Chrysopelea/paradisi",
           "checkedAt": "2026-12-01"
         },
@@ -5951,8 +5951,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/5 listed countries confirmed in the Reptile Database distribution (Australia, Papua New Guinea). Not confirmed there (broad-range summary, not necessarily wrong): Indonesia, Japan, Philippines.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Boiga/irregularis",
           "checkedAt": "2026-12-01"
         },
@@ -6069,7 +6069,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Heterodon/nasicus",
           "checkedAt": "2026-12-01"
         },
@@ -6185,8 +6185,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "9/12 listed countries confirmed in the Reptile Database distribution (Argentina, Bolivia, Brazil, French Guiana, Guyana, Paraguay, Peru, Suriname, Venezuela). Not confirmed there (broad-range summary, not necessarily wrong): Colombia, Ecuador, Uruguay.",
+          "state": "fully verified",
+          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrodynastes/gigas",
           "checkedAt": "2026-12-01"
         },
@@ -6298,8 +6298,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/3 listed countries confirmed in the Reptile Database distribution (Cameroon, DR Congo). Not confirmed there (broad-range summary, not necessarily wrong): Angola.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Python/regius",
           "checkedAt": "2026-12-01"
         },
@@ -6410,13 +6410,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Cambodia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Bangladesh\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Python/bivittatus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "6/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Laos, Myanmar, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Malaysia, Philippines, Singapore.",
+          "state": "fully verified",
+          "evidence": "All 12 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Python/bivittatus",
           "checkedAt": "2026-12-01"
         },
@@ -6523,13 +6523,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Cambodia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Bangladesh\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Malayopython/reticulatus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "partially verified",
-          "evidence": "2/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia). Not confirmed there (broad-range summary, not necessarily wrong): Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, Vietnam.",
+          "evidence": "5/12 listed countries confirmed in the Reptile Database distribution (Bangladesh, Cambodia, India, Indonesia, Timor-Leste). Not confirmed there (broad-range summary, not necessarily wrong): Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand, Vietnam.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Malayopython/reticulatus",
           "checkedAt": "2026-12-01"
         },
@@ -6641,8 +6641,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/6 listed countries confirmed in the Reptile Database distribution (Bangladesh, Bhutan, India, Nepal, Pakistan). Not confirmed there (broad-range summary, not necessarily wrong): Sri Lanka.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Python/molurus",
           "checkedAt": "2026-12-01"
         },
@@ -6758,8 +6758,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "9/15 listed countries confirmed in the Reptile Database distribution (Angola, Cameroon, DR Congo, Ethiopia, Ghana, Kenya, Nigeria, Tanzania, Uganda). Not confirmed there (broad-range summary, not necessarily wrong): Botswana, Mozambique, Namibia, South Africa, Zambia, Zimbabwe.",
+          "state": "fully verified",
+          "evidence": "All 10 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Python/sebae",
           "checkedAt": "2026-12-01"
         },
@@ -7104,8 +7104,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "9/12 listed countries confirmed in the Reptile Database distribution (Bolivia, Brazil, Colombia, Ecuador, French Guiana, Guyana, Paraguay, Peru, Venezuela). Not confirmed there (broad-range summary, not necessarily wrong): Argentina, Suriname, Uruguay.",
+          "state": "fully verified",
+          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Eunectes/murinus",
           "checkedAt": "2026-12-01"
         },
@@ -7217,8 +7217,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/12 listed countries confirmed in the Reptile Database distribution (Argentina, Bolivia, Brazil, Paraguay, Uruguay). Not confirmed there (broad-range summary, not necessarily wrong): Colombia, Ecuador, French Guiana, Guyana, Peru, Suriname, Venezuela.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Eunectes/notaeus",
           "checkedAt": "2026-12-01"
         },
@@ -7329,8 +7329,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "10/12 listed countries confirmed in the Reptile Database distribution (Argentina, Bolivia, Brazil, Colombia, French Guiana, Guyana, Paraguay, Peru, Suriname, Venezuela). Not confirmed there (broad-range summary, not necessarily wrong): Ecuador, Uruguay.",
+          "state": "fully verified",
+          "evidence": "All 12 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Boa/constrictor",
           "checkedAt": "2026-12-01"
         },
@@ -7442,8 +7442,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/12 listed countries confirmed in the Reptile Database distribution (Brazil, French Guiana, Guyana, Suriname, Venezuela). Not confirmed there (broad-range summary, not necessarily wrong): Argentina, Bolivia, Colombia, Ecuador, Paraguay, Peru, Uruguay.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Corallus/caninus",
           "checkedAt": "2026-12-01"
         },
@@ -7559,8 +7559,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "9/12 listed countries confirmed in the Reptile Database distribution (Argentina, Bolivia, Brazil, Colombia, French Guiana, Guyana, Peru, Suriname, Venezuela). Not confirmed there (broad-range summary, not necessarily wrong): Ecuador, Paraguay, Uruguay.",
+          "state": "fully verified",
+          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Epicrates/cenchria",
           "checkedAt": "2026-12-01"
         },
@@ -7671,13 +7671,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Southeastern United States\" appears verbatim in the Reptile Database distribution, but listed country \"United States\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Southeastern United States\" appears verbatim in the Reptile Database distribution, but listed country \"Brazil\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Pantherophis/guttatus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Pantherophis/guttatus",
           "checkedAt": "2026-12-01"
         },
@@ -7922,13 +7922,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Cambodia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Afghanistan\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Ptyas/mucosa",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "partially verified",
-          "evidence": "4/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Laos, Myanmar). Not confirmed there (broad-range summary, not necessarily wrong): Malaysia, Philippines, Singapore, Thailand, Vietnam.",
+          "evidence": "11/18 listed countries confirmed in the Reptile Database distribution (Afghanistan, Bangladesh, Bhutan, Cambodia, China, India, Indonesia, Iran, Laos, Myanmar, Sri Lanka). Not confirmed there (broad-range summary, not necessarily wrong): Malaysia, Nepal, Pakistan, Taiwan, Thailand, Turkmenistan, Vietnam.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Ptyas/mucosa",
           "checkedAt": "2026-12-01"
         },
@@ -8152,13 +8152,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"North and Central America\" appears verbatim in the Reptile Database distribution, but listed country \"Mexico\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"North and Central America\" appears verbatim in the Reptile Database distribution, but listed country \"Canada\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Lampropeltis/triangulum",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "1/7 listed countries confirmed in the Reptile Database distribution (Mexico). Not confirmed there (broad-range summary, not necessarily wrong): Belize, Costa Rica, Guatemala, Honduras, Nicaragua, Panama.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Lampropeltis/triangulum",
           "checkedAt": "2026-12-01"
         },
@@ -8263,14 +8263,14 @@
           "checkedAt": "2026-12-01"
         },
         "distribution": {
-          "state": "editorial",
-          "evidence": "Neither the region \"South and Southeast Asia\" nor any listed country appears in the Reptile Database distribution (\"India (Sikkim, Nagaland, Manipur, Meghalaya, Assam, Arunachal Pradesh, north to Himalyas and Assam; Himachal Pradesh, Jammu and Kashmir, Maharashtra [A. Captain, pers. comm.]; throughout India: Kerala\"). The data.js region is an editorial broad-range summary.",
+          "state": "partially verified",
+          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Bhutan\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Lycodon/aulicus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "unverified",
-          "evidence": "None of the 9 listed countries appears verbatim in the Reptile Database distribution (\"India (Sikkim, Nagaland, Manipur, Meghalaya, Assam, Arunachal Pradesh, north to Himalyas and Assam; Himachal Pradesh, Jammu and Kashmir, Maharashtra [A. Captain, pers. comm.]; throughout India: Kerala\"). Country lists are broad-range summaries, not verified per-country occurrence records.",
+          "state": "partially verified",
+          "evidence": "4/8 listed countries confirmed in the Reptile Database distribution (Bhutan, India, Nepal, Pakistan). Not confirmed there (broad-range summary, not necessarily wrong): Bangladesh, China, Myanmar, Sri Lanka.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Lycodon/aulicus",
           "checkedAt": "2026-12-01"
         },
@@ -8376,14 +8376,14 @@
           "checkedAt": "2026-12-01"
         },
         "distribution": {
-          "state": "editorial",
-          "evidence": "Neither the region \"South and Southeast Asia\" nor any listed country appears in the Reptile Database distribution (\"Afghanistan, Pakistan,Sri Lanka, India (Sikkim, Tamil Nadu, Madhya Pradesh, Himachal Pradesh, Jammu and Kashmir, Maharashtra, Kerala, Arunachal Pradesh [A. Captain, pers. comm.], Assam (Guwahati), Wes\"). The data.js region is an editorial broad-range summary.",
+          "state": "partially verified",
+          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Afghanistan\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Fowlea/piscator",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "unverified",
-          "evidence": "None of the 9 listed countries appears verbatim in the Reptile Database distribution (\"Afghanistan, Pakistan,Sri Lanka, India (Sikkim, Tamil Nadu, Madhya Pradesh, Himachal Pradesh, Jammu and Kashmir, Maharashtra, Kerala, Arunachal Pradesh [A. Captain, pers. comm.], Assam (Guwahati), Wes\"). Country lists are broad-range summaries, not verified per-country occurrence records.",
+          "state": "partially verified",
+          "evidence": "6/13 listed countries confirmed in the Reptile Database distribution (Afghanistan, Bangladesh, Bhutan, India, Pakistan, Sri Lanka). Not confirmed there (broad-range summary, not necessarily wrong): China, Laos, Malaysia, Myanmar, Nepal, Thailand, Vietnam.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Fowlea/piscator",
           "checkedAt": "2026-12-01"
         },
@@ -8494,8 +8494,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/6 listed countries confirmed in the Reptile Database distribution (Bangladesh, India, Nepal, Pakistan, Sri Lanka). Not confirmed there (broad-range summary, not necessarily wrong): Bhutan.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Eryx/conicus",
           "checkedAt": "2026-12-01"
         },
@@ -8601,13 +8601,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South Asia\" appears verbatim in the Reptile Database distribution, but listed country \"India\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Afghanistan\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Eryx/johnii",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/6 listed countries confirmed in the Reptile Database distribution (India, Nepal, Pakistan). Not confirmed there (broad-range summary, not necessarily wrong): Bangladesh, Bhutan, Sri Lanka.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Eryx/johnii",
           "checkedAt": "2026-12-01"
         },
@@ -8712,14 +8712,14 @@
           "checkedAt": "2026-12-01"
         },
         "distribution": {
-          "state": "editorial",
-          "evidence": "Neither the region \"Tropical regions worldwide (widely introduced)\" nor any listed country appears in the Reptile Database distribution (\"Africa: Egypt [HR 30: 236; HR 32: 11], Libya, Zanzibar, Tanzania, Mozambique, Republic of South Africa, Somalia, Cameroon, Benin, Ivory Coast, Senegal, Mauritania, Gabon, Central African Republic, Dem\"). The data.js region is an editorial broad-range summary.",
+          "state": "partially verified",
+          "evidence": "No region token from \"Tropical regions worldwide (widely introduced)\" appears verbatim in the Reptile Database distribution, but listed country \"Cameroon\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Indotyphlops/braminus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "unverified",
-          "evidence": "None of the 9 listed countries appears verbatim in the Reptile Database distribution (\"Africa: Egypt [HR 30: 236; HR 32: 11], Libya, Zanzibar, Tanzania, Mozambique, Republic of South Africa, Somalia, Cameroon, Benin, Ivory Coast, Senegal, Mauritania, Gabon, Central African Republic, Dem\"). Country lists are broad-range summaries, not verified per-country occurrence records.",
+          "state": "partially verified",
+          "evidence": "9/45 listed countries confirmed in the Reptile Database distribution (Cameroon, DR Congo, Egypt, Libya, Madagascar, Mozambique, Saudi Arabia, South Africa, Tanzania). Not confirmed there (broad-range summary, not necessarily wrong): Australia, Bahamas, Bangladesh, Belize, Bhutan, Cambodia, China, Costa Rica, Cuba, Ecuador, Guatemala, Honduras, India, Indonesia, Iran, Japan, Laos, Malaysia, Mexico, Myanmar, Nepal, New Caledonia, Nicaragua, Oman, Pakistan, Philippines, Portugal, Singapore, Spain, Sri Lanka, Taiwan, Thailand, Timor-Leste, United Arab Emirates, United States, Vietnam.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Indotyphlops/braminus",
           "checkedAt": "2026-12-01"
         },
@@ -8825,13 +8825,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Southeastern United States\" appears verbatim in the Reptile Database distribution, but listed country \"United States\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Southeastern United States\" appears verbatim in the Reptile Database distribution, but listed country \"Mexico\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Opheodrys/aestivus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Opheodrys/aestivus",
           "checkedAt": "2026-12-01"
         },
@@ -9176,8 +9176,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/3 listed countries confirmed in the Reptile Database distribution (Canada, United States). Not confirmed there (broad-range summary, not necessarily wrong): Mexico.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Charina/bottae",
           "checkedAt": "2026-12-01"
         },
@@ -9780,8 +9780,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "6/9 listed countries confirmed in the Reptile Database distribution (Indonesia, Malaysia, Myanmar, Philippines, Singapore, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Laos, Vietnam.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/sumatrana",
           "checkedAt": "2026-12-01"
         },
@@ -10061,8 +10061,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Laos, Myanmar, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Indonesia, Malaysia, Philippines, Singapore.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/siamensis",
           "checkedAt": "2026-12-01"
         },
@@ -10200,8 +10200,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/4 listed countries confirmed in the Reptile Database distribution (Oman, Saudi Arabia, Yemen). Not confirmed there (broad-range summary, not necessarily wrong): United Arab Emirates.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/arabica",
           "checkedAt": "2026-12-01"
         },
@@ -10340,8 +10340,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/3 listed countries confirmed in the Reptile Database distribution (Ghana, Nigeria). Not confirmed there (broad-range summary, not necessarily wrong): Cameroon.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/senegalensis",
           "checkedAt": "2026-12-01"
         },
@@ -10479,8 +10479,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/7 listed countries confirmed in the Reptile Database distribution (Botswana, Mozambique, South Africa, Zambia, Zimbabwe). Not confirmed there (broad-range summary, not necessarily wrong): Angola, Namibia.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/annulifera",
           "checkedAt": "2026-12-01"
         },
@@ -10618,8 +10618,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/7 listed countries confirmed in the Reptile Database distribution (Angola, Botswana, Namibia, Zambia, Zimbabwe). Not confirmed there (broad-range summary, not necessarily wrong): Mozambique, South Africa.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/anchietae",
           "checkedAt": "2026-12-01"
         },
@@ -10758,8 +10758,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/4 listed countries confirmed in the Reptile Database distribution (Ethiopia, Kenya, Tanzania). Not confirmed there (broad-range summary, not necessarily wrong): Uganda.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/pallida",
           "checkedAt": "2026-12-01"
         },
@@ -11037,8 +11037,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/6 listed countries confirmed in the Reptile Database distribution (Afghanistan, Kyrgyzstan, Tajikistan, Turkmenistan, Uzbekistan). Not confirmed there (broad-range summary, not necessarily wrong): Kazakhstan.",
+          "state": "fully verified",
+          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/oxiana",
           "checkedAt": "2026-12-01"
         },
@@ -11178,8 +11178,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/4 listed countries confirmed in the Reptile Database distribution (China, Taiwan). Not confirmed there (broad-range summary, not necessarily wrong): Japan, South Korea.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Naja/atra",
           "checkedAt": "2026-12-01"
         },
@@ -11458,8 +11458,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/9 listed countries confirmed in the Reptile Database distribution (Indonesia, Malaysia, Philippines, Singapore, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Laos, Myanmar, Vietnam.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Ophiophagus/bungarus",
           "checkedAt": "2026-12-01"
         },
@@ -11592,13 +11592,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Central and West Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Cameroon\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Central and West Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Angola\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Dendroaspis/jamesoni",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Dendroaspis/jamesoni",
           "checkedAt": "2026-12-01"
         },
@@ -11736,8 +11736,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/3 listed countries confirmed in the Reptile Database distribution (Ghana, Nigeria). Not confirmed there (broad-range summary, not necessarily wrong): Cameroon.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Dendroaspis/viridis",
           "checkedAt": "2026-12-01"
         },
@@ -11874,8 +11874,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "6/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Laos, Malaysia, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Myanmar, Philippines, Singapore.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bungarus/candidus",
           "checkedAt": "2026-12-01"
         },
@@ -12013,8 +12013,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/6 listed countries confirmed in the Reptile Database distribution (Bangladesh, Bhutan, India, Nepal). Not confirmed there (broad-range summary, not necessarily wrong): Pakistan, Sri Lanka.",
+          "state": "fully verified",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bungarus/niger",
           "checkedAt": "2026-12-01"
         },
@@ -12152,8 +12152,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/6 listed countries confirmed in the Reptile Database distribution (Bangladesh, Bhutan, India, Nepal). Not confirmed there (broad-range summary, not necessarily wrong): Pakistan, Sri Lanka.",
+          "state": "fully verified",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bungarus/lividus",
           "checkedAt": "2026-12-01"
         },
@@ -12290,8 +12290,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/6 listed countries confirmed in the Reptile Database distribution (Bangladesh, Bhutan, India, Nepal). Not confirmed there (broad-range summary, not necessarily wrong): Pakistan, Sri Lanka.",
+          "state": "fully verified",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bungarus/walli",
           "checkedAt": "2026-12-01"
         },
@@ -12428,8 +12428,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/6 listed countries confirmed in the Reptile Database distribution (India, Pakistan). Not confirmed there (broad-range summary, not necessarily wrong): Bangladesh, Bhutan, Nepal, Sri Lanka.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bungarus/sindanus",
           "checkedAt": "2026-12-01"
         },
@@ -12567,8 +12567,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "6/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Malaysia, Myanmar, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Laos, Philippines, Singapore.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bungarus/flaviceps",
           "checkedAt": "2026-12-01"
         },
@@ -12706,7 +12706,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bungarus/bungaroides",
           "checkedAt": "2026-12-01"
         },
@@ -12843,8 +12843,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/12 listed countries confirmed in the Reptile Database distribution (Argentina, Brazil, Paraguay). Not confirmed there (broad-range summary, not necessarily wrong): Bolivia, Colombia, Ecuador, French Guiana, Guyana, Peru, Suriname, Uruguay, Venezuela.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Micrurus/corallinus",
           "checkedAt": "2026-12-01"
         },
@@ -12981,8 +12981,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "11/12 listed countries confirmed in the Reptile Database distribution (Argentina, Bolivia, Brazil, Colombia, Ecuador, French Guiana, Guyana, Paraguay, Peru, Suriname, Venezuela). Not confirmed there (broad-range summary, not necessarily wrong): Uruguay.",
+          "state": "fully verified",
+          "evidence": "All 11 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Micrurus/lemniscatus",
           "checkedAt": "2026-12-01"
         },
@@ -13259,7 +13259,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Micrurus/nigrocinctus",
           "checkedAt": "2026-12-01"
         },
@@ -13397,8 +13397,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/6 listed countries confirmed in the Reptile Database distribution (Bolivia, Brazil, Colombia, Ecuador, Peru). Not confirmed there (broad-range summary, not necessarily wrong): Venezuela.",
+          "state": "fully verified",
+          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Micrurus/surinamensis",
           "checkedAt": "2026-12-01"
         },
@@ -14796,8 +14796,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "1/3 listed countries confirmed in the Reptile Database distribution (Australia). Not confirmed there (broad-range summary, not necessarily wrong): Indonesia, Papua New Guinea.",
+          "state": "fully verified",
+          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Acanthophis/praelongus",
           "checkedAt": "2026-12-01"
         },
@@ -14935,8 +14935,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "1/3 listed countries confirmed in the Reptile Database distribution (Australia). Not confirmed there (broad-range summary, not necessarily wrong): Indonesia, Papua New Guinea.",
+          "state": "fully verified",
+          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Tropidechis/carinatus",
           "checkedAt": "2026-12-01"
         },
@@ -15425,8 +15425,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/7 listed countries confirmed in the Reptile Database distribution (Angola, Namibia, South Africa). Not confirmed there (broad-range summary, not necessarily wrong): Botswana, Mozambique, Zambia, Zimbabwe.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Aspidelaps/lubricus",
           "checkedAt": "2026-12-01"
         },
@@ -15543,8 +15543,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/7 listed countries confirmed in the Reptile Database distribution (Botswana, Mozambique, Namibia, South Africa, Zimbabwe). Not confirmed there (broad-range summary, not necessarily wrong): Angola, Zambia.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Aspidelaps/scutatus",
           "checkedAt": "2026-12-01"
         },
@@ -15681,8 +15681,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/11 listed countries confirmed in the Reptile Database distribution (Egypt, Israel, Jordan, Saudi Arabia). Not confirmed there (broad-range summary, not necessarily wrong): Algeria, Libya, Morocco, Oman, Tunisia, United Arab Emirates, Yemen.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Walterinnesia/aegyptia",
           "checkedAt": "2026-12-01"
         },
@@ -15820,8 +15820,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/7 listed countries confirmed in the Reptile Database distribution (South Africa, Zimbabwe). Not confirmed there (broad-range summary, not necessarily wrong): Angola, Botswana, Mozambique, Namibia, Zambia.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hemachatus/haemachatus",
           "checkedAt": "2026-12-01"
         },
@@ -15936,8 +15936,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "6/7 listed countries confirmed in the Reptile Database distribution (Angola, Botswana, Mozambique, Namibia, Zambia, Zimbabwe). Not confirmed there (broad-range summary, not necessarily wrong): South Africa.",
+          "state": "fully verified",
+          "evidence": "All 10 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Elapsoidea/semiannulata",
           "checkedAt": "2026-12-01"
         },
@@ -16074,8 +16074,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/8 listed countries confirmed in the Reptile Database distribution (Australia, Indonesia, Papua New Guinea). Not confirmed there (broad-range summary, not necessarily wrong): India, Japan, Malaysia, Philippines, Thailand.",
+          "state": "fully verified",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Aipysurus/laevis",
           "checkedAt": "2026-12-01"
         },
@@ -16190,8 +16190,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/8 listed countries confirmed in the Reptile Database distribution (Australia, Indonesia, Malaysia, Papua New Guinea, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): India, Japan, Philippines.",
+          "state": "fully verified",
+          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Aipysurus/eydouxii",
           "checkedAt": "2026-12-01"
         },
@@ -16328,8 +16328,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/3 listed countries confirmed in the Reptile Database distribution (Australia, Papua New Guinea). Not confirmed there (broad-range summary, not necessarily wrong): Indonesia.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrophis/elegans",
           "checkedAt": "2026-12-01"
         },
@@ -16466,8 +16466,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/8 listed countries confirmed in the Reptile Database distribution (India, Indonesia, Papua New Guinea, Philippines). Not confirmed there (broad-range summary, not necessarily wrong): Australia, Japan, Madagascar, South Africa.",
+          "state": "fully verified",
+          "evidence": "All 16 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrophis/spiralis",
           "checkedAt": "2026-12-01"
         },
@@ -16599,13 +16599,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Indo-Pacific\" appears verbatim in the Reptile Database distribution, but listed country \"India\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Indo-Pacific\" appears verbatim in the Reptile Database distribution, but listed country \"Bangladesh\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrophis/cyanocinctus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "6/8 listed countries confirmed in the Reptile Database distribution (India, Indonesia, Malaysia, Papua New Guinea, Philippines, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Australia, Japan.",
+          "state": "fully verified",
+          "evidence": "All 17 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrophis/cyanocinctus",
           "checkedAt": "2026-12-01"
         },
@@ -16742,8 +16742,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "7/8 listed countries confirmed in the Reptile Database distribution (Australia, India, Indonesia, Malaysia, Papua New Guinea, Philippines, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Japan.",
+          "state": "fully verified",
+          "evidence": "All 15 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrophis/curtus",
           "checkedAt": "2026-12-01"
         },
@@ -16854,13 +16854,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Indonesia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Australia\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrophis/atriceps",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/9 listed countries confirmed in the Reptile Database distribution (Indonesia, Philippines, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Laos, Malaysia, Myanmar, Singapore.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrophis/atriceps",
           "checkedAt": "2026-12-01"
         },
@@ -16976,8 +16976,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "1/5 listed countries confirmed in the Reptile Database distribution (India). Not confirmed there (broad-range summary, not necessarily wrong): Australia, Indonesia, Madagascar, South Africa.",
+          "state": "fully verified",
+          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrophis/lapemoides",
           "checkedAt": "2026-12-01"
         },
@@ -17117,7 +17117,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 10 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrophis/stokesii",
           "checkedAt": "2026-12-01"
         },
@@ -17255,8 +17255,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "7/8 listed countries confirmed in the Reptile Database distribution (Australia, India, Indonesia, Japan, Papua New Guinea, Philippines, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Malaysia.",
+          "state": "fully verified",
+          "evidence": "All 14 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Laticauda/laticaudata",
           "checkedAt": "2026-12-01"
         },
@@ -17395,7 +17395,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 13 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Laticauda/colubrina",
           "checkedAt": "2026-12-01"
         },
@@ -17627,8 +17627,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/8 listed countries confirmed in the Reptile Database distribution (Australia, Philippines). Not confirmed there (broad-range summary, not necessarily wrong): India, Indonesia, Japan, Malaysia, Papua New Guinea, Thailand.",
+          "state": "fully verified",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Emydocephalus/annulatus",
           "checkedAt": "2026-12-01"
         },
@@ -17739,8 +17739,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/7 listed countries confirmed in the Reptile Database distribution (France, Germany, Italy, Spain). Not confirmed there (broad-range summary, not necessarily wrong): Greece, Portugal, United Kingdom.",
+          "state": "fully verified",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Vipera/aspis",
           "checkedAt": "2026-12-01"
         },
@@ -17872,13 +17872,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Southeast Europe\" appears verbatim in the Reptile Database distribution, but listed country \"Greece\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Southeast Europe\" appears verbatim in the Reptile Database distribution, but listed country \"Georgia\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Vipera/ammodytes",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/7 listed countries confirmed in the Reptile Database distribution (Greece, Italy). Not confirmed there (broad-range summary, not necessarily wrong): France, Germany, Portugal, Spain, United Kingdom.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Vipera/ammodytes",
           "checkedAt": "2026-12-01"
         },
@@ -17993,8 +17993,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/13 listed countries confirmed in the Reptile Database distribution (France, Greece, Italy). Not confirmed there (broad-range summary, not necessarily wrong): Afghanistan, Germany, Kazakhstan, Kyrgyzstan, Portugal, Spain, Tajikistan, Turkmenistan, United Kingdom, Uzbekistan.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Vipera/ursinii",
           "checkedAt": "2026-12-01"
         },
@@ -18103,14 +18103,14 @@
           "checkedAt": "2026-12-01"
         },
         "distribution": {
-          "state": "editorial",
-          "evidence": "Neither the region \"Iberian Peninsula and Northwest Africa\" nor any listed country appears in the Reptile Database distribution (\"N Morocco, N Algeria ?, N Tunisia, Portugal, Spain arundana: Spain (Cádiz and Málaga provinces);\"). The data.js region is an editorial broad-range summary.",
+          "state": "partially verified",
+          "evidence": "No region token from \"Iberian Peninsula and Northwest Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Algeria\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Vipera/latastei",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "unverified",
-          "evidence": "None of the 6 listed countries appears verbatim in the Reptile Database distribution (\"N Morocco, N Algeria ?, N Tunisia, Portugal, Spain arundana: Spain (Cádiz and Málaga provinces);\"). Country lists are broad-range summaries, not verified per-country occurrence records.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Vipera/latastei",
           "checkedAt": "2026-12-01"
         },
@@ -18359,8 +18359,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/4 listed countries confirmed in the Reptile Database distribution (Georgia, Russia, Turkey). Not confirmed there (broad-range summary, not necessarily wrong): Armenia.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Vipera/kaznakovi",
           "checkedAt": "2026-12-01"
         },
@@ -18470,13 +18470,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Eastern Europe and Central Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Kazakhstan\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Eastern Europe and Central Asia\" appears verbatim in the Reptile Database distribution, but listed country \"China\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Vipera/renardi",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/13 listed countries confirmed in the Reptile Database distribution (Kazakhstan, Kyrgyzstan, Tajikistan, Uzbekistan). Not confirmed there (broad-range summary, not necessarily wrong): Afghanistan, France, Germany, Greece, Italy, Portugal, Spain, Turkmenistan, United Kingdom.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Vipera/renardi",
           "checkedAt": "2026-12-01"
         },
@@ -18613,8 +18613,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "8/12 listed countries confirmed in the Reptile Database distribution (Afghanistan, Jordan, Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Uzbekistan, Yemen). Not confirmed there (broad-range summary, not necessarily wrong): Israel, Oman, Saudi Arabia, United Arab Emirates.",
+          "state": "fully verified",
+          "evidence": "All 15 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Macrovipera/lebetinus",
           "checkedAt": "2026-12-01"
         },
@@ -19049,8 +19049,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/5 listed countries confirmed in the Reptile Database distribution (Algeria, Morocco, Tunisia). Not confirmed there (broad-range summary, not necessarily wrong): Egypt, Libya.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Daboia/mauritanica",
           "checkedAt": "2026-12-01"
         },
@@ -19188,7 +19188,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Daboia/palaestinae",
           "checkedAt": "2026-12-01"
         },
@@ -19326,8 +19326,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Myanmar, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Laos, Malaysia, Philippines, Singapore, Vietnam.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Daboia/siamensis",
           "checkedAt": "2026-12-01"
         },
@@ -19464,8 +19464,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/3 listed countries confirmed in the Reptile Database distribution (Ghana, Nigeria). Not confirmed there (broad-range summary, not necessarily wrong): Cameroon.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Echis/ocellatus",
           "checkedAt": "2026-12-01"
         },
@@ -19602,8 +19602,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/4 listed countries confirmed in the Reptile Database distribution (Saudi Arabia, Yemen). Not confirmed there (broad-range summary, not necessarily wrong): Oman, United Arab Emirates.",
+          "state": "fully verified",
+          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Echis/pyramidum",
           "checkedAt": "2026-12-01"
         },
@@ -19735,13 +19735,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"West Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Nigeria\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"West Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Morocco\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Echis/leucogaster",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "1/3 listed countries confirmed in the Reptile Database distribution (Nigeria). Not confirmed there (broad-range summary, not necessarily wrong): Cameroon, Ghana.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Echis/leucogaster",
           "checkedAt": "2026-12-01"
         },
@@ -19873,13 +19873,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Middle East\" appears verbatim in the Reptile Database distribution, but listed country \"Israel\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Middle East\" appears verbatim in the Reptile Database distribution, but listed country \"Egypt\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Echis/coloratus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/6 listed countries confirmed in the Reptile Database distribution (Israel, Jordan, Oman, Saudi Arabia, Yemen). Not confirmed there (broad-range summary, not necessarily wrong): United Arab Emirates.",
+          "state": "fully verified",
+          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Echis/coloratus",
           "checkedAt": "2026-12-01"
         },
@@ -20013,13 +20013,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Central and West Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Cameroon\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Central and West Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Angola\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bitis/nasicornis",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bitis/nasicornis",
           "checkedAt": "2026-12-01"
         },
@@ -20156,8 +20156,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "1/3 listed countries confirmed in the Reptile Database distribution (Ghana). Not confirmed there (broad-range summary, not necessarily wrong): Cameroon, Nigeria.",
+          "state": "fully verified",
+          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bitis/rhinoceros",
           "checkedAt": "2026-12-01"
         },
@@ -20411,8 +20411,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/7 listed countries confirmed in the Reptile Database distribution (Mozambique, South Africa, Zimbabwe). Not confirmed there (broad-range summary, not necessarily wrong): Angola, Botswana, Namibia, Zambia.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bitis/atropos",
           "checkedAt": "2026-12-01"
         },
@@ -20524,8 +20524,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "6/7 listed countries confirmed in the Reptile Database distribution (Angola, Botswana, Namibia, South Africa, Zambia, Zimbabwe). Not confirmed there (broad-range summary, not necessarily wrong): Mozambique.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bitis/caudalis",
           "checkedAt": "2026-12-01"
         },
@@ -20637,8 +20637,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/7 listed countries confirmed in the Reptile Database distribution (Namibia, South Africa). Not confirmed there (broad-range summary, not necessarily wrong): Angola, Botswana, Mozambique, Zambia, Zimbabwe.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bitis/cornuta",
           "checkedAt": "2026-12-01"
         },
@@ -20747,14 +20747,14 @@
           "checkedAt": "2026-12-01"
         },
         "distribution": {
-          "state": "editorial",
-          "evidence": "Neither the region \"Namibia\" nor any listed country appears in the Reptile Database distribution (\"Angola\"). The data.js region is an editorial broad-range summary.",
+          "state": "partially verified",
+          "evidence": "No region token from \"Namibia\" appears verbatim in the Reptile Database distribution, but listed country \"Angola\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bitis/peringueyi",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "unverified",
-          "evidence": "None of the 1 listed countries appears verbatim in the Reptile Database distribution (\"Angola\"). Country lists are broad-range summaries, not verified per-country occurrence records.",
+          "state": "fully verified",
+          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bitis/peringueyi",
           "checkedAt": "2026-12-01"
         },
@@ -20866,7 +20866,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Atheris/squamigera",
           "checkedAt": "2026-12-01"
         },
@@ -20977,8 +20977,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "1/3 listed countries confirmed in the Reptile Database distribution (DR Congo). Not confirmed there (broad-range summary, not necessarily wrong): Angola, Cameroon.",
+          "state": "fully verified",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Atheris/hispida",
           "checkedAt": "2026-12-01"
         },
@@ -21094,8 +21094,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "1/3 listed countries confirmed in the Reptile Database distribution (DR Congo). Not confirmed there (broad-range summary, not necessarily wrong): Angola, Cameroon.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Atheris/nitschei",
           "checkedAt": "2026-12-01"
         },
@@ -21344,8 +21344,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/12 listed countries confirmed in the Reptile Database distribution (Argentina, Brazil, Paraguay). Not confirmed there (broad-range summary, not necessarily wrong): Bolivia, Colombia, Ecuador, French Guiana, Guyana, Peru, Suriname, Uruguay, Venezuela.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bothrops/jararaca",
           "checkedAt": "2026-12-01"
         },
@@ -21482,8 +21482,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/12 listed countries confirmed in the Reptile Database distribution (Argentina, Brazil, Paraguay). Not confirmed there (broad-range summary, not necessarily wrong): Bolivia, Colombia, Ecuador, French Guiana, Guyana, Peru, Suriname, Uruguay, Venezuela.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bothrops/jararacussu",
           "checkedAt": "2026-12-01"
         },
@@ -21620,8 +21620,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/12 listed countries confirmed in the Reptile Database distribution (Argentina, Brazil, Paraguay, Uruguay). Not confirmed there (broad-range summary, not necessarily wrong): Bolivia, Colombia, Ecuador, French Guiana, Guyana, Peru, Suriname, Venezuela.",
+          "state": "fully verified",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bothrops/alternatus",
           "checkedAt": "2026-12-01"
         },
@@ -21758,8 +21758,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "9/12 listed countries confirmed in the Reptile Database distribution (Bolivia, Brazil, Colombia, Ecuador, French Guiana, Guyana, Peru, Suriname, Venezuela). Not confirmed there (broad-range summary, not necessarily wrong): Argentina, Paraguay, Uruguay.",
+          "state": "fully verified",
+          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bothrops/atrox",
           "checkedAt": "2026-12-01"
         },
@@ -21897,7 +21897,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bothrops/moojeni",
           "checkedAt": "2026-12-01"
         },
@@ -22034,8 +22034,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/12 listed countries confirmed in the Reptile Database distribution (Argentina, Brazil). Not confirmed there (broad-range summary, not necessarily wrong): Bolivia, Colombia, Ecuador, French Guiana, Guyana, Paraguay, Peru, Suriname, Uruguay, Venezuela.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bothrops/neuwiedi",
           "checkedAt": "2026-12-01"
         },
@@ -22147,7 +22147,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bothrops/bilineatus",
           "checkedAt": "2026-12-01"
         },
@@ -22263,7 +22263,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bothrops/taeniatus",
           "checkedAt": "2026-12-01"
         },
@@ -22373,14 +22373,14 @@
           "checkedAt": "2026-12-01"
         },
         "distribution": {
-          "state": "editorial",
-          "evidence": "Neither the region \"Central America\" nor any listed country appears in the Reptile Database distribution (\"Colombia\"). The data.js region is an editorial broad-range summary.",
+          "state": "partially verified",
+          "evidence": "No region token from \"Central America\" appears verbatim in the Reptile Database distribution, but listed country \"Colombia\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bothriechis/schlegelii",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "unverified",
-          "evidence": "None of the 7 listed countries appears verbatim in the Reptile Database distribution (\"Colombia\"). Country lists are broad-range summaries, not verified per-country occurrence records.",
+          "state": "fully verified",
+          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bothriechis/schlegelii",
           "checkedAt": "2026-12-01"
         },
@@ -22611,8 +22611,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/7 listed countries confirmed in the Reptile Database distribution (Costa Rica, Panama). Not confirmed there (broad-range summary, not necessarily wrong): Belize, Guatemala, Honduras, Mexico, Nicaragua.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Bothriechis/nigroviridis",
           "checkedAt": "2026-12-01"
         },
@@ -22870,8 +22870,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/7 listed countries confirmed in the Reptile Database distribution (Guatemala, Mexico). Not confirmed there (broad-range summary, not necessarily wrong): Belize, Costa Rica, Honduras, Nicaragua, Panama.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Cerrophidion/godmani",
           "checkedAt": "2026-12-01"
         },
@@ -22982,8 +22982,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/7 listed countries confirmed in the Reptile Database distribution (Costa Rica, Guatemala, Honduras, Mexico, Nicaragua). Not confirmed there (broad-range summary, not necessarily wrong): Belize, Panama.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Porthidium/ophryomegas",
           "checkedAt": "2026-12-01"
         },
@@ -23120,8 +23120,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/7 listed countries confirmed in the Reptile Database distribution (Guatemala, Honduras, Mexico). Not confirmed there (broad-range summary, not necessarily wrong): Belize, Costa Rica, Nicaragua, Panama.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Agkistrodon/bilineatus",
           "checkedAt": "2026-12-01"
         },
@@ -23535,8 +23535,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/3 listed countries confirmed in the Reptile Database distribution (Canada, United States). Not confirmed there (broad-range summary, not necessarily wrong): Mexico.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Crotalus/oreganus",
           "checkedAt": "2026-12-01"
         },
@@ -24036,13 +24036,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Southwestern United States\" appears verbatim in the Reptile Database distribution, but listed country \"United States\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Southwestern United States\" appears verbatim in the Reptile Database distribution, but listed country \"Mexico\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Crotalus/cerastes",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Crotalus/cerastes",
           "checkedAt": "2026-12-01"
         },
@@ -24271,7 +24271,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Crotalus/pricei",
           "checkedAt": "2026-12-01"
         },
@@ -24383,7 +24383,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Crotalus/willardi",
           "checkedAt": "2026-12-01"
         },
@@ -24522,7 +24522,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Crotalus/tigris",
           "checkedAt": "2026-12-01"
         },
@@ -24660,7 +24660,7 @@
         },
         "countries": {
           "state": "partially verified",
-          "evidence": "10/12 listed countries confirmed in the Reptile Database distribution (Argentina, Bolivia, Brazil, Colombia, French Guiana, Guyana, Paraguay, Suriname, Uruguay, Venezuela). Not confirmed there (broad-range summary, not necessarily wrong): Ecuador, Peru.",
+          "evidence": "10/11 listed countries confirmed in the Reptile Database distribution (Argentina, Bolivia, Brazil, Colombia, French Guiana, Guyana, Paraguay, Suriname, Uruguay, Venezuela). Not confirmed there (broad-range summary, not necessarily wrong): Peru.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Crotalus/durissus",
           "checkedAt": "2026-12-01"
         },
@@ -25272,13 +25272,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Central United States\" appears verbatim in the Reptile Database distribution, but listed country \"United States\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Central United States\" appears verbatim in the Reptile Database distribution, but listed country \"Mexico\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Sistrurus/tergeminus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Sistrurus/tergeminus",
           "checkedAt": "2026-12-01"
         },
@@ -25389,13 +25389,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"East and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Laos\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"East and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"China\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Trimeresurus/stejnegeri",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/9 listed countries confirmed in the Reptile Database distribution (Laos, Myanmar, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Indonesia, Malaysia, Philippines, Singapore, Thailand.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Trimeresurus/stejnegeri",
           "checkedAt": "2026-12-01"
         },
@@ -25675,8 +25675,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/9 listed countries confirmed in the Reptile Database distribution (Indonesia, Malaysia, Myanmar, Singapore, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Laos, Philippines, Vietnam.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Trimeresurus/purpureomaculatus",
           "checkedAt": "2026-12-01"
         },
@@ -25786,13 +25786,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Laos\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Bangladesh\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Trimeresurus/popeiorum",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/9 listed countries confirmed in the Reptile Database distribution (Laos, Malaysia, Myanmar, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Indonesia, Philippines, Singapore, Vietnam.",
+          "state": "fully verified",
+          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Trimeresurus/popeiorum",
           "checkedAt": "2026-12-01"
         },
@@ -25898,13 +25898,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Myanmar\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Bangladesh\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Trimeresurus/erythrurus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/9 listed countries confirmed in the Reptile Database distribution (Myanmar, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Indonesia, Laos, Malaysia, Philippines, Singapore, Vietnam.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Trimeresurus/erythrurus",
           "checkedAt": "2026-12-01"
         },
@@ -26020,7 +26020,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Trimeresurus/insularis",
           "checkedAt": "2026-12-01"
         },
@@ -26421,8 +26421,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/9 listed countries confirmed in the Reptile Database distribution (Indonesia, Malaysia, Singapore, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Laos, Myanmar, Philippines, Vietnam.",
+          "state": "fully verified",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Trimeresurus/hageni",
           "checkedAt": "2026-12-01"
         },
@@ -26532,13 +26532,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Himalayas and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Cambodia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Himalayas and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Bhutan\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Ovophis/monticola",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "6/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Laos, Malaysia, Myanmar, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Indonesia, Philippines, Singapore.",
+          "state": "fully verified",
+          "evidence": "All 10 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Ovophis/monticola",
           "checkedAt": "2026-12-01"
         },
@@ -26670,13 +26670,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"East and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Laos\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"East and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"China\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Protobothrops/mucrosquamatus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/9 listed countries confirmed in the Reptile Database distribution (Laos, Myanmar, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Indonesia, Malaysia, Philippines, Singapore.",
+          "state": "fully verified",
+          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Protobothrops/mucrosquamatus",
           "checkedAt": "2026-12-01"
         },
@@ -26930,7 +26930,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Protobothrops/jerdonii",
           "checkedAt": "2026-12-01"
         },
@@ -27068,8 +27068,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "1/2 listed countries confirmed in the Reptile Database distribution (Japan). Not confirmed there (broad-range summary, not necessarily wrong): China.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Gloydius/blomhoffii",
           "checkedAt": "2026-12-01"
         },
@@ -27320,14 +27320,14 @@
           "checkedAt": "2026-12-01"
         },
         "distribution": {
-          "state": "editorial",
-          "evidence": "Neither the region \"Central Asia\" nor any listed country appears in the Reptile Database distribution (\"N China (incl. Liaoning, Jilin, Heilongjiang), E Russia, North Korea, South Korea\"). The data.js region is an editorial broad-range summary.",
+          "state": "partially verified",
+          "evidence": "No region token from \"Central Asia\" appears verbatim in the Reptile Database distribution, but listed country \"China\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Gloydius/intermedius",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "unverified",
-          "evidence": "None of the 6 listed countries appears verbatim in the Reptile Database distribution (\"N China (incl. Liaoning, Jilin, Heilongjiang), E Russia, North Korea, South Korea\"). Country lists are broad-range summaries, not verified per-country occurrence records.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Gloydius/intermedius",
           "checkedAt": "2026-12-01"
         },
@@ -27443,7 +27443,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Gloydius/halys",
           "checkedAt": "2026-12-01"
         },
@@ -27579,13 +27579,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"East and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Laos\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"East and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"China\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Deinagkistrodon/acutus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/9 listed countries confirmed in the Reptile Database distribution (Laos, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Indonesia, Malaysia, Myanmar, Philippines, Singapore, Thailand.",
+          "state": "fully verified",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Deinagkistrodon/acutus",
           "checkedAt": "2026-12-01"
         },
@@ -27702,8 +27702,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/10 listed countries confirmed in the Reptile Database distribution (China, Myanmar, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Indonesia, Laos, Malaysia, Philippines, Singapore, Thailand.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Azemiops/feae",
           "checkedAt": "2026-12-01"
         },
@@ -27819,8 +27819,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "14/15 listed countries confirmed in the Reptile Database distribution (Angola, Botswana, Cameroon, DR Congo, Ethiopia, Kenya, Mozambique, Namibia, Nigeria, South Africa, Tanzania, Uganda, Zambia, Zimbabwe). Not confirmed there (broad-range summary, not necessarily wrong): Ghana.",
+          "state": "fully verified",
+          "evidence": "All 14 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Causus/rhombeatus",
           "checkedAt": "2026-12-01"
         },
@@ -27931,13 +27931,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"West Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Cameroon\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"West Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Angola\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Causus/maculatus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Causus/maculatus",
           "checkedAt": "2026-12-01"
         },
@@ -28205,13 +28205,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Middle East\" appears verbatim in the Reptile Database distribution, but listed country \"Jordan\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Middle East\" appears verbatim in the Reptile Database distribution, but listed country \"Afghanistan\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Pseudocerastes/persicus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/6 listed countries confirmed in the Reptile Database distribution (Jordan, Oman, Saudi Arabia, United Arab Emirates). Not confirmed there (broad-range summary, not necessarily wrong): Israel, Yemen.",
+          "state": "fully verified",
+          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Pseudocerastes/persicus",
           "checkedAt": "2026-12-01"
         },
@@ -28463,8 +28463,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "6/11 listed countries confirmed in the Reptile Database distribution (Algeria, Egypt, Israel, Libya, Morocco, Tunisia). Not confirmed there (broad-range summary, not necessarily wrong): Jordan, Oman, Saudi Arabia, United Arab Emirates, Yemen.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Cerastes/vipera",
           "checkedAt": "2026-12-01"
         },
@@ -28574,13 +28574,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Arabian Peninsula\" appears verbatim in the Reptile Database distribution, but listed country \"Oman\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Arabian Peninsula\" appears verbatim in the Reptile Database distribution, but listed country \"Iran\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Cerastes/gasperettii",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Cerastes/gasperettii",
           "checkedAt": "2026-12-01"
         },
@@ -28696,8 +28696,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "9/12 listed countries confirmed in the Reptile Database distribution (Bolivia, Brazil, Colombia, Ecuador, French Guiana, Guyana, Peru, Suriname, Venezuela). Not confirmed there (broad-range summary, not necessarily wrong): Argentina, Paraguay, Uruguay.",
+          "state": "fully verified",
+          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Oxybelis/aeneus",
           "checkedAt": "2026-12-01"
         },
@@ -28807,13 +28807,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Central and South America\" appears verbatim in the Reptile Database distribution, but listed country \"Bolivia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Central and South America\" appears verbatim in the Reptile Database distribution, but listed country \"Belize\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Oxybelis/fulgidus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "9/12 listed countries confirmed in the Reptile Database distribution (Bolivia, Brazil, Colombia, Ecuador, French Guiana, Guyana, Peru, Suriname, Venezuela). Not confirmed there (broad-range summary, not necessarily wrong): Argentina, Paraguay, Uruguay.",
+          "state": "fully verified",
+          "evidence": "All 16 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Oxybelis/fulgidus",
           "checkedAt": "2026-12-01"
         },
@@ -28918,14 +28918,14 @@
           "checkedAt": "2026-12-01"
         },
         "distribution": {
-          "state": "editorial",
-          "evidence": "Neither the region \"South and Southeast Asia\" nor any listed country appears in the Reptile Database distribution (\"Sri Lanka, Bhutan\"). The data.js region is an editorial broad-range summary.",
+          "state": "partially verified",
+          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Bhutan\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Ahaetulla/nasuta",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "unverified",
-          "evidence": "None of the 9 listed countries appears verbatim in the Reptile Database distribution (\"Sri Lanka, Bhutan\"). Country lists are broad-range summaries, not verified per-country occurrence records.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Ahaetulla/nasuta",
           "checkedAt": "2026-12-01"
         },
@@ -29042,7 +29042,7 @@
         },
         "countries": {
           "state": "partially verified",
-          "evidence": "8/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Laos, Malaysia, Myanmar, Singapore, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Philippines.",
+          "evidence": "9/12 listed countries confirmed in the Reptile Database distribution (Cambodia, China, Indonesia, Laos, Malaysia, Myanmar, Singapore, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Bangladesh, Bhutan, Philippines.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Ahaetulla/prasina",
           "checkedAt": "2026-12-01"
         },
@@ -29157,8 +29157,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "1/6 listed countries confirmed in the Reptile Database distribution (Sri Lanka). Not confirmed there (broad-range summary, not necessarily wrong): Bangladesh, Bhutan, India, Nepal, Pakistan.",
+          "state": "fully verified",
+          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Ahaetulla/pulverulenta",
           "checkedAt": "2026-12-01"
         },
@@ -29275,8 +29275,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "unverified",
-          "evidence": "None of the 4 listed countries appears verbatim in the Reptile Database distribution (\"NE Republic of South Africa (Eastern Cape), Eswatini (Swaziland), S Mozambique, Malawi\"). Country lists are broad-range summaries, not verified per-country occurrence records.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Thelotornis/capensis",
           "checkedAt": "2026-12-01"
         },
@@ -29388,13 +29388,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Central and West Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Cameroon\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Central and West Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Angola\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Thelotornis/kirtlandii",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Thelotornis/kirtlandii",
           "checkedAt": "2026-12-01"
         },
@@ -29509,8 +29509,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "7/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Malaysia, Philippines, Singapore, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Laos, Myanmar.",
+          "state": "fully verified",
+          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Dryophiops/rubescens",
           "checkedAt": "2026-12-01"
         },
@@ -29626,8 +29626,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/6 listed countries confirmed in the Reptile Database distribution (India, Nepal, Sri Lanka). Not confirmed there (broad-range summary, not necessarily wrong): Bangladesh, Bhutan, Pakistan.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Boiga/forsteni",
           "checkedAt": "2026-12-01"
         },
@@ -29742,8 +29742,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "8/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Laos, Malaysia, Myanmar, Philippines, Singapore, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Vietnam.",
+          "state": "fully verified",
+          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Boiga/cynodon",
           "checkedAt": "2026-12-01"
         },
@@ -29853,13 +29853,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Bangladesh\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Afghanistan\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Boiga/trigonata",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/6 listed countries confirmed in the Reptile Database distribution (Bangladesh, India, Nepal, Pakistan, Sri Lanka). Not confirmed there (broad-range summary, not necessarily wrong): Bhutan.",
+          "state": "fully verified",
+          "evidence": "All 10 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Boiga/trigonata",
           "checkedAt": "2026-12-01"
         },
@@ -30112,8 +30112,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/9 listed countries confirmed in the Reptile Database distribution (Indonesia, Malaysia, Myanmar, Singapore, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Laos, Philippines, Vietnam.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Chrysopelea/pelias",
           "checkedAt": "2026-12-01"
         },
@@ -30224,13 +30224,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Cambodia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Bangladesh\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Chrysopelea/ornata",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "7/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Laos, Malaysia, Myanmar, Philippines, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Indonesia, Singapore.",
+          "state": "fully verified",
+          "evidence": "All 13 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Chrysopelea/ornata",
           "checkedAt": "2026-12-01"
         },
@@ -30347,8 +30347,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "fully verified",
-          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
+          "state": "partially verified",
+          "evidence": "3/4 listed countries confirmed in the Reptile Database distribution (Canada, Mexico, United States). Not confirmed there (broad-range summary, not necessarily wrong): Bahamas.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Thamnophis/sirtalis",
           "checkedAt": "2026-12-01"
         },
@@ -30579,7 +30579,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Thamnophis/radix",
           "checkedAt": "2026-12-01"
         },
@@ -30697,7 +30697,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Thamnophis/marcianus",
           "checkedAt": "2026-12-01"
         },
@@ -30809,13 +30809,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Eastern United States\" appears verbatim in the Reptile Database distribution, but listed country \"United States\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Eastern United States\" appears verbatim in the Reptile Database distribution, but listed country \"Canada\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Heterodon/platirhinos",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Heterodon/platirhinos",
           "checkedAt": "2026-12-01"
         },
@@ -31503,7 +31503,7 @@
         },
         "countries": {
           "state": "partially verified",
-          "evidence": "5/7 listed countries confirmed in the Reptile Database distribution (France, Germany, Greece, Italy, Spain). Not confirmed there (broad-range summary, not necessarily wrong): Portugal, United Kingdom.",
+          "evidence": "9/10 listed countries confirmed in the Reptile Database distribution (France, Georgia, Germany, Greece, Iran, Italy, Russia, Spain, Turkey). Not confirmed there (broad-range summary, not necessarily wrong): United Kingdom.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Zamenis/longissimus",
           "checkedAt": "2026-12-01"
         },
@@ -31615,8 +31615,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/7 listed countries confirmed in the Reptile Database distribution (Greece, Italy). Not confirmed there (broad-range summary, not necessarily wrong): France, Germany, Portugal, Spain, United Kingdom.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Elaphe/quatuorlineata",
           "checkedAt": "2026-12-01"
         },
@@ -31728,8 +31728,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/7 listed countries confirmed in the Reptile Database distribution (Greece, Italy). Not confirmed there (broad-range summary, not necessarily wrong): France, Germany, Portugal, Spain, United Kingdom.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Zamenis/situla",
           "checkedAt": "2026-12-01"
         },
@@ -31836,13 +31836,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Europe and Western Asia\" appears verbatim in the Reptile Database distribution, but listed country \"France\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Europe and Western Asia\" appears verbatim in the Reptile Database distribution, but listed country \"China\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Natrix/natrix",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "partially verified",
-          "evidence": "4/7 listed countries confirmed in the Reptile Database distribution (France, Germany, Greece, Italy). Not confirmed there (broad-range summary, not necessarily wrong): Portugal, Spain, United Kingdom.",
+          "evidence": "6/12 listed countries confirmed in the Reptile Database distribution (China, France, Germany, Greece, Iran, Italy). Not confirmed there (broad-range summary, not necessarily wrong): Armenia, Georgia, Kazakhstan, Kyrgyzstan, Russia, Turkmenistan.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Natrix/natrix",
           "checkedAt": "2026-12-01"
         },
@@ -31955,7 +31955,7 @@
         },
         "countries": {
           "state": "partially verified",
-          "evidence": "4/7 listed countries confirmed in the Reptile Database distribution (France, Germany, Greece, Italy). Not confirmed there (broad-range summary, not necessarily wrong): Portugal, Spain, United Kingdom.",
+          "evidence": "12/20 listed countries confirmed in the Reptile Database distribution (Afghanistan, Armenia, France, Georgia, Germany, Greece, Italy, Kazakhstan, Russia, Tajikistan, Turkey, Turkmenistan). Not confirmed there (broad-range summary, not necessarily wrong): Egypt, Iran, Israel, Jordan, Kyrgyzstan, Pakistan, Palestine, Uzbekistan.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Natrix/tessellata",
           "checkedAt": "2026-12-01"
         },
@@ -32066,8 +32066,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/7 listed countries confirmed in the Reptile Database distribution (France, Italy, Portugal, Spain). Not confirmed there (broad-range summary, not necessarily wrong): Germany, Greece, United Kingdom.",
+          "state": "fully verified",
+          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Natrix/maura",
           "checkedAt": "2026-12-01"
         },
@@ -32179,8 +32179,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/7 listed countries confirmed in the Reptile Database distribution (France, Germany, Italy, Spain, United Kingdom). Not confirmed there (broad-range summary, not necessarily wrong): Greece, Portugal.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Natrix/helvetica",
           "checkedAt": "2026-12-01"
         },
@@ -32292,8 +32292,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/3 listed countries confirmed in the Reptile Database distribution (Canada, United States). Not confirmed there (broad-range summary, not necessarily wrong): Mexico.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Nerodia/sipedon",
           "checkedAt": "2026-12-01"
         },
@@ -32762,13 +32762,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Cambodia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Australia\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Lycodon/capucinus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 12 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Lycodon/capucinus",
           "checkedAt": "2026-12-01"
         },
@@ -33020,8 +33020,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/6 listed countries confirmed in the Reptile Database distribution (Bangladesh, Bhutan, India, Nepal). Not confirmed there (broad-range summary, not necessarily wrong): Pakistan, Sri Lanka.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Lycodon/jara",
           "checkedAt": "2026-12-01"
         },
@@ -33132,8 +33132,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/6 listed countries confirmed in the Reptile Database distribution (Bangladesh, India, Sri Lanka). Not confirmed there (broad-range summary, not necessarily wrong): Bhutan, Nepal, Pakistan.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Oligodon/arnensis",
           "checkedAt": "2026-12-01"
         },
@@ -33239,13 +33239,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South Asia\" appears verbatim in the Reptile Database distribution, but listed country \"India\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Afghanistan\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Oligodon/taeniolatus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/6 listed countries confirmed in the Reptile Database distribution (India, Pakistan, Sri Lanka). Not confirmed there (broad-range summary, not necessarily wrong): Bangladesh, Bhutan, Nepal.",
+          "state": "fully verified",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Oligodon/taeniolatus",
           "checkedAt": "2026-12-01"
         },
@@ -33361,8 +33361,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/9 listed countries confirmed in the Reptile Database distribution (Indonesia, Malaysia, Philippines, Singapore). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Laos, Myanmar, Thailand, Vietnam.",
+          "state": "fully verified",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Oligodon/octolineatus",
           "checkedAt": "2026-12-01"
         },
@@ -33477,8 +33477,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Laos, Myanmar, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Indonesia, Malaysia, Philippines, Singapore.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Oligodon/fasciolatus",
           "checkedAt": "2026-12-01"
         },
@@ -33590,7 +33590,7 @@
         },
         "countries": {
           "state": "partially verified",
-          "evidence": "7/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Laos, Malaysia, Myanmar, Philippines, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Singapore, Vietnam.",
+          "evidence": "9/11 listed countries confirmed in the Reptile Database distribution (Cambodia, China, India, Indonesia, Laos, Malaysia, Myanmar, Philippines, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Singapore, Vietnam.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Xenopeltis/unicolor",
           "checkedAt": "2026-12-01"
         },
@@ -33702,8 +33702,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Malaysia, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Laos, Myanmar, Philippines, Singapore.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Acrochordus/javanicus",
           "checkedAt": "2026-12-01"
         },
@@ -33818,8 +33818,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "7/8 listed countries confirmed in the Reptile Database distribution (Australia, India, Indonesia, Malaysia, Papua New Guinea, Philippines, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Japan.",
+          "state": "fully verified",
+          "evidence": "All 14 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Acrochordus/granulatus",
           "checkedAt": "2026-12-01"
         },
@@ -34041,13 +34041,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Malaysia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South and Southeast Asia\" appears verbatim in the Reptile Database distribution, but listed country \"Bangladesh\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Cerberus/rynchops",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/9 listed countries confirmed in the Reptile Database distribution (Malaysia, Myanmar, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Indonesia, Laos, Philippines, Singapore, Vietnam.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Cerberus/rynchops",
           "checkedAt": "2026-12-01"
         },
@@ -34162,8 +34162,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "7/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Laos, Malaysia, Singapore, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Myanmar, Philippines.",
+          "state": "fully verified",
+          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Homalopsis/buccata",
           "checkedAt": "2026-12-01"
         },
@@ -34278,8 +34278,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/3 listed countries confirmed in the Reptile Database distribution (Australia, Indonesia). Not confirmed there (broad-range summary, not necessarily wrong): Papua New Guinea.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Myron/richardsonii",
           "checkedAt": "2026-12-01"
         },
@@ -34394,8 +34394,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/9 listed countries confirmed in the Reptile Database distribution (Indonesia, Malaysia, Singapore). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Laos, Myanmar, Philippines, Thailand, Vietnam.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Psammodynastes/pictus",
           "checkedAt": "2026-12-01"
         },
@@ -34511,8 +34511,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "7/13 listed countries confirmed in the Reptile Database distribution (Algeria, France, Italy, Morocco, Portugal, Spain, Tunisia). Not confirmed there (broad-range summary, not necessarily wrong): Egypt, Germany, Greece, Libya, Turkey, United Kingdom.",
+          "state": "fully verified",
+          "evidence": "All 7 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Malpolon/monspessulanus",
           "checkedAt": "2026-12-01"
         },
@@ -34627,8 +34627,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/15 listed countries confirmed in the Reptile Database distribution (Ghana, Nigeria, Tanzania). Not confirmed there (broad-range summary, not necessarily wrong): Angola, Botswana, Cameroon, DR Congo, Ethiopia, Kenya, Mozambique, Namibia, South Africa, Uganda, Zambia, Zimbabwe.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Psammophis/phillipsii",
           "checkedAt": "2026-12-01"
         },
@@ -34744,8 +34744,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "10/11 listed countries confirmed in the Reptile Database distribution (Algeria, Egypt, Israel, Jordan, Libya, Morocco, Oman, Saudi Arabia, United Arab Emirates, Yemen). Not confirmed there (broad-range summary, not necessarily wrong): Tunisia.",
+          "state": "fully verified",
+          "evidence": "All 18 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Psammophis/schokari",
           "checkedAt": "2026-12-01"
         },
@@ -34856,13 +34856,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"South Asia and Middle East\" appears verbatim in the Reptile Database distribution, but listed country \"India\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"South Asia and Middle East\" appears verbatim in the Reptile Database distribution, but listed country \"Afghanistan\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Psammophis/leithii",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/12 listed countries confirmed in the Reptile Database distribution (India, Pakistan). Not confirmed there (broad-range summary, not necessarily wrong): Bangladesh, Bhutan, Israel, Jordan, Nepal, Oman, Saudi Arabia, Sri Lanka, United Arab Emirates, Yemen.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Psammophis/leithii",
           "checkedAt": "2026-12-01"
         },
@@ -34973,8 +34973,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/7 listed countries confirmed in the Reptile Database distribution (Mozambique, South Africa, Zambia, Zimbabwe). Not confirmed there (broad-range summary, not necessarily wrong): Angola, Botswana, Namibia.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Dasypeltis/medici",
           "checkedAt": "2026-12-01"
         },
@@ -35080,13 +35080,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"East Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Ethiopia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"East Africa\" appears verbatim in the Reptile Database distribution, but listed country \"DR Congo\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Dasypeltis/atra",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Dasypeltis/atra",
           "checkedAt": "2026-12-01"
         },
@@ -35201,8 +35201,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "7/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Laos, Malaysia, Myanmar, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Philippines, Singapore.",
+          "state": "fully verified",
+          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Pareas/carinatus",
           "checkedAt": "2026-12-01"
         },
@@ -35318,8 +35318,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "7/9 listed countries confirmed in the Reptile Database distribution (Cambodia, Indonesia, Laos, Malaysia, Singapore, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Myanmar, Philippines.",
+          "state": "fully verified",
+          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Pareas/margaritophorus",
           "checkedAt": "2026-12-01"
         },
@@ -35435,8 +35435,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "1/6 listed countries confirmed in the Reptile Database distribution (Bangladesh). Not confirmed there (broad-range summary, not necessarily wrong): Bhutan, India, Nepal, Pakistan, Sri Lanka.",
+          "state": "fully verified",
+          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Indotyphlops/albiceps",
           "checkedAt": "2026-12-01"
         },
@@ -35551,8 +35551,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/6 listed countries confirmed in the Reptile Database distribution (India, Pakistan). Not confirmed there (broad-range summary, not necessarily wrong): Bangladesh, Bhutan, Nepal, Sri Lanka.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Indotyphlops/pammeces",
           "checkedAt": "2026-12-01"
         },
@@ -35811,7 +35811,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Rena/dulcis",
           "checkedAt": "2026-12-01"
         },
@@ -35921,13 +35921,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"Southwestern United States\" appears verbatim in the Reptile Database distribution, but listed country \"United States\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"Southwestern United States\" appears verbatim in the Reptile Database distribution, but listed country \"Mexico\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Rena/humilis",
           "checkedAt": "2026-12-01"
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Rena/humilis",
           "checkedAt": "2026-12-01"
         },
@@ -36268,8 +36268,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/7 listed countries confirmed in the Reptile Database distribution (Costa Rica, Guatemala, Honduras, Mexico, Nicaragua). Not confirmed there (broad-range summary, not necessarily wrong): Belize, Panama.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Loxocemus/bicolor",
           "checkedAt": "2026-12-01"
         },
@@ -36382,7 +36382,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Anilius/scytale",
           "checkedAt": "2026-12-01"
         },
@@ -36611,8 +36611,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/3 listed countries confirmed in the Reptile Database distribution (Australia, Papua New Guinea). Not confirmed there (broad-range summary, not necessarily wrong): Indonesia.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Liasis/fuscus",
           "checkedAt": "2026-12-01"
         },
@@ -36725,7 +36725,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Simalia/amethistina",
           "checkedAt": "2026-12-01"
         },
@@ -37326,7 +37326,7 @@
         },
         "countries": {
           "state": "partially verified",
-          "evidence": "3/9 listed countries confirmed in the Reptile Database distribution (Malaysia, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Cambodia, Indonesia, Laos, Myanmar, Philippines, Singapore.",
+          "evidence": "3/4 listed countries confirmed in the Reptile Database distribution (Malaysia, Thailand, Vietnam). Not confirmed there (broad-range summary, not necessarily wrong): Indonesia.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Python/brongersmai",
           "checkedAt": "2026-12-01"
         },
@@ -37438,8 +37438,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "1/4 listed countries confirmed in the Reptile Database distribution (Indonesia). Not confirmed there (broad-range summary, not necessarily wrong): Malaysia, Singapore, Thailand.",
+          "state": "fully verified",
+          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Python/curtus",
           "checkedAt": "2026-12-01"
         },
@@ -37551,8 +37551,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "1/2 listed countries confirmed in the Reptile Database distribution (Indonesia). Not confirmed there (broad-range summary, not necessarily wrong): Timor-Leste.",
+          "state": "fully verified",
+          "evidence": "All 1 listed country is confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Malayopython/timoriensis",
           "checkedAt": "2026-12-01"
         },
@@ -38126,8 +38126,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "9/19 listed countries confirmed in the Reptile Database distribution (Belize, Colombia, Costa Rica, Ecuador, Guatemala, Honduras, Mexico, Nicaragua, Panama). Not confirmed there (broad-range summary, not necessarily wrong): Argentina, Bolivia, Brazil, French Guiana, Guyana, Paraguay, Peru, Suriname, Uruguay, Venezuela.",
+          "state": "fully verified",
+          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Boa/imperator",
           "checkedAt": "2026-12-01"
         },
@@ -38239,7 +38239,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 6 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 9 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Corallus/hortulana",
           "checkedAt": "2026-12-01"
         },
@@ -38350,8 +38350,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/12 listed countries confirmed in the Reptile Database distribution (Colombia, Venezuela). Not confirmed there (broad-range summary, not necessarily wrong): Argentina, Bolivia, Brazil, Ecuador, French Guiana, Guyana, Paraguay, Peru, Suriname, Uruguay.",
+          "state": "fully verified",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Corallus/ruschenbergerii",
           "checkedAt": "2026-12-01"
         },
@@ -38801,13 +38801,13 @@
         },
         "distribution": {
           "state": "partially verified",
-          "evidence": "No region token from \"East Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Ethiopia\" is confirmed there, so the broad region is consistent.",
+          "evidence": "No region token from \"East Africa\" appears verbatim in the Reptile Database distribution, but listed country \"Egypt\" is confirmed there, so the broad region is consistent.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Eryx/colubrinus",
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/4 listed countries confirmed in the Reptile Database distribution (Ethiopia, Kenya, Tanzania). Not confirmed there (broad-range summary, not necessarily wrong): Uganda.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Eryx/colubrinus",
           "checkedAt": "2026-12-01"
         },
@@ -39034,8 +39034,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "1/6 listed countries confirmed in the Reptile Database distribution (Brazil). Not confirmed there (broad-range summary, not necessarily wrong): Bolivia, Colombia, Ecuador, Peru, Venezuela.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Eunectes/deschauenseei",
           "checkedAt": "2026-12-01"
         },
@@ -39146,8 +39146,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "2/3 listed countries confirmed in the Reptile Database distribution (Canada, United States). Not confirmed there (broad-range summary, not necessarily wrong): Mexico.",
+          "state": "fully verified",
+          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Pantherophis/vulpinus",
           "checkedAt": "2026-12-01"
         },
@@ -39759,8 +39759,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "4/6 listed countries confirmed in the Reptile Database distribution (Afghanistan, Kazakhstan, Turkmenistan, Uzbekistan). Not confirmed there (broad-range summary, not necessarily wrong): Kyrgyzstan, Tajikistan.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Eryx/miliaris",
           "checkedAt": "2026-12-01"
         },
@@ -39992,8 +39992,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/6 listed countries confirmed in the Reptile Database distribution (Bolivia, Brazil, Colombia, Ecuador, Peru). Not confirmed there (broad-range summary, not necessarily wrong): Venezuela.",
+          "state": "fully verified",
+          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Corallus/batesii",
           "checkedAt": "2026-12-01"
         },
@@ -40222,7 +40222,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 2 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Liasis/mackloti",
           "checkedAt": "2026-12-01"
         },
@@ -40359,8 +40359,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/4 listed countries confirmed in the Reptile Database distribution (Australia, Indonesia, Papua New Guinea). Not confirmed there (broad-range summary, not necessarily wrong): Philippines.",
+          "state": "fully verified",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Aipysurus/duboisii",
           "checkedAt": "2026-12-01"
         },
@@ -40500,7 +40500,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 4 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrophis/belcheri",
           "checkedAt": "2026-12-01"
         },
@@ -40638,8 +40638,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "5/6 listed countries confirmed in the Reptile Database distribution (Australia, India, Indonesia, Philippines, Thailand). Not confirmed there (broad-range summary, not necessarily wrong): Malaysia.",
+          "state": "fully verified",
+          "evidence": "All 14 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrophis/hardwickii",
           "checkedAt": "2026-12-01"
         },
@@ -40777,7 +40777,7 @@
         },
         "countries": {
           "state": "fully verified",
-          "evidence": "All 5 listed countries are confirmed in the Reptile Database distribution.",
+          "evidence": "All 8 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrophis/peronii",
           "checkedAt": "2026-12-01"
         },
@@ -40915,8 +40915,8 @@
           "checkedAt": "2026-12-01"
         },
         "countries": {
-          "state": "partially verified",
-          "evidence": "3/5 listed countries confirmed in the Reptile Database distribution (Australia, New Caledonia, Papua New Guinea). Not confirmed there (broad-range summary, not necessarily wrong): Indonesia, Philippines.",
+          "state": "fully verified",
+          "evidence": "All 3 listed countries are confirmed in the Reptile Database distribution.",
           "evidenceUrl": "https://reptile-database.reptarium.cz/Hydrophis/major",
           "checkedAt": "2026-12-01"
         },
@@ -41051,18 +41051,18 @@
         "requires expert review": 0
       },
       "distribution": {
-        "unverified": 15,
-        "editorial": 8,
-        "partially verified": 183,
-        "fully verified": 120,
+        "unverified": 14,
+        "editorial": 0,
+        "partially verified": 191,
+        "fully verified": 121,
         "disputed": 0,
         "requires expert review": 0
       },
       "countries": {
-        "unverified": 25,
+        "unverified": 15,
         "editorial": 0,
-        "partially verified": 175,
-        "fully verified": 126,
+        "partially verified": 16,
+        "fully verified": 295,
         "disputed": 0,
         "requires expert review": 0
       },
@@ -41116,12 +41116,12 @@
       }
     },
     "rollupCounts": {
-      "partially verified": 311,
-      "requires expert review": 15
+      "partially verified": 317,
+      "requires expert review": 9
     },
     "countryMatch": {
-      "matched": 1071,
-      "total": 1689
+      "matched": 1498,
+      "total": 1660
     },
     "disputed": {
       "family": [

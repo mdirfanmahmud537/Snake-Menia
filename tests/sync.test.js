@@ -10,8 +10,11 @@ const fs = require('fs');
 const path = require('path');
 const { JSDOM, VirtualConsole } = require('jsdom');
 
-const DIR = path.resolve(__dirname, 'workspace/snake-mania/upgraded/snake-encyclopedia') + path.sep;
-// When run from /tmp, __dirname is /tmp; the project lives under ~/workspace.
+// Repo root first: the test runs from the repo, so __dirname/.. is the
+// project dir (works on any machine, including the GitHub runner).
+const DIR = path.resolve(__dirname, '..') + path.sep;
+// Fallback for the /tmp-copy case: when run from /tmp, __dirname is /tmp;
+// the project lives under ~/workspace.
 const PROJECT = fs.existsSync(path.join(DIR, 'supabase/sync.js'))
   ? DIR
   : path.join(process.env.HOME || '/home/hatch', 'workspace/snake-mania/upgraded/snake-encyclopedia') + path.sep;

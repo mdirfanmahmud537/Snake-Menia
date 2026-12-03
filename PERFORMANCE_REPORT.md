@@ -349,3 +349,56 @@ anywhere. The §20 changes (migration 018, frame-ancestors CSP, version
 sync, regen) did not move Home — as expected, they touch the database
 and headers, not the render path. The render-path refactor remains a
 structural post-V8.0 change (see §9.4).
+
+## 10. Post-V8.0 — lazy below-fold sections (2026-12-03, homepage perf agent)
+
+Fifth measurement round, implementing the §9.4 future plan lever #1
+(lazy-build below-fold sections on `IntersectionObserver` + lazy-init
+Leaflet, which was already lazy). Method: `scripts/lighthouse_local.js`,
+Lighthouse 13.6.0, Playwright Chromium, Slow-4G throttling, static
+server on `dist/` (port 8931), homepage only, 3 passes before + 3 passes
+after. BEFORE measured on the clean tree (HEAD d7c1ad4); AFTER measured
+after the lazy-sections change + dist rebuild. Two runs were discarded
+for contamination (a parallel agent's Playwright probe spiked the shared
+1.5-CPU VM to 95% / load 2.61 mid-run) and re-run cleanly; the reported
+numbers are the clean re-runs.
+
+### 10.1 What changed
+`script.js`: `regions`, `collections`, `habitats`, `taxonomy-tree`,
+`taxonomy` (incl. genus list), `daily`, `spotlight` now build on first
+near-viewport (`IntersectionObserver`, rootMargin 600px) instead of
+synchronously at load. Atlas keeps its eager placeholder + lazy Leaflet
+load; Recently Viewed stays eager (cheap, hidden when empty).
+`applyLiveSpecies` rebuilds only already-built lazy sections (unbuilt
+ones read fresh `SNAKES` on scroll). A `data-built="true"` marker is set
+per section for tests. `tests/helpers.js`: jsdom boots set
+`window.__SM_EAGER_SECTIONS = true` (jsdom has no viewport and its
+`IntersectionObserver` stub never fires; real browsers unaffected).
+`tests/e2e/run.js`: new §6b block asserting lazy sections are NOT built
+at load and each builds on scroll with full counts. No design change, no
+feature removed.
+
+### 10.2 Scores — before vs after (3 passes each)
+
+| | Perf (3 passes) | LCP | CLS | TBT |
+|---|---|---|---|---|
+| BEFORE | **74, 68, 77** | 1.7s, 1.8s, 1.6s | 0, 0, 0 | 1,400 / 3,410 / 1,010 ms |
+| AFTER | **79, 74, 75** | 1.5s, 1.2s, 1.2s | 0, 0, 0 | 880 / 1,530 / 1,360 ms |
+
+### 10.3 Verdict: ≥95 NOT reached (5th round)
+Small, real improvement: floor lifted 68→74, LCP −0.3s, average TBT
+1,940ms → 1,257ms. Initial DOM fell ~40% (3,800 → 2,245 nodes at the
+412px Lighthouse viewport). But TBT is still ~6× the ≤200ms budget and
+the score is ~20 points short of 95. `styleLayout` fell only ~25% on
+average (2,208ms → 1,654ms) and `other` ~33% (3,029ms → 2,018ms)
+despite the −40% DOM: the dominant cost is the initial render/layout of
+the above-fold page itself (hero + stats + toolbar + 12 rich cards),
+not the below-fold DOM. **§9.4 lever #1 is now empirically ruled out**
+as sufficient — it confirms the §9 no-tree probe from the other
+direction. `data.js` parse is NOT the bottleneck (bootup 82–148ms AFTER
+vs `styleLayout` + `other` ≈ 3.2–4.1s), so the file was deliberately NOT
+split — splitting the ~545KB file would save at most ~150ms against a
+~1,100ms TBT gap. Reaching ≥95 would need a render-path change to the
+above-fold content itself (a design/product decision, out of scope here).
+INP was not measured in any run (lab has no interaction) and is not
+claimed anywhere.

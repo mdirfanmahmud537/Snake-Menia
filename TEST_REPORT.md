@@ -482,3 +482,123 @@ Re-verification of every suite on the final §20 tree (migration 018 + `frame-an
   was lost in the VM restart and is not in the workspace; the e2e
   suite's atlas section (32 checks root + dist) covers the same ground
   and is the atlas verification for this pass.
+
+## Migration 019 — storage-schema fix (§15 live setup, 2026-12-03)
+
+During the §15 live setup the browser ran migrations 001–005 on the
+hosted Supabase project `snake-menia` (ref `wmoublutvtsfwfudvejl`)
+successfully, then 006 failed in the SQL Editor and rolled back
+entirely: `ERROR 42501: permission denied for schema storage` when
+creating `storage.is_owner_folder()` — the SQL Editor's `postgres`
+role has no CREATE privilege on the `storage` schema on hosted
+Supabase. Migration 019 (corrective, 006 not edited) recreates all of
+006's effects with the helper as `public.is_owner_folder()`; the
+mirror `supabase/storage_policies.sql` was re-synced in the same
+change. All counts below are runs performed in this pass (logs
+`/tmp/r19_*.log`), not copied from an earlier pass.
+
+### Test results (real runs, 2026-12-03)
+| Command | Result |
+|---|---|
+| `./tests/db/migration_test.sh` fresh | **400 PASS / 0 FAIL / 9 SKIP, ALL GREEN** (exit 0) — 391 SQL checks + 9 shell-script checks. New: `owner_folder_tests.sql` 6/0 (existence, grants, 4 owner-matching behaviour checks against a stubbed `storage.foldername()`; the 15-policy check is SKIP — hosted-only). Audit-v8 allow-lists now ten caller-bound / 34 functions, still 13/0. All other suites unchanged: RLS 76/0/1, auth 10/0, storage 7/0/4, quiz 29/0, rate limits 19/0/1, storage refs 21/0/1, publish 20/0, community 34/0, deletion 39/0, deletion_v2 45/0, quiz hardening 19/0, storage quota 6/0/1, security audit 24/0, publish concurrency 15/0, suspension guard 8/0. |
+| `./tests/db/migration_test.sh` existing | **400 PASS / 0 FAIL / 9 SKIP, ALL GREEN** (exit 0) — per-suite counts identical to fresh. |
+| `npm test` | **470 passed, 0 failed** (96.3 s) — no test file was changed by 019 except the DB suites. |
+| Live inventory (fresh test DB, post-019) | 62 SECURITY DEFINER functions (was 61), 0 without `search_path`; 79 named triggers; 120 RLS policies; 47 application tables with RLS. `public.is_owner_folder` exists (1); `storage.is_owner_folder` does not exist (0) — the helper lives in `public` only, on both paths. |
+| Mirror sync | `public.is_owner_folder()` definition byte-identical between 019/020 and `storage_policies.sql` (md5 `b818bb967d3093894c32b5e81087a0ae`); `public.media_is_visible()` still byte-identical between 014 and the mirror (md5 `7eebed439024b485f08bc0dbe33dcc08`); mirror whole-file md5 now `9aee5e90f2dd2d376c581676718b543c` (was `f642b97caab490295b057aa77c81e102` — the 019 version; the only change is the removed ALTER TABLE line). |
+| `create policy on storage.objects` | **NOT proven locally** — the local suite has no storage schema, so 019's/020's guarded policy block is skipped exactly like 006's was. The policy text is checked by a shell grep in `migration_test.sh` (`check_020_storage_refs`: no `storage.is_owner_folder` in code, no `alter table storage.objects` in 020/the mirror, `public.is_owner_folder` present). The policies themselves are proven only by the hosted Supabase re-run (next step). |
+
+### Notes
+- `public.is_owner_folder()` is `language plpgsql`, not `sql`: a
+  language-sql body is resolved at CREATE time and fails on plain
+  PostgreSQL (no storage schema); plpgsql defers name resolution to
+  first execution — verified in a scratch database before writing 019.
+- `cleanup_orphaned_files()` is deliberately NOT re-created by 019:
+  009 replaced 006's deleting version with a dry-run counter, and
+  re-creating it would revert that fix. 009 provides it when it runs
+  after 019 on the hosted project.
+- The two "readable" policies in 019 are still the 006 substring
+  versions; 009 replaces them with the exact-match
+  `media_is_visible()` versions when it runs after 019, exactly as it
+  did after 006.
+
+## Migration 020 — storage RLS fix (§15 live setup, 2026-12-03)
+
+Migration 019 (corrective, 006 not edited) fixed the CREATE issue but
+FAILED on the hosted project at its `alter table storage.objects
+enable row level security` line: `ERROR: 42501: must be owner of table
+objects` — the SQL Editor's `postgres` role is not the owner of
+`storage.objects` on hosted Supabase, and ALTER TABLE needs ownership.
+Migration 020 (corrective, 006 and 019 not edited) is identical to
+019 except that line is removed — RLS on `storage.objects` is enabled
+by Supabase by default, so the line is redundant there. The hosted
+runbook is now: 001–005, then 020 in place of 006 AND 019, then
+007–018, mirror, seed. The mirror `supabase/storage_policies.sql` was
+re-synced in the same change (same removal; whole-file md5
+`9aee5e90f2dd2d376c581676718b543c`; `is_owner_folder()` still
+byte-identical to 019 §2 / 020 §2, md5
+`b818bb967d3093894c32b5e81087a0ae`; `media_is_visible()` still
+byte-identical to 014).
+
+### Test results (real runs, 2026-12-03)
+
+| Command | Result |
+|---|---|
+| `./tests/db/migration_test.sh` fresh | **400 PASS / 0 FAIL / 9 SKIP, ALL GREEN** (exit 0) — 391 SQL checks + 9 shell-script checks. Unchanged from the 019 pass: 020 adds no new suite (it redoes 019's helpers/policies identically minus the ALTER line); the `check_019_owner_folder_refs` shell guard is renamed `check_020_storage_refs` and now also forbids `alter table storage.objects` in 020/the mirror. |
+| `./tests/db/migration_test.sh` existing | **400 PASS / 0 FAIL / 9 SKIP, ALL GREEN** (exit 0) — per-suite counts identical to fresh. |
+| `npm test` | Not re-run for 020 (no JS changed; the 019 pass was 470/0). |
+
+### Notes
+
+- The `create policy on storage.objects` question is still open until
+  the hosted re-run: if the browser's 020 run fails at a `create
+  policy` statement with 42501, the fallback is the Supabase
+  Dashboard's Storage → Policies UI (which creates policies through
+  the Storage API, not SQL). The browser task verifies RLS is on with
+  `select relrowsecurity from pg_class where oid =
+  'storage.objects'::regclass;` (must return true) after 020 succeeds.
+
+## Distribution correction — 2026-12-03 (post-V8.0)
+
+Full re-derivation of every species' `countries` from its Reptile
+Database distribution text (trigger: user reported *Naja naja* missing
+from Bangladesh, among others). Applied totals: **233 species changed,
+529 additions, 661 removals; country links 1,792 → 1,660; Bangladesh
+19 → 33**. The corrections file's raw totals (239 / 542 / 673) were NOT
+applied as-is: a forensic audit against each entry's own RD text
+excluded 13 false additions (Taiwan ×6, United Kingdom ×2, Georgia ×5
+— the US state) and restored 12 wrongly-removed countries. See
+DATA_VERIFICATION_REPORT.md Phase 9 for the full audit. All counts
+below are runs performed in this turn, not copied from an earlier pass.
+
+### Test results (real runs, 2026-12-03)
+
+| Command | Result |
+|---|---|
+| `npm run check` | exit 0 |
+| `npm test` | **470 passed, 0 failed** (74.7 s) — same 14 suites; Phase 1: 19, Phase 2: 22 (both now assert Bangladesh = 33), Phase 8: 26, V3.0: 26, Native i18n: 42, Images: 35, Bundler: 15, Data integrity: 22, SEO: 38, PWA: 46, Auth: 38, Sync: 73, Storage: 27, Community + messaging: 41. |
+| `node scripts/verify_science.js` | **18,828 passed, 0 failed** (rollup 317 partially verified + 9 requires expert review — unchanged; the surgical verification refresh changed only `fields.countries`/`fields.distribution`, countryMatch 1,498/1,660). |
+| `node data/sync_check.js` | **0 mismatches** (326 species / 324 images / **1,660 country links** / 978 references / 324 overlay images / 326 overlay species updates). |
+| `node scripts/generate_seed.js` | species 326, references 978, image attributions 324, species updates 326; overlay byte-identical to the pre-correction file except the generated timestamp. |
+| `node scripts/sync_seed_from_data.js` (dry-run then real) | 0 species rows + 0 image rows changed + **661 country-link rows deleted + 529 added**; line count 2,446 → 2,314; post-write verification (re-parses the new lines) passed. |
+| `supabase/seed/003_distribution_fix.sql` | Verified by simulation against the old seed: 661 DELETEs + 529 INSERTs, every delete in the old seed and not in the new, every insert in the new and not in the old; applying it to the old link set yields exactly the new set (1,660); a second application is a no-op (idempotent). Not applied to any database in this turn — it runs on the hosted DB only after the in-flight old-data seed load finishes. |
+| `node scripts/generate_species_pages.js` (SITE_BASE_URL) | exit 0; **326 pages, sitemap 330 URLs**; exactly **233 species pages changed** (matching the 233 changed species); sitemap.xml and robots.txt unchanged. |
+| `npm run build` with `SITE_BASE_URL` | exit 0, **dist/ 1,045 files, 68 MB**, verification passed; bundle saved 348,612 bytes across 18 files. |
+| `npm run test:e2e` (root) | **146 passed, 0 failed** (exit 0, ~4.3 min) — atlas section green; popups computed from data.js at test time now read BD 33 / IN 58 / AU 56 / FR 10 / SG 27. |
+| `npm run test:e2e` (dist, `DIST_DIR=dist`) | **146 passed, 0 failed** (exit 0, ~4.3 min) — run against the fresh dist rebuild above. |
+| `./tests/db/migration_test.sh` fresh + existing | **400 PASS / 0 FAIL / 9 SKIP per path, both paths ALL GREEN** (exit 0; log `/tmp/qv_dist_db.log`) — 391 SQL checks + 9 shell-script checks. Per-suite identical on both paths: RLS 76/0/1, auth 10/0, storage 7/0/4, quiz 29/0, rate limits 19/0/1, storage refs 21/0/1, publish 20/0, community 34/0, deletion 39/0, deletion_v2 45/0, quiz hardening 19/0, storage quota 6/0/1, security audit 24/0, publish concurrency 15/0, security audit v8 13/0, suspension guard 8/0, owner folder 6/0. Seed idempotency **326/324/1,660** on both paths; V5/V6/V7/V8 checkpoints all OK at 326/324/1,660. Setup note: PostgreSQL was down after a VM restart — started with `pg_ctlcluster 16 main start`; the DB superuser role `root` did not survive the restart — recreated (`CREATE ROLE root SUPERUSER LOGIN`, test cluster only, the documented approach in `migration_test.sh`'s header), after which both paths passed. |
+
+### Notes
+
+- The full verification builder (`scripts/build_field_verification.js`)
+  was deliberately NOT re-run: it would have silently rewritten
+  descriptive-field states (pre-existing builder drift — see
+  DATA_VERIFICATION_REPORT.md Phase 9). The surgical
+  `scripts/refresh_verification_countries.js` recomputed only the
+  countries/distribution fields and is idempotent (second run: 0 changes).
+- `continents[]` was deliberately NOT recomputed: 43 species would
+  change (see DATA_VERIFICATION_REPORT.md Phase 9). Open decision for
+  the parent.
+- The seed chunks under `supabase/seed/chunks/` are still the OLD-data
+  (1,792-link) snapshot for the in-flight hosted seed load — they were
+  intentionally NOT regenerated here. Re-split them from the new
+  002_species.sql after that load finishes, before pushing.

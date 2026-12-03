@@ -83,7 +83,7 @@ async function run() {
     const bd = cards.find((b) => b.textContent.includes('Snakes of Bangladesh'));
     bd.click();
     await sleep(60);
-    c.check('Bangladesh collection = 19 species', /of 19 matching/.test(document.getElementById('count').textContent),
+    c.check('Bangladesh collection = 33 species', /of 33 matching/.test(document.getElementById('count').textContent),
       document.getElementById('count').textContent);
     // 10. collection chip clears to 326
     const chip = document.getElementById('collectionChip');
@@ -136,7 +136,7 @@ async function run() {
       filtered.length + ' rows');
     filtered[0].click();
     await sleep(60);
-    c.check('country directory click filters library to 19', /of 19 matching/.test(document.getElementById('count').textContent),
+    c.check('country directory click filters library to 33', /of 33 matching/.test(document.getElementById('count').textContent),
       document.getElementById('count').textContent);
     window.close();
   }

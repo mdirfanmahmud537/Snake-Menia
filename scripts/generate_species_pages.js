@@ -256,7 +256,7 @@ ${field('ACTIVITY', s.activity)}
 ${field('CONSERVATION', s.conservation)}
 ${field('ALSO KNOWN AS', (s.altNames || []).join(', '))}
 </div>
-<div class="sp-section"><h2>COUNTRIES (APPROXIMATE)</h2><p class="sp-countries">${(s.countries || []).map(flagImg).join(', ')}</p><p class="sp-range-note">Country lists are broad-range summaries, not verified per-country occurrence records.</p></div>
+<div class="sp-section"><h2>COUNTRIES (APPROXIMATE)</h2><p class="sp-countries">${(s.countries || []).map(flagImg).join(', ')}</p><p class="sp-range-note">Country lists verified against Reptile Database distribution records (Dec 2026); approximate ranges, not field-verified occurrence records.</p></div>
 <div class="sp-section"><h2>VENOM / TOXIN PROFILE</h2><p class="sp-countries">${(s.venom.length ? s.venom : ['No venom']).map(esc).join(' · ')}</p></div>
 ${s.references && s.references.length ? `<div class="sp-section sp-refs"><h2>SCIENTIFIC REFERENCES</h2>${s.references.map((r) => `<a href="${esc(r.url)}" target="_blank" rel="noopener noreferrer">${esc(r.title)} ↗</a>`).join('')}</div>` : ''}
 ${related.length ? `<div class="sp-section"><h2>RELATED SPECIES</h2><div class="sp-related">${related.map((r) => `<a href="./${r.slug}.html">${esc(r.name)}</a>`).join('')}</div></div>` : ''}

@@ -21,7 +21,7 @@
   .auth-card{padding:28px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#2a1e13,#241b15)}
   .auth-tabs{display:flex;gap:6px;margin:0 0 18px}
   .auth-tab{flex:1;padding:10px 6px;border:1px solid var(--line);border-radius:10px;background:#2a1e13;color:#c9b090;font-size:12px;font-weight:700;cursor:pointer}
-  .auth-tab.active{background:var(--lime);border-color:var(--lime);color:#fff}
+  .auth-tab.active{background:var(--lime);border-color:var(--lime);color:#1e1812}
   .auth-form{display:grid;gap:10px}
   .auth-form label{font-size:10px;letter-spacing:.12em;font-weight:800;color:#b89a72}
   .auth-form input{width:100%;padding:12px;background:#201710;border:1px solid var(--line);border-radius:10px;color:#f7ead2;font-size:14px;font-family:inherit}
@@ -42,9 +42,13 @@
      later, moving the footer up ~900px (CLS 0.12–0.14). The [hidden]
      attribute on #unconfiguredState is overridden here on purpose:
      author CSS beats the UA [hidden] rule, and auth.js still toggles
-     the same states at runtime, so the two agree. */
+     the same states at runtime, so the two agree. The !important is
+     required since the global [hidden]{display:none!important} in
+     style.css (added to fix the stacked auth forms) would otherwise
+     win; this selector outranks it by specificity, so the notice
+     still shows on first paint. */
   html.auth-unconfigured #authCard{display:none}
-  html.auth-unconfigured #unconfiguredState{display:block}
+  html.auth-unconfigured #unconfiguredState{display:block!important}
 </style>
 <script src="supabase/config.js"></script>
 <script>
@@ -130,10 +134,10 @@
     <div id="authCheckEmail" hidden>
       <p class="auth-ok" id="authCheckEmailText" data-i18n="auth.checkEmail">Check your email for the link.</p>
     </div>
-    <p class="auth-divider" data-i18n="auth.or">— or —</p>
+    <p class="auth-divider" data-i18n="auth.or" data-google-only>— or —</p>
     <button class="btn btn-outline auth-google" id="authGoogleBtn" type="button" data-i18n="auth.googleContinue">Continue with Google</button>
     <p class="auth-error" id="authGoogleError" hidden></p>
-    <p class="auth-note" style="margin-top:14px">Google sign-in needs the Google provider enabled in the Supabase dashboard. By signing in you agree to the <a href="privacy.html">privacy policy</a> and <a href="guidelines.html">community guidelines</a>.</p>
+    <p class="auth-note" style="margin-top:14px" data-google-only>Google sign-in needs the Google provider enabled in the Supabase dashboard. By signing in you agree to the <a href="privacy.html">privacy policy</a> and <a href="guidelines.html">community guidelines</a>.</p>
   </div>
 
   <!-- Already signed in -->
@@ -222,6 +226,11 @@
       return;
     }
 
+    // Hide the Google button while the Google provider is disabled in
+    // Supabase (otherwise it dead-ends on a raw "provider is not enabled"
+    // error page). Email sign-in is unaffected.
+    if (Auth.applyGoogleSignInVisibility) Auth.applyGoogleSignInVisibility();
+
     var params = hashParams();
     var isRecovery = params.type === 'recovery' && params.access_token;
     var isVerification = (params.type === 'signup' || params.type === 'email' || params.type === 'invite') && params.access_token;
@@ -269,7 +278,26 @@
       show($('signedInState'), true);
       $('signedInText').textContent = 'Signed in as ' + (restored.session.user.email || 'member') + '.';
       $('authPageSignOut').addEventListener('click', async function () {
-        await Auth.signOut();
+        // Verify the session is actually gone before reloading (same fix
+        // as the dashboard sign-out: a failed sign-out must not silently
+        // leave the user signed in).
+        try { await Auth.signOut(); } catch (e) { /* verify below */ }
+        var stillSignedIn = false;
+        try {
+          var s = await Auth.getSession();
+          stillSignedIn = !!(s && s.session);
+        } catch (e) { stillSignedIn = false; }
+        if (stillSignedIn) {
+          try { await Auth.signOut(); } catch (e2) { /* verify below */ }
+          try {
+            var s2 = await Auth.getSession();
+            stillSignedIn = !!(s2 && s2.session);
+          } catch (e3) { stillSignedIn = false; }
+        }
+        if (stillSignedIn) {
+          $('signedInText').textContent = 'Sign-out did not complete — please try again.';
+          return;
+        }
         location.reload();
       });
       return;
@@ -299,13 +327,18 @@
       var pw = $('authSignupPassword').value;
       if (!email || pw.length < 8) { err('authSignupError', 'Enter an email and a password of at least 8 characters.'); return; }
       err('authSignupError', '');
+      // Disable the button while the request is in flight: a double-click
+      // sends two signup emails, and each new email invalidates the previous
+      // verification token (the earlier link then fails with otp_expired).
+      var btn = $('authSignupForm').querySelector('button[type="submit"]');
+      if (btn) btn.disabled = true;
       try {
         var res = await Auth.signUp(email, pw, name);
-        if (res.error) { err('authSignupError', res.error.message || 'Could not create the account.'); return; }
+        if (res.error) { err('authSignupError', res.error.message || 'Could not create the account.'); if (btn) btn.disabled = false; return; }
         show($('authSignupForm'), false);
         show($('authCheckEmail'), true);
         $('authCheckEmailText').textContent = 'Check your email — we sent a verification link to ' + email + '. Open it to finish creating your account.';
-      } catch (ex) { err('authSignupError', (ex && ex.message) || 'Could not create the account.'); }
+      } catch (ex) { err('authSignupError', (ex && ex.message) || 'Could not create the account.'); if (btn) btn.disabled = false; }
     });
     $('authForgotForm').addEventListener('submit', async function (e) {
       e.preventDefault();

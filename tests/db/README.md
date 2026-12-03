@@ -36,7 +36,7 @@ bucket mime/size check) — see "What cannot be tested locally" below.
   (legacy `profiles.role` → `user_roles`; legacy exact sighting
   coordinates → `sighting_locations`).
 - **V5.0 upgrade checkpoint**: after 006, seed counts are still
-  326/324/1792 and no quiz tables exist yet. **V6.0 verification**: after
+  326/324/1660 and no quiz tables exist yet. **V6.0 verification**: after
   007–010, seed counts are unchanged, 4 new tables and 10 new columns
   exist, and the old `submit_quiz_result()` is the disabled guard.
   **V7.0 verification**: after 011–014, seed counts are unchanged, the
@@ -44,7 +44,7 @@ bucket mime/size check) — see "What cannot be tested locally" below.
   old quiz function is still the disabled guard, and `can_view_post()`
   is viewer-bound (`is distinct from auth.uid()`).
 - **Seed idempotency**: both seed files run twice; row counts must be
-  identical (326 species, 324 images, 1792 country links, 18 families,
+  identical (326 species, 324 images, 1660 country links, 18 families,
   95 countries).
 - **RLS authorization** (`rls_tests.sql`, 12 scenarios from spec §18):
   1. role INSERT escalation, 2. role UPDATE escalation,

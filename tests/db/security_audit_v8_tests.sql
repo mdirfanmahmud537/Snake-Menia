@@ -1,28 +1,29 @@
--- Snake Menia Premium — security audit tests, V8.0 post-017
+-- Snake Menia Premium — security audit tests, V8.0 post-019
 -- (tests/db/security_audit_v8_tests.sql)
 -- Self-checking: records PASS / FAIL into public.test_results (created by
 -- rls_tests.sql) and prints a summary. It raises an exception if anything
 -- fails. Run with psql -v ON_ERROR_STOP=1.
 --
 -- Prerequisites (migration_test.sh does all of this): setup_test_db.sql,
--- migrations 001-018 applied, seeds, seed_test_users.sql, rls_tests.sql.
--- This file MUST run AFTER 018 (run_v8_chain): the V7.0 audit
+-- migrations 001-019 applied, seeds, seed_test_users.sql, rls_tests.sql.
+-- This file MUST run AFTER 019 (run_v8_chain): the V7.0 audit
 -- (security_audit_tests.sql) runs BEFORE 016, so it never sees the nine
 -- functions 016/017 add. This file re-runs the grant sweeps on the
--- post-018 schema.
+-- post-019 schema.
 --
 -- What it verifies (§2 + §3, V8.0):
 --   (a) every SECURITY DEFINER function still sets an explicit
 --       search_path (the nine new functions included);
---   (b) anon-executable functions are still exactly the nine
+--   (b) anon-executable functions are still exactly the ten
 --       caller-bound functions — none of the 016/017 functions is
 --       anon-executable;
 --   (c) the SECURITY DEFINER functions executable by 'authenticated'
---       are EXACTLY the documented 33-function allow-list: the 24
+--       are EXACTLY the documented 34-function allow-list: the 24
 --       enforced by the V7.0 audit (its comment says 25, but the list
 --       it enforces has 24 names — see SECURITY_REPORT.md, V8.0
---       corrections) plus the nine 016/017 functions. Any extra is a
---       finding; any missing breaks a feature;
+--       corrections) plus the nine 016/017 functions plus
+--       is_owner_folder (019). Any extra is a finding; any missing
+--       breaks a feature;
 --   (d) the service-role-only INTERNAL guards hold despite the
 --       authenticated grant: deletion_storage_step() and
 --       deletion_auth_step() refuse an authenticated caller with
@@ -61,7 +62,7 @@ begin
     where n.nspname = 'public' and p.prosecdef
       and (p.proconfig is null or not exists (
         select 1 from unnest(p.proconfig) c where c like 'search_path=%'));
-  insert into public.test_results values ('securityauditv8', 'every SECURITY DEFINER function sets search_path (post-017)',
+  insert into public.test_results values ('securityauditv8', 'every SECURITY DEFINER function sets search_path (post-019)',
     case when v_list is null then 'PASS' else 'FAIL' end,
     'without search_path: ' || coalesce(v_list, 'none'));
 
@@ -73,6 +74,7 @@ begin
       and p.proname not in ('is_admin', 'is_moderator', 'is_suspended',
         'is_blocked_between', 'can_view_post', 'media_is_visible',
         'is_conversation_participant', 'is_moderator_or_admin',
+        'is_owner_folder',
         'peer_display_name', 'set_test_user', 'set_test_role')
       and not exists (
         select 1 from pg_depend d join pg_extension e on e.oid = d.refobjid
@@ -81,22 +83,25 @@ begin
     from (values ('is_admin'), ('is_moderator'), ('is_suspended'),
       ('is_blocked_between'), ('can_view_post'), ('media_is_visible'),
       ('is_conversation_participant'), ('is_moderator_or_admin'),
+      ('is_owner_folder'),
       ('peer_display_name')) as x(fn)
     where not exists (
       select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and p.proname = x.fn
         and has_function_privilege('anon', p.oid, 'EXECUTE'));
-  insert into public.test_results values ('securityauditv8', 'anon-executable functions are exactly the nine caller-bound functions (post-017)',
+  insert into public.test_results values ('securityauditv8', 'anon-executable functions are exactly the ten caller-bound functions (post-019)',
     case when v_extra is null and v_missing is null then 'PASS' else 'FAIL' end,
     'extra anon-executable: ' || coalesce(v_extra, 'none') || '; missing: ' || coalesce(v_missing, 'none'));
 
-  -- ---------- (c) authenticated-executable SecDef allow-list (33) ----------
-  -- 24 enforced by the V7.0 audit + 9 added by 016/017:
+  -- ---------- (c) authenticated-executable SecDef allow-list (34) ----------
+  -- 24 enforced by the V7.0 audit + 9 added by 016/017 + 1 added by 019:
   --   016: admin_cancel_deletion_request, deletion_auth_step,
   --        deletion_mark_processing, deletion_purge_step,
   --        deletion_retry, deletion_storage_inventory,
   --        deletion_storage_step
   --   017: bump_content_version, published_species_count
+  --   019: is_owner_folder (relocated from the storage schema — hosted
+  --        Supabase denies CREATE inside storage, error 42501)
   select string_agg(p.proname, ', ' order by p.proname) into v_extra
     from pg_proc p join pg_namespace n on n.oid = p.pronamespace
     where n.nspname = 'public' and p.prosecdef
@@ -104,7 +109,7 @@ begin
       and p.proname not in (
         'is_admin', 'is_moderator', 'is_suspended', 'is_blocked_between',
         'can_view_post', 'is_moderator_or_admin', 'media_is_visible',
-        'is_conversation_participant',
+        'is_conversation_participant', 'is_owner_folder',
         'submit_quiz_result', 'submit_sighting', 'award_achievement',
         'start_quiz_session', 'submit_quiz_answer', 'complete_quiz_session',
         'check_rate_limit', 'publish_species_edit',
@@ -121,6 +126,7 @@ begin
     from (values ('is_admin'), ('is_moderator'), ('is_suspended'),
       ('is_blocked_between'), ('can_view_post'), ('is_moderator_or_admin'),
       ('media_is_visible'), ('is_conversation_participant'),
+      ('is_owner_folder'),
       ('submit_quiz_result'), ('submit_sighting'),
       ('award_achievement'), ('start_quiz_session'), ('submit_quiz_answer'),
       ('complete_quiz_session'), ('check_rate_limit'), ('publish_species_edit'),
@@ -137,7 +143,7 @@ begin
       select 1 from pg_proc p join pg_namespace n on n.oid = p.pronamespace
       where n.nspname = 'public' and p.proname = x.fn and p.prosecdef
         and has_function_privilege('authenticated', p.oid, 'EXECUTE'));
-  insert into public.test_results values ('securityauditv8', 'authenticated-executable SecDef functions are exactly the documented 33-function allow-list (post-017)',
+  insert into public.test_results values ('securityauditv8', 'authenticated-executable SecDef functions are exactly the documented 34-function allow-list (post-019)',
     case when v_extra is null and v_missing is null then 'PASS' else 'FAIL' end,
     'extra: ' || coalesce(v_extra, 'none') || '; missing: ' || coalesce(v_missing, 'none'));
 

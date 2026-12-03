@@ -3,7 +3,7 @@
 ## Dataset (verified with node against data.js)
 - Total species: **326**; unique scientific names: 326; unique common names: 326; unique stable IDs/slugs: 326.
 - Venom: rating ≥3 (venomous) **189**; rating 1–2 (mildly venomous) **38**; rating 0 (non-venomous) **99**. Rating >0 total: 227. (V8.0: 6 species re-rated 0 → 1 — see Phase 8.)
-- Families: **18**. Countries: **95**. Continents: Africa 58, Asia 146, Europe 18, North America 67, South America 29, Oceania 59 species (species can span continents).
+- Families: **18**. Countries: **95**. Continents: Africa 62, Asia 144, Europe 26, North America 72, South America 34, Oceania 60 species (species can span continents). (2026-12-03: `continents[]` recomputed from the corrected countries — was Africa 58, Asia 146, Europe 18, North America 67, South America 29, Oceania 59.)
 - Sea snakes: 17 + sea kraits 3 = **20**.
 - Completeness: 0 entries missing length, activity, conservation, or countries. Every entry now has `id`, `slug`, `continents`, `lastReviewed: 2026-12-01`, `verification: "partially verified"` (317) or `"requires expert review"` (9), `verifiedAt` (2026-12-01 or 2026-12-02) and `verifiedBy`.
 
@@ -19,7 +19,7 @@ The dataset is a curated educational summary. `verification: "editorial"` means 
 - Both species keep the honest in-site illustration placeholder. No URL was invented for either.
 
 ## Geography
-- Countries are **broad-range summaries derived from each species' region**, not verified per-country occurrence records. This limitation is stated in the README and in the site.
+- Countries were **audited against each species' Reptile Database distribution text on 2026-12-03** (1,498 / 1,660 listed countries confirmed in the RD text; 233 species changed, +529 / −661 links — see Phase 9 below), replacing the earlier region-derived summaries. They remain broad-range lists, not verified per-country occurrence records: the RD text itself is a range summary, and the audit matched text, not field records. This limitation is stated in the README and in the site.
 - Continents use the UN geoscheme country→continent map. Transcontinental cases (flagged): Russia (Europe per UN, spans Asia), Turkey (Asia per UN, spans Europe), Egypt (Africa per UN, Sinai in Asia), Indonesia (Asia per UN, New Guinea portion is geographically Oceania), Panama (North America per UN), Armenia/Georgia/Kazakhstan (Asia per UN, sometimes classed as Eurasia). Antarctica: 0 species — correct, and all site copy now says "every continent except Antarctica".
 
 ## Phase 6 — Scientific verification + image attribution (2026-12-01, V5.0)
@@ -546,6 +546,7 @@ from the evidence text), while V8.0 counts all listed countries
 directly. The total fell by 14 because 14 unsupported claims were
 removed (below); the matched count rose by 2 because the Leaf-nosed
 Viper's 2 countries are now confirmed under its corrected name.
+(2026-12-03 distribution correction, Phase 9 below: 1,498 / 1,660.)
 
 ### Taxonomy — 15 names with no Reptile Database page: 6 resolved, 9 remain
 
@@ -747,3 +748,173 @@ continents).
   manifest mismatch for 5 species from the local-hosting downloader;
   auth 2× "fetch is not defined" in jsdom because the i18n loader
   calls fetch at page load). All §7 suites pass.
+
+## Phase 9 — Distribution correction (2026-12-03, post-V8.0)
+
+Trigger: the user reported that many snakes were missing from countries
+where they occur — e.g. *Naja naja* (Indian Cobra) occurs in Bangladesh
+but the site did not show it. The cause was the same as the §7 finding:
+the country lists were derived from region names, not checked
+per-country against the Reptile Database distribution text.
+
+Method: every species' `countries` was re-derived from its Reptile
+Database distribution text — 312 species from the stored RD capture in
+`data/verification.json` (2026-12-01, spot-checked live 5/5 exact match),
+14 species fetched live 2026-12-03 (renamed taxa resolved via RD synonym
+search). Parenthetical subnational detail was stripped but country names
+inside parentheses were still captured; directional prefixes (N/S/E/W/
+NE/… and compounds like NE/E, C/S) were resolved to the country;
+historical names mapped (Burma→Myanmar, Zaire→DR Congo, etc.); region
+words (S Asia, W Africa, …) were NOT expanded to countries; "?" marked
+uncertain; subspecies blocks included; marine-feature tokens skipped.
+Corrections file: `~/workspace/snake-mania/distribution-corrections.json`
+(326 entries; file totals 239 changed, 542 additions, 673 removals).
+Applied by `scripts/apply_distribution_corrections.js` (surgical
+text replacement of the `countries` arrays only — data.js is never
+re-serialised; the script asserts slug/scientific match, entry
+`currentCountries` == data.js exactly, every corrected country in the
+95, no empty lists, the 2 low-confidence species untouched, and link
+arithmetic; audit written to
+`~/workspace/snake-mania/distribution-apply-audit.json`).
+
+### Parser errors found in the corrections file — corrected before applying
+
+The corrections file itself contained systematic parser errors, caught by
+a forensic audit of every entry against its own `rdDistributionText`
+before anything was applied. **13 false additions excluded** (country
+NOT in the RD text as a country): 'Taiwan' added to 6 South American
+snakes (false-water-cobra, yellow-anaconda, rainbow-boa, urutu,
+neuwied's-lancehead, tropical-rattlesnake); 'United Kingdom' added to
+carpet-python + woma-python (Australian pythons; no UK/England/Britain
+in their RD text); 'Georgia' added to 5 US snakes
+(eastern-diamondback-rattlesnake, milk-snake, florida-cottonmouth,
+northern-water-snake, banded-water-snake — their RD text says "S/N
+Georgia", the US state, not the country). The 7 Eurasian species gaining
+Georgia genuinely mean the country ("Republic of Georgia" in the RD
+text) and are kept. **12 wrongly-removed countries restored**
+(unambiguously in the RD text as a range country but dropped by the
+parser): yellow-bellied-sea-snake: Philippines; spine-bellied-sea-snake:
+Australia, India, Philippines; olive-sea-snake: Indonesia;
+stokes's-sea-snake: Indonesia, Philippines;
+black-speckled-palm-pit-viper: Panama; western-terrestrial-garter-snake:
+Mexico; south-american-pipe-snake: Peru; dwarf-sand-boa: Kazakhstan;
+belcher's-sea-snake: Philippines.
+
+**Deliberately NOT restored** (documented method choices): "New Guinea"
+(the island, ambiguous between Papua New Guinea and Indonesian Papua)
+is not assigned to Papua New Guinea; "New Mexico" (US state) is not
+Mexico; sea/peninsula names ("Gulf of Thailand", "Malaysian Peninsula",
+"Indonesian sea") are not the countries Thailand / Malaysia / Indonesia;
+"Timor?" (uncertain island, listed under Indonesia) is not Timor-Leste;
+*Heterodon nasicus* / *Thamnophis radix*: the RD text lists no Mexico —
+the removal stands (RD text is the authority for this pass).
+
+### Applied totals (these supersede the corrections file's raw numbers)
+
+- **233 species changed, 93 unchanged; 529 additions, 661 removals;
+  country links 1,792 → 1,660** (1,792 + 529 − 661). 6 species became
+  unchanged after the fixes above (carpet-python, woma-python,
+  eastern-diamondback-rattlesnake, florida-cottonmouth,
+  banded-water-snake — only change was the artifact addition — and
+  western-terrestrial-garter-snake — only change was the Mexico removal,
+  restored).
+- Country counts: **Bangladesh 19 → 33**; India 41 → 58; Australia
+  57 → 56; France 15 → 10; Singapore 47 → 27. All 95 countries still
+  covered; 0 corrected countries outside the 95; 0 empty lists.
+- *Naja naja* corrected: Afghanistan, Bangladesh, Bhutan, India, Nepal,
+  Pakistan, Sri Lanka. *Naja kaouthia* +Bangladesh/Bhutan/China/India;
+  *Bungarus fasciatus* +Bangladesh/Bhutan/China/India/Nepal.
+- The 2 low-confidence species (*Macrovipera schweizeri*,
+  *Eristicophis macmahoni*) have zero changes — left exactly as they are.
+
+### Verification refresh (surgical — the full builder was NOT re-run)
+
+Running `scripts/build_field_verification.js` would have silently
+rewritten the verification record: habitat 155 species
+'partially verified'→'editorial', behaviour 144, activity 120,
+length 86, diet 65, commonName 10 species →'requires expert review',
+scientificName 5 species 'fully verified'→'requires expert review',
+rollup 317/9 → 312/14. That is pre-existing drift between the builder
+and the V7/V8-stored file (the stored descriptive-field states were not
+produced by the current builder; the stored file was also internally
+inconsistent: per-species overallStatus 317/9, but
+`fieldVerification.rollupCounts` 311/15 and `countryMatch` 1,071/1,689).
+The builder output was discarded and the files restored. Instead,
+`scripts/refresh_verification_countries.js` recomputes ONLY
+`fields.countries` and `fields.distribution` per species using the
+builder's exact logic and evidence strings, plus the aggregates, and
+asserts the rollup never changes. Results on the corrected data.js:
+
+- **Country match: 1,498 / 1,660 (90%)**, was 1,073 / 1,792 (60%).
+- `fields.countries`: 243 changed; states now **fully verified 295 /
+  partially verified 16 / unverified 15** (was 129 / 173 / 24).
+- `fields.distribution`: 61 changed; states now **fully 121 / partial
+  191 / unverified 14 / editorial 0** (was 121 / 183 / 8 / 14).
+- **Rollup unchanged for all 326 species: 317 partially verified + 9
+  requires expert review.** The stale header `rollupCounts` 311/15 →
+  317/9 and header `countryMatch` 1,071/1,689 → 1,498/1,660 were fixed
+  at the same time. `scripts/verify_science.js` still passes (see
+  Synchronisation below).
+
+### Continents — NOT changed (open decision)
+
+`continents[]` was deliberately NOT recomputed: the task scope is
+countries only, and the V8.0 §7 precedent refused to rewrite continents
+silently. Recomputing from the corrected countries (UN-geoscheme map in
+`supabase/seed/001_reference.sql`) would change **43 species'**
+`continents[]`. The set mixes clearly-correct changes (e.g. *Vipera
+berus* gaining Asia, *Natrix tessellata* gaining Africa+Asia,
+*Natrix maura* gaining Africa) with introduced-population changes the
+RD text records (e.g. Burmese Python and African Rock Python gaining
+North America via Florida; Brahminy Blind Snake gaining four continents;
+Yellow-bellied Sea Snake gaining Africa + North + South America as a
+pelagic species). Whether to recompute `continents[]` is a follow-up
+decision for the parent — the 43-species list is reproducible with the
+country→continent map in `001_reference.sql`.
+
+**Update (2026-12-03): the recompute was done.** `scripts/recompute_continents.js`
+re-derived every species' `continents[]` from its corrected `countries[]`
+using the same UN-geoscheme map; **43 species changed**, all 326 verified.
+New totals: Africa 62, Asia 144, Europe 26, North America 72, South America 34,
+Oceania 60. The DB has no continents column, so the seed and
+`supabase/seed/003_distribution_fix.sql` are unaffected. The test that pinned
+the old Asia total (`tests/phase1.test.js`, "Region card Asia filters library
+to 146") was updated to 144.
+
+### Synchronisation (2026-12-03)
+
+- data.js: **233 species' `countries` arrays only** — verified by
+  diffing: every changed line is a country string, a `"countries": [`
+  opener, or a `]` closer; no other field touched. `lastReviewed` left
+  at 2026-12-01 (it tracks the dataset-wide review date).
+- `scripts/sync_seed_from_data.js` extended: it now INSERTS missing
+  country links (after the species' last remaining country-link line,
+  falling back to the image line, then the species row) as well as
+  deleting stale ones. Base seed `supabase/seed/002_species.sql`:
+  **661 country-link rows deleted + 529 added**, line count 2,446 →
+  2,314; species 326, images 324, country links **1,660**.
+  `scripts/generate_seed.js` re-run: overlay
+  `scripts/generated_references.sql` byte-identical except the
+  generated timestamp (references 978, image attributions 324, species
+  updates 326 — none depend on countries). `node data/sync_check.js`:
+  **0 mismatches**.
+- **Corrective delta for the hosted DB:**
+  `supabase/seed/003_distribution_fix.sql` (1,205 lines) — 661 DELETEs
+  then 529 INSERTs (`ON CONFLICT DO NOTHING`), standalone and
+  idempotent. It is for databases that already loaded the OLD seed
+  (1,792 links); a fresh install uses the regenerated 002 directly.
+  Verified by simulation: every delete exists in the old seed and not
+  in the new, every insert exists in the new and not in the old;
+  applying it to the old link set yields exactly the new set (1,660);
+  a second application is a no-op. **Run it on the hosted DB only
+  after the in-flight old-data seed load finishes** (the seed chunks
+  on GitHub are old-data snapshots being read by a running browser
+  task; do not push regenerated chunks until that task finishes).
+- Species pages regenerated (SITE_BASE_URL): **326 pages, sitemap 330
+  URLs**; exactly **233 species pages changed** (matching the 233
+  changed species); sitemap.xml and robots.txt unchanged.
+- Tests updated: Bangladesh 19 → 33 (`tests/phase1.test.js`,
+  `tests/phase2.test.js` ×2); seed-count expectations 1,792 → 1,660
+  (`tests/db/migration_test.sh`, `tests/db/README.md`). Full
+  verification numbers for this change are in TEST_REPORT.md
+  (2026-12-03 entry) and the commit message.

@@ -235,7 +235,25 @@
       state.uploading = on;
       progressBox.hidden = !on;
       drop.classList.toggle('upload-disabled', on);
-      removeBtn.disabled = on;
+      // NOTE: Remove stays enabled while uploading on purpose — it is the
+      // escape hatch when an upload hangs (see abortUpload). The drop zone
+      // stays disabled so a second file cannot start mid-upload.
+    }
+    // Abort an in-flight upload RIGHT NOW: mark it cancelled, hide the
+    // progress UI, clear the preview and re-enable the widget. The token is
+    // deliberately NOT bumped here, so when the abandoned upload eventually
+    // settles the cancelled-branch below still runs and deletes the object
+    // if it finished uploading; a newer pick bumps the token first and the
+    // late result is then discarded (an object that slipped through is
+    // covered by the 7-day orphan cleanup, migration 006). Without this,
+    // Cancel only set a flag and waited for the promise — and Remove was
+    // disabled while uploading — so a hung upload left the widget stuck on
+    // "Uploading…" forever with no way out.
+    function abortUpload(message) {
+      state.cancelled = true;
+      setUploading(false);
+      clearPreview();
+      setStatus(message || 'Upload cancelled. The photo was not attached.');
     }
     function clearPreview() {
       if (state.previewUrl) { try { URL.revokeObjectURL(state.previewUrl); } catch (e) {} state.previewUrl = null; }
@@ -276,9 +294,30 @@
       setStatus('');
       progressText.textContent = 'Uploading… (no percentage — the storage client reports no progress)';
       var res;
+      // The storage client can hang forever (e.g. its library never loads,
+      // or the network stalls mid-upload) — without a timeout the widget
+      // would sit on "Uploading…" indefinitely with the composer blocked.
+      // Race the upload against a timeout (60s; window.SnakeMeniaUploadTimeoutMs
+      // overrides it for tests). On timeout the in-flight upload is
+      // invalidated (token bump) so a late result is discarded instead of
+      // silently attaching a photo the user was told had failed.
+      var timeoutMs = (typeof window !== 'undefined' && typeof window.SnakeMeniaUploadTimeoutMs === 'number' && window.SnakeMeniaUploadTimeoutMs > 0)
+        ? window.SnakeMeniaUploadTimeoutMs : 60000;
       try {
-        res = await uploadFn(file);
+        res = await Promise.race([
+          uploadFn(file),
+          new Promise(function (_, reject) {
+            setTimeout(function () { reject(new Error('UPLOAD_TIMEOUT')); }, timeoutMs);
+          })
+        ]);
       } catch (e) {
+        if (e && e.message === 'UPLOAD_TIMEOUT') {
+          state.uploadToken++;
+          setUploading(false);
+          clearPreview();
+          setStatus('Upload timed out — the photo was not attached. Please try again.', true);
+          return;
+        }
         res = { configured: true, error: (e && e.message) || 'Upload failed.' };
       }
       if (token !== state.uploadToken) return; // superseded by a reset / newer pick
@@ -320,15 +359,26 @@
       fileInput.value = '';
     });
     removeBtn.addEventListener('click', async function () {
-      if (state.uploading) return;
+      // Remove works while an upload is in flight too: it aborts the upload
+      // and clears the preview instead of being disabled (the old code
+      // disabled it, so a hung upload could not be removed at all).
+      if (state.uploading) { abortUpload('Photo removed.'); return; }
       if (state.path) await deleteUploadedObject();
       resetWidget();
       setStatus('Photo removed.');
     });
     cancelBtn.addEventListener('click', function () {
       if (!state.uploading) return;
-      state.cancelled = true;
-      progressText.textContent = 'Cancelling… (the upload cannot be interrupted mid-flight; its result will be discarded and the file deleted if it completed)';
+      // Cancel takes effect immediately (the old code only set a flag and
+      // waited for the upload promise, so a hung upload ignored Cancel).
+      abortUpload('Upload cancelled. The photo was not attached.');
+    });
+    // A back/forward-cache restore resurrects the widget DOM exactly as it
+    // was — including a stuck "Uploading…" state whose network request may
+    // never resume. Reset an in-flight upload on restore so the composer
+    // can never come back stuck.
+    window.addEventListener('pageshow', function (e) {
+      if (e.persisted && state.uploading) abortUpload('Upload interrupted — the photo was not attached. Please try again.');
     });
 
     return {
@@ -370,9 +420,16 @@
     // No client-side visibility filter: RLS enforces who sees what
     // (public / followers-only / private, migration 013). Filtering here
     // would only hide posts the server already allows.
+    // The profiles embeds are qualified with the explicit FK constraint
+    // name (profiles!posts_user_id_fkey(...)) because PostgREST rejects a
+    // bare profiles(...) embed when more than one relationship exists
+    // between the tables ("Could not embed because more than one
+    // relationship was found for 'posts' and 'profiles'") — the live
+    // database carries an extra posts→profiles FK that the bare embed
+    // cannot disambiguate. Never drop the !<fkey> qualifier.
     async listPosts(limit, offset) {
       const res = await this.sb.from('posts')
-        .select('id,user_id,content,image_url,visibility,created_at,profiles(display_name,username,is_verified_contributor)')
+        .select('id,user_id,content,image_url,visibility,created_at,profiles!posts_user_id_fkey(display_name,username,is_verified_contributor)')
         .order('created_at', { ascending: false })
         .range(offset || 0, (offset || 0) + (limit || 30) - 1);
       if (res.error) throw res.error;
@@ -380,7 +437,7 @@
     },
     async getPost(id) {
       const res = await this.sb.from('posts')
-        .select('id,user_id,content,image_url,visibility,created_at,profiles(display_name,username,is_verified_contributor)')
+        .select('id,user_id,content,image_url,visibility,created_at,profiles!posts_user_id_fkey(display_name,username,is_verified_contributor)')
         .eq('id', id).maybeSingle();
       if (res.error) throw res.error;
       return res.data || null;
@@ -417,7 +474,7 @@
     // migration 013) -----
     async listComments(postId) {
       const res = await this.sb.from('comments')
-        .select('id,user_id,content,parent_comment_id,created_at,profiles(display_name,username,is_verified_contributor)')
+        .select('id,user_id,content,parent_comment_id,created_at,profiles!comments_user_id_fkey(display_name,username,is_verified_contributor)')
         .eq('post_id', postId).order('created_at', { ascending: true });
       if (res.error) throw res.error;
       return res.data || [];
@@ -550,7 +607,7 @@
     async listSavedPosts() {
       const ids = await this.listSavedIds();
       if (!ids.length) return [];
-      const res = await this.sb.from('posts').select('id,user_id,content,image_url,created_at,profiles(display_name,username)').in('id', ids).order('created_at', { ascending: false });
+      const res = await this.sb.from('posts').select('id,user_id,content,image_url,created_at,profiles!posts_user_id_fkey(display_name,username)').in('id', ids).order('created_at', { ascending: false });
       if (res.error) throw res.error;
       return res.data || [];
     },

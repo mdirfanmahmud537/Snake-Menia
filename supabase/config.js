@@ -8,8 +8,16 @@
 // encyclopedia, local favourites) and all account features stay disabled —
 // nothing is faked. auth.js checks isConfigured() before doing anything.
 window.SNAKE_MENIA_CONFIG = {
-  supabaseUrl: '',      // e.g. 'https://xyzcompany.supabase.co'
-  supabaseAnonKey: '',  // the public anon key (safe for the frontend; RLS enforces security)
+  supabaseUrl: 'https://wmoublutvtsfwfudvejl.supabase.co',
+  supabaseAnonKey: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Indtb3VibHV0dnRzZndmdWR2ZWpsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTYyNjkwMzcsImV4cCI6MjExMTg0NTAzN30.CWswypQMHdbMBgzbPHay0rzz9JO_Mr8lE8PpUnzG5Xk',
+  // Google sign-in is ON. The Google provider was enabled in the
+  // Supabase dashboard (Authentication -> Providers -> Google) on
+  // 2026-12-03 with the Google Cloud OAuth client "Snake Menia web"
+  // (project "snake-menia"). The "Continue with Google" button now
+  // shows on every page. The OAuth consent screen is in Testing mode,
+  // so only the test user (mdirfanmahmud537@gmail.com) can sign in
+  // with Google until the app is published.
+  googleSignInEnabled: true,
   // All auth redirects (Google sign-in, email verification, password recovery)
   // derive from this origin — never hardcode localhost or a GitHub Pages URL.
   // In the Supabase dashboard, add this same origin to

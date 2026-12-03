@@ -445,7 +445,29 @@
       const signOutBtn = $('signOutBtn');
       signOutBtn.hidden = false;
       signOutBtn.addEventListener('click', async function () {
-        await Auth.signOut();
+        // Sign-out must actually end the session. The old handler awaited
+        // Auth.signOut() and reloaded with no error handling and no check,
+        // so a failed sign-out left the user signed in silently (the home
+        // header still showed them afterwards). Mirror the home page's
+        // pattern (script.js): sign out, VERIFY the session is gone, retry
+        // once, and only reload when the session is confirmed gone.
+        signOutBtn.disabled = true;
+        async function sessionStillExists() {
+          try {
+            var s = await Auth.getSession();
+            return !!(s && s.session);
+          } catch (e) { return false; } // cannot verify: the reload re-checks
+        }
+        try { await Auth.signOut(); } catch (e) { /* verify below */ }
+        if (await sessionStillExists()) {
+          try { await Auth.signOut(); } catch (e2) { /* verify below */ }
+        }
+        syncUserId = null;
+        signOutBtn.disabled = false;
+        if (await sessionStillExists()) {
+          toast('Sign-out did not complete — please try again.');
+          return;
+        }
         window.location.reload();
       });
       // Load the server profile (read-only display; local edits still apply locally)
@@ -474,6 +496,14 @@
 
   // ---------- init ----------
   function init() {
+    // State for this page's session. Declared at the TOP of init(): the
+    // deletion-status check below (line ~687) reads currentAccount, and a
+    // `let` declared later in the same function would throw a temporal-dead-
+    // zone ReferenceError on every configured load (the unconfigured path
+    // short-circuits on isConfigured() before touching it, which is why
+    // this stayed hidden until config.js went live).
+    let currentAccount = null;
+    let authUnsub = null;
     const menuBtn = $('menuToggle');
     if (menuBtn) menuBtn.addEventListener('click', function () {
       const nav = $('mainNav'); const open = nav.classList.toggle('open');
@@ -727,8 +757,7 @@
       setTimeout(function () { URL.revokeObjectURL(a.href); }, 5000);
     });
 
-    let currentAccount = null;
-    let authUnsub = null;
+    // (currentAccount / authUnsub are declared at the top of init().)
 
     // ---------- avatar upload + full data export (V6.0 Phase B) ----------
     // Avatar: a real file upload to the public avatars bucket (EXIF

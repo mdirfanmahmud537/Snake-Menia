@@ -5,7 +5,11 @@
 // Requires: playwright 1.65.1 + @axe-core/playwright (devDependencies) and a
 // Chromium build (npx playwright install chromium). No live Supabase
 // credentials are needed: auth/dashboard/community/admin are verified in
-// their honest UNCONFIGURED states. Serves the project root (or DIST_DIR)
+// their CONFIGURED states (config.js is live since 2026-12-03), and the
+// community upload flow runs against a MOCKED Supabase client installed
+// via addInitScript in its own context (the sandbox browser cannot load
+// the supabase-js CDN) — no live upload happens and none is claimed.
+// Serves the project root (or DIST_DIR)
 // over local HTTP (localhost is a secure context, so the service worker
 // registers). The local server also applies the _headers file (CSP etc.) so
 // pages without a <meta> CSP are still tested under the production policy.
@@ -216,18 +220,116 @@ async function run() {
     const mapPresent = await page.locator('#map').count() > 0;
     check('atlas: #map element present', mapPresent);
 
-    // ---------- 7. Auth dialog, unconfigured ----------
+    // ---------- 6b. Lazy below-fold sections build on scroll ----------
+    // Regions / collections / habitats / taxonomy tree / taxonomy / daily /
+    // spotlight are NOT built at load (homepage perf); each builds the
+    // first time it nears the viewport. Fresh load first: nothing below
+    // the fold may be built yet. Then scroll through and assert each
+    // section builds with its full content, and that a built section
+    // still filters the library (region card click).
+    {
+      await gotoStable('/');
+      const lazyEmpty = await page.evaluate(() => ({
+        regions: document.getElementById('regionGrid').children.length,
+        collections: document.getElementById('collectionGrid').children.length,
+        habitats: document.getElementById('habitatGrid').children.length,
+        tree: document.getElementById('treeRoot').children.length,
+        taxonomy: document.getElementById('taxonomyGrid').children.length,
+        genus: document.getElementById('genusList').children.length,
+        dailyLoading: /Picking today's snake/.test(document.getElementById('dailyCard').textContent),
+        spotlightLoading: /will appear here/.test(document.getElementById('spotlightCard').textContent),
+      }));
+      check('lazy: below-fold sections NOT built at load',
+        lazyEmpty.regions === 0 && lazyEmpty.collections === 0 && lazyEmpty.habitats === 0 &&
+        lazyEmpty.tree === 0 && lazyEmpty.taxonomy === 0 && lazyEmpty.genus === 0 &&
+        lazyEmpty.dailyLoading && lazyEmpty.spotlightLoading, JSON.stringify(lazyEmpty));
+      await page.locator('#regions').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelectorAll('.region-card').length === 7, null, { timeout: 10000 });
+      check('lazy: regions build on scroll (7 cards)', (await page.locator('.region-card').count()) === 7);
+      await page.locator('#collections').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelectorAll('.collection-card').length === 14, null, { timeout: 10000 });
+      check('lazy: collections build on scroll (14 cards)', (await page.locator('.collection-card').count()) === 14);
+      await page.locator('#habitats').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelectorAll('.habitat-card').length === 8, null, { timeout: 10000 });
+      check('lazy: habitats build on scroll (8 cards)', (await page.locator('.habitat-card').count()) === 8);
+      await page.locator('#taxonomy-tree').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelectorAll('.tree-family').length === 18, null, { timeout: 10000 });
+      check('lazy: taxonomy tree builds on scroll (18 families)', (await page.locator('.tree-family').count()) === 18);
+      await page.locator('#taxonomy').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelectorAll('.taxonomy-card').length === 18, null, { timeout: 10000 });
+      check('lazy: taxonomy explorer builds on scroll (18 families, 24 genera)', (await page.locator('.taxonomy-card').count()) === 18 && (await page.locator('.genus-item').count()) === 24);
+      await page.locator('#daily').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => !!document.querySelector('#dailyCard h2'), null, { timeout: 10000 });
+      check('lazy: snake of the day builds on scroll', !!(await page.locator('#dailyCard h2').count()));
+      await page.locator('#spotlight').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => !!document.querySelector('#spotlightCard h3'), null, { timeout: 10000 });
+      check('lazy: spotlight builds on scroll', !!(await page.locator('#spotlightCard h3').count()));
+      // A lazily built section still works: region card filters the library.
+      await page.locator('#regions').scrollIntoViewIfNeeded();
+      await page.locator('.region-card', { hasText: 'Asia' }).first().click();
+      await page.waitForTimeout(600);
+      const asiaCount = await page.locator('#count').textContent().catch(() => '');
+      check('lazy: region card click filters library to Asia', /of \d+ matching/.test(asiaCount || '') && !/of 326 matching/.test(asiaCount || ''), asiaCount);
+    }
+
+    // ---------- 7. Auth dialog, configured ----------
+    // config.js is live now (2026-12-03), so the dialog shows the real
+    // sign-in form. The old "not connected" state only appears when the
+    // site is unconfigured (covered by the jsdom auth suite).
     const signInBtn = page.locator('#authSigninBtn').first();
     if (await signInBtn.count()) {
       await signInBtn.click();
       await page.waitForTimeout(600);
       const dialogOpen = await page.locator('#authDialog[open]').isVisible().catch(() => false);
       const unconfVisible = await page.locator('#authUnconfigured').isVisible().catch(() => false);
+      const formsVisible = await page.locator('#authForms').isVisible().catch(() => false);
       check('auth: dialog opens', dialogOpen, dialogOpen ? '' : 'Sign-in button is dead: initAuth() throws on missing #closeAuth because script.js (line 192) runs before the auth dialog markup (line 193) is parsed — see PERFORMANCE_REPORT.md / parent report');
-      check('auth: dialog shows honest unconfigured state', unconfVisible);
+      check('auth: dialog shows the configured sign-in form (not the unconnected state)', formsVisible && !unconfVisible);
+      check('auth: sign-in form has email + password fields',
+        await page.locator('#authSigninEmail').isVisible().catch(() => false) &&
+        await page.locator('#authSigninPassword').isVisible().catch(() => false));
+      // Regression: all three auth forms rendered at once because
+      // .auth-form{display:grid} overrode the [hidden] attribute (no
+      // [hidden] rule existed). The global [hidden]{display:none!important}
+      // in style.css must make only the active tab's form visible.
+      const authFormVisible = async (id) => page.locator('#' + id).isVisible().catch(() => false);
+      check('auth: dialog shows ONLY the Sign in form by default',
+        await authFormVisible('authSigninForm') && !await authFormVisible('authSignupForm') && !await authFormVisible('authForgotForm'));
+      await page.locator('#authDialog [data-auth-tab="signup"]').click();
+      await page.waitForTimeout(300);
+      check('auth: Create account tab shows ONLY the signup form',
+        !await authFormVisible('authSigninForm') && await authFormVisible('authSignupForm') && !await authFormVisible('authForgotForm'));
+      await page.locator('#authDialog [data-auth-tab="forgot"]').click();
+      await page.waitForTimeout(300);
+      check('auth: Forgot password tab shows ONLY the forgot form',
+        !await authFormVisible('authSigninForm') && !await authFormVisible('authSignupForm') && await authFormVisible('authForgotForm'));
+      await page.locator('#authDialog [data-auth-tab="signin"]').click();
+      await page.waitForTimeout(300);
+      check('auth: Sign in tab restores ONLY the sign-in form',
+        await authFormVisible('authSigninForm') && !await authFormVisible('authSignupForm') && !await authFormVisible('authForgotForm'));
       await page.keyboard.press('Escape');
     } else {
       check('auth: sign-in button exists', false, 'no #authSigninBtn found');
+    }
+
+    // ---------- 7b. Auth page tabs (same [hidden] regression as §7) ----------
+    {
+      await gotoStable('/auth.html');
+      const authPageVisible = async (id) => page.locator('#' + id).isVisible().catch(() => false);
+      check('auth page: shows ONLY the Sign in form by default',
+        await authPageVisible('authSigninForm') && !await authPageVisible('authSignupForm') && !await authPageVisible('authForgotForm'));
+      await page.locator('[data-auth-tab="signup"]').first().click();
+      await page.waitForTimeout(300);
+      check('auth page: Create account tab shows ONLY the signup form',
+        !await authPageVisible('authSigninForm') && await authPageVisible('authSignupForm') && !await authPageVisible('authForgotForm'));
+      await page.locator('[data-auth-tab="forgot"]').first().click();
+      await page.waitForTimeout(300);
+      check('auth page: Forgot password tab shows ONLY the forgot form',
+        !await authPageVisible('authSigninForm') && !await authPageVisible('authSignupForm') && await authPageVisible('authForgotForm'));
+      await page.locator('[data-auth-tab="signin"]').first().click();
+      await page.waitForTimeout(300);
+      check('auth page: Sign in tab restores ONLY the sign-in form',
+        await authPageVisible('authSigninForm') && !await authPageVisible('authSignupForm') && !await authPageVisible('authForgotForm'));
     }
 
     // ---------- 8. Dashboard / community / admin honest states ----------
@@ -584,45 +686,421 @@ async function run() {
     const cspHits = await page.evaluate(() => window.__cspHits || []);
     check('csp: blob: image loads under the page CSP (no violation)', blobOk.loaded && blobOk.naturalWidth === 1 && blobOk.isBlob && cspHits.length === 0,
       JSON.stringify(blobOk) + ' violations=' + cspHits.join(';'));
-    // (c) Community upload widget in the honest UNCONFIGURED state: picking
-    // a file must show the "needs a connected account" message, not crash
-    // and not create a preview. The full select → preview → upload →
-    // cancel → removal flow needs a live Supabase project and is NOT
-    // verified here (blocked on credentials — see final report).
+    // (c) Community upload widget, CONFIGURED, against a MOCKED Supabase
+    // client. The sandbox browser cannot load the supabase-js CDN (it fails
+    // there), so the full select → preview → upload → remove flow is
+    // verified with a test double installed before any page script runs
+    // (addInitScript) and the real CDN URL routed away, so the mock can
+    // never be replaced by the live library. No live upload happens and
+    // none is claimed: the mock records every upload call for assertion.
+    // The unconfigured "needs a connected account" path is covered by the
+    // jsdom auth + community suites; this flow covers the configured widget
+    // code (preview, quota check, EXIF strip via the real canvas, uuid
+    // path, signed URL, remove/cleanup) end to end.
     {
       // Per-process filename: several agents run this suite concurrently and
       // the shared /tmp path used to be deleted by another run (line 622
       // cleanup) between this run's write and setInputFiles.
       const imgPath = path.join(os.tmpdir(), 'snake-menia-e2e-test-' + process.pid + '.png');
       fs.writeFileSync(imgPath, PNG_1X1);
-      await gotoStable('/community.html');
-      await page.waitForTimeout(1500);
-      const widget = page.locator('.upload-widget input[type="file"]').first();
+      const upCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const upErrors = [];
+      upCtx.on('pageerror', (e) => upErrors.push(String(e)));
+      // Never let the real CDN library load in this context: the mock below
+      // must be the only `window.supabase` the page ever sees.
+      await upCtx.route('**/*', (route) => {
+        const u = route.request().url();
+        if (/cdn\.jsdelivr\.net/.test(u)) return route.abort();
+        return route.continue();
+      });
+      await upCtx.addInitScript(() => {
+        window.__e2eMockUploads = [];
+        const user = { id: 'e2e-test-user', email: 'e2e@test.invalid' };
+        const qb = () => ({
+          select() { return this; }, eq() { return this; }, neq() { return this; },
+          in() { return this; }, gte() { return this; }, lte() { return this; },
+          order() { return this; }, limit() { return this; }, range() { return this; },
+          insert() { return this; }, update() { return this; }, delete() { return this; },
+          upsert() { return this; },
+          single: async () => ({ data: null, error: null }),
+          maybeSingle: async () => ({ data: null, error: null }),
+          then(resolve) { return Promise.resolve({ data: [], error: null }).then(resolve); },
+        });
+        window.supabase = {
+          createClient() {
+            return {
+              auth: {
+                getSession: async () => ({ data: { session: { user, access_token: 'mock-token' } }, error: null }),
+                getUser: async () => ({ data: { user }, error: null }),
+                signUp: async () => ({ data: {}, error: null }),
+                signInWithPassword: async () => ({ data: {}, error: null }),
+                signInWithOAuth: async () => ({ data: {}, error: null }),
+                signOut: async () => ({ error: null }),
+                resetPasswordForEmail: async () => ({ data: {}, error: null }),
+                updateUser: async () => ({ data: {}, error: null }),
+                onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+              },
+              from: () => qb(),
+              storage: {
+                from: (bucket) => ({
+                  upload: async (p, file) => { window.__e2eMockUploads.push({ bucket, path: p, size: file.size, type: file.type }); return { error: null }; },
+                  createSignedUrl: async (p) => ({ data: { signedUrl: 'https://mock.invalid/signed/' + bucket + '/' + p }, error: null }),
+                  getPublicUrl: (p) => ({ data: { publicUrl: 'https://mock.invalid/public/' + bucket + '/' + p } }),
+                  remove: async () => ({ error: null }),
+                }),
+              },
+              channel: () => ({ on: () => ({ subscribe: () => ({}) }) }),
+              removeChannel: () => {},
+              rpc: async () => ({ data: null, error: null }),
+              functions: { invoke: async () => ({ data: { ok: true }, error: null }) },
+            };
+          },
+        };
+      });
+      const upPage = await upCtx.newPage();
+      await upPage.goto(base + '/community.html', { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await upPage.waitForTimeout(1500);
+      const widget = upPage.locator('.upload-widget input[type="file"]').first();
       const widgetExists = (await widget.count()) > 0;
       check('upload: community composer has a file input (upload widget rendered)', widgetExists);
       if (widgetExists) {
-        const errsBefore = consoleErrors.length;
         await widget.setInputFiles(imgPath);
-        await page.waitForTimeout(800);
-        const state = await page.evaluate(() => {
+        // Wait for the mocked upload to finish (progress text flips to Uploaded.).
+        await upPage.waitForFunction(() => {
+          const t = document.querySelector('.upload-widget .upload-status');
+          return t && t.textContent === 'Uploaded.';
+        }, null, { timeout: 15000 }).catch(() => {});
+        const state = await upPage.evaluate(() => {
           const w = document.querySelector('.upload-widget');
           const preview = w ? w.querySelector('.upload-preview') : null;
           const img = preview ? preview.querySelector('img') : null;
           const status = w ? w.querySelector('.upload-status-text') : null;
+          const progress = w ? w.querySelector('.upload-status') : null;
           const removeBtn = preview ? preview.querySelector('button') : null;
           return {
             previewHidden: preview ? preview.hidden : null,
             previewSrc: img ? (img.getAttribute('src') || '') : null,
             statusText: status ? status.textContent : '',
+            statusIsError: status ? status.classList.contains('upload-error') : null,
+            progressText: progress ? progress.textContent : '',
             removeExists: !!removeBtn,
+            uploads: window.__e2eMockUploads || [],
           };
         });
-        check('upload: unconfigured file pick shows the honest "needs a connected account" message', /connected account|connect Supabase/i.test(state.statusText || ''), state.statusText);
-        check('upload: unconfigured pick creates no blob preview', state.previewHidden === true && !state.previewSrc, 'src=' + state.previewSrc);
+        check('upload (mocked client): file pick creates a blob preview', state.previewHidden === false && (state.previewSrc || '').startsWith('blob:'), 'src=' + (state.previewSrc || '').slice(0, 40));
+        check('upload (mocked client): upload reaches the post-images bucket with a user-scoped uuid path (never the user filename)',
+          state.uploads.length === 1 && state.uploads[0].bucket === 'post-images' &&
+          /^e2e-test-user\/post-[0-9a-f-]+\.png$/.test(state.uploads[0].path) &&
+          !state.uploads[0].path.includes('snake-menia-e2e-test'),
+          JSON.stringify(state.uploads));
+        check('upload (mocked client): upload completes with no error status', state.progressText === 'Uploaded.' && state.statusIsError === false, 'progress=' + state.progressText + ' status=' + state.statusText);
         check('upload: remove-photo button exists in the widget', state.removeExists);
-        check('upload: file pick causes no JS exception', consoleErrors.length === errsBefore, consoleErrors.slice(errsBefore, errsBefore + 2).join(' | '));
+        if (state.removeExists) {
+          await upPage.locator('.upload-widget .upload-preview button').first().click();
+          await upPage.waitForTimeout(400);
+          const after = await upPage.evaluate(() => {
+            const w = document.querySelector('.upload-widget');
+            const preview = w ? w.querySelector('.upload-preview') : null;
+            const status = w ? w.querySelector('.upload-status-text') : null;
+            return { previewHidden: preview ? preview.hidden : null, statusText: status ? status.textContent : '' };
+          });
+          check('upload (mocked client): remove-photo resets the widget', after.previewHidden === true && /Photo removed/.test(after.statusText), JSON.stringify(after));
+        }
+        check('upload (mocked client): file pick + upload cause no JS exception', upErrors.length === 0, upErrors.slice(0, 2).join(' | '));
       }
+      await upCtx.close();
       try { fs.unlinkSync(imgPath); } catch (e) { /* ignore */ }
+    }
+
+    // (d) Community feed with the QUALIFIED profiles embed (bug fix:
+    // PostgREST rejected the bare profiles(...) embed on the live DB —
+    // "more than one relationship was found for 'posts' and 'profiles'").
+    // The mock returns one post whose author comes from the embedded
+    // profiles object; the feed must render the author and the post, with
+    // no "Could not load posts" error.
+    {
+      const feedCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const feedErrors = [];
+      feedCtx.on('pageerror', (e) => feedErrors.push(String(e)));
+      await feedCtx.route('**/*', (route) => {
+        const u = route.request().url();
+        if (/cdn\.jsdelivr\.net/.test(u)) return route.abort();
+        return route.continue();
+      });
+      await feedCtx.addInitScript(() => {
+        const user = { id: 'e2e-test-user', email: 'e2e@test.invalid' };
+        const qbFor = (table) => {
+          const q = {
+            select() { return q; }, eq() { return q; }, neq() { return q; },
+            in() { return q; }, gte() { return q; }, lte() { return q; },
+            order() { return q; }, limit() { return q; }, range() { return q; },
+            insert() { return q; }, update() { return q; }, delete() { return q; },
+            upsert() { return q; },
+            single: async () => ({ data: null, error: null }),
+            maybeSingle: async () => ({ data: null, error: null }),
+            then(resolve) {
+              if (table === 'posts') return Promise.resolve({ data: [{ id: 'post-1', user_id: user.id, content: 'Hello snakes', image_url: null, visibility: 'public', created_at: new Date().toISOString(), profiles: { display_name: 'Irfan', username: 'irfan', is_verified_contributor: false } }], error: null }).then(resolve);
+              return Promise.resolve({ data: [], error: null }).then(resolve);
+            },
+          };
+          return q;
+        };
+        window.supabase = {
+          createClient() {
+            return {
+              auth: {
+                getSession: async () => ({ data: { session: { user, access_token: 'mock-token' } }, error: null }),
+                getUser: async () => ({ data: { user }, error: null }),
+                signUp: async () => ({ data: {}, error: null }),
+                signInWithPassword: async () => ({ data: {}, error: null }),
+                signInWithOAuth: async () => ({ data: {}, error: null }),
+                signOut: async () => ({ error: null }),
+                resetPasswordForEmail: async () => ({ data: {}, error: null }),
+                updateUser: async () => ({ data: {}, error: null }),
+                onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+              },
+              from: (table) => qbFor(table),
+              storage: {
+                from: (bucket) => ({
+                  upload: async () => ({ error: null }),
+                  createSignedUrl: async (p) => ({ data: { signedUrl: 'https://mock.invalid/signed/' + bucket + '/' + p }, error: null }),
+                  getPublicUrl: (p) => ({ data: { publicUrl: 'https://mock.invalid/public/' + bucket + '/' + p } }),
+                  remove: async () => ({ error: null }),
+                }),
+              },
+              channel: () => ({ on: () => ({ subscribe: () => ({}) }) }),
+              removeChannel: () => {},
+              rpc: async () => ({ data: null, error: null }),
+              functions: { invoke: async () => ({ data: { ok: true }, error: null }) },
+            };
+          },
+        };
+      });
+      const feedPage = await feedCtx.newPage();
+      await feedPage.goto(base + '/community.html', { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await feedPage.waitForFunction(() => {
+        const list = document.getElementById('feedList');
+        return list && (list.textContent.includes('Hello snakes') || document.getElementById('feedEmpty').textContent.includes('Could not load'));
+      }, null, { timeout: 15000 }).catch(() => {});
+      const feedState = await feedPage.evaluate(() => {
+        const list = document.getElementById('feedList');
+        const empty = document.getElementById('feedEmpty');
+        return {
+          text: list ? list.textContent : '',
+          emptyText: empty ? empty.textContent : '',
+          emptyHidden: empty ? empty.hidden : null,
+        };
+      });
+      check('community feed (qualified embed): post renders with its author', feedState.text.includes('Hello snakes') && feedState.text.includes('Irfan'), feedState.text.slice(0, 160));
+      check('community feed (qualified embed): no "Could not load posts" error', !/Could not load posts/.test(feedState.emptyText + feedState.text), feedState.emptyText.slice(0, 120));
+      check('community feed (qualified embed): no JS exception', feedErrors.length === 0, feedErrors.slice(0, 2).join(' | '));
+      await feedCtx.close();
+    }
+
+    // (e) Upload widget with a HUNG upload (storage call never settles):
+    // Remove and Cancel must clear the preview immediately (before, Cancel
+    // only set a flag and Remove was disabled while uploading, so a hung
+    // upload stuck the widget on "Uploading…" forever), and the upload
+    // timeout must recover the widget on its own.
+    {
+      const imgPath2 = path.join(os.tmpdir(), 'snake-menia-e2e-test-hang-' + process.pid + '.png');
+      fs.writeFileSync(imgPath2, PNG_1X1);
+      const hangCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const hangErrors = [];
+      hangCtx.on('pageerror', (e) => hangErrors.push(String(e)));
+      await hangCtx.route('**/*', (route) => {
+        const u = route.request().url();
+        if (/cdn\.jsdelivr\.net/.test(u)) return route.abort();
+        return route.continue();
+      });
+      await hangCtx.addInitScript(() => {
+        window.__e2eMockUploads = [];
+        window.SnakeMeniaUploadTimeoutMs = 1500; // short timeout for the test
+        const user = { id: 'e2e-test-user', email: 'e2e@test.invalid' };
+        const qb = () => ({
+          select() { return this; }, eq() { return this; }, neq() { return this; },
+          in() { return this; }, gte() { return this; }, lte() { return this; },
+          order() { return this; }, limit() { return this; }, range() { return this; },
+          insert() { return this; }, update() { return this; }, delete() { return this; },
+          upsert() { return this; },
+          single: async () => ({ data: null, error: null }),
+          maybeSingle: async () => ({ data: null, error: null }),
+          then(resolve) { return Promise.resolve({ data: [], error: null }).then(resolve); },
+        });
+        window.supabase = {
+          createClient() {
+            return {
+              auth: {
+                getSession: async () => ({ data: { session: { user, access_token: 'mock-token' } }, error: null }),
+                getUser: async () => ({ data: { user }, error: null }),
+                signUp: async () => ({ data: {}, error: null }),
+                signInWithPassword: async () => ({ data: {}, error: null }),
+                signInWithOAuth: async () => ({ data: {}, error: null }),
+                signOut: async () => ({ error: null }),
+                resetPasswordForEmail: async () => ({ data: {}, error: null }),
+                updateUser: async () => ({ data: {}, error: null }),
+                onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+              },
+              from: () => qb(),
+              storage: {
+                from: (bucket) => ({
+                  // Never settles: simulates a hung storage upload.
+                  upload: () => new Promise(() => {}),
+                  createSignedUrl: async (p) => ({ data: { signedUrl: 'https://mock.invalid/signed/' + bucket + '/' + p }, error: null }),
+                  getPublicUrl: (p) => ({ data: { publicUrl: 'https://mock.invalid/public/' + bucket + '/' + p } }),
+                  remove: async () => ({ error: null }),
+                }),
+              },
+              channel: () => ({ on: () => ({ subscribe: () => ({}) }) }),
+              removeChannel: () => {},
+              rpc: async () => ({ data: null, error: null }),
+              functions: { invoke: async () => ({ data: { ok: true }, error: null }) },
+            };
+          },
+        };
+      });
+      const hangPage = await hangCtx.newPage();
+      await hangPage.goto(base + '/community.html', { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await hangPage.waitForTimeout(1500);
+      const hangWidget = hangPage.locator('#composerForm .upload-widget input[type="file"]');
+      const hangWidgetState = () => hangPage.evaluate(() => {
+        const w = document.querySelector('#composerForm .upload-widget');
+        const preview = w ? w.querySelector('.upload-preview') : null;
+        const progress = w ? w.querySelector('.upload-progress') : null;
+        const status = w ? w.querySelector('.upload-status-text') : null;
+        const drop = w ? w.querySelector('.upload-drop') : null;
+        return {
+          previewHidden: preview ? preview.hidden : null,
+          progressHidden: progress ? progress.hidden : null,
+          statusText: status ? status.textContent : '',
+          dropDisabled: drop ? drop.classList.contains('upload-disabled') : null,
+        };
+      });
+      // Pick a file: preview + Uploading… appear (upload never settles).
+      await hangWidget.setInputFiles(imgPath2);
+      await hangPage.waitForFunction(() => {
+        const t = document.querySelector('#composerForm .upload-widget .upload-status');
+        return t && /Uploading/.test(t.textContent);
+      }, null, { timeout: 10000 }).catch(() => {});
+      const hung1 = await hangWidgetState();
+      check('upload (hung): file pick shows preview + Uploading…', hung1.previewHidden === false && hung1.progressHidden === false, JSON.stringify(hung1));
+      // Remove DURING the hung upload clears the preview immediately.
+      await hangPage.locator('#composerForm .upload-widget .upload-preview button', { hasText: 'Remove photo' }).click();
+      await hangPage.waitForTimeout(400);
+      const hung2 = await hangWidgetState();
+      check('upload (hung): Remove photo during upload clears the preview', hung2.previewHidden === true && hung2.progressHidden === true && hung2.dropDisabled === false && /Photo removed/.test(hung2.statusText), JSON.stringify(hung2));
+      // Pick again, then Cancel: preview gone immediately, widget usable.
+      await hangWidget.setInputFiles(imgPath2);
+      await hangPage.waitForFunction(() => {
+        const t = document.querySelector('#composerForm .upload-widget .upload-status');
+        return t && /Uploading/.test(t.textContent);
+      }, null, { timeout: 10000 }).catch(() => {});
+      await hangPage.locator('#composerForm .upload-widget .upload-progress button', { hasText: 'Cancel upload' }).click();
+      await hangPage.waitForTimeout(400);
+      const hung3 = await hangWidgetState();
+      check('upload (hung): Cancel upload clears the preview immediately', hung3.previewHidden === true && hung3.progressHidden === true && hung3.dropDisabled === false && /cancelled/i.test(hung3.statusText), JSON.stringify(hung3));
+      // Pick again and do nothing: the 1.5s timeout recovers the widget.
+      await hangWidget.setInputFiles(imgPath2);
+      await hangPage.waitForFunction(() => {
+        const s = document.querySelector('#composerForm .upload-widget .upload-status-text');
+        return s && /timed out/.test(s.textContent);
+      }, null, { timeout: 10000 }).catch(() => {});
+      const hung4 = await hangWidgetState();
+      check('upload (hung): timeout recovers the widget with an error status', hung4.previewHidden === true && hung4.progressHidden === true && hung4.dropDisabled === false && /timed out/.test(hung4.statusText), JSON.stringify(hung4));
+      check('upload (hung): no JS exception', hangErrors.length === 0, hangErrors.slice(0, 2).join(' | '));
+      await hangCtx.close();
+      try { fs.unlinkSync(imgPath2); } catch (e) { /* ignore */ }
+    }
+
+    // (f) Dashboard sign-out ends the session (mocked client with stateful
+    // auth): the old handler reloaded without verifying, so a failed
+    // sign-out left the user signed in silently. The mock persists the
+    // signed-out flag in sessionStorage so it survives the reload the
+    // handler performs.
+    {
+      const dashCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+      const dashErrors = [];
+      dashCtx.on('pageerror', (e) => dashErrors.push(String(e)));
+      await dashCtx.route('**/*', (route) => {
+        const u = route.request().url();
+        if (/cdn\.jsdelivr\.net/.test(u)) return route.abort();
+        return route.continue();
+      });
+      await dashCtx.addInitScript(() => {
+        const user = { id: 'e2e-test-user', email: 'e2e@test.invalid' };
+        const qb = () => ({
+          select() { return this; }, eq() { return this; }, neq() { return this; },
+          in() { return this; }, gte() { return this; }, lte() { return this; },
+          order() { return this; }, limit() { return this; }, range() { return this; },
+          insert() { return this; }, update() { return this; }, delete() { return this; },
+          upsert() { return this; },
+          single: async () => ({ data: null, error: null }),
+          maybeSingle: async () => ({ data: null, error: null }),
+          then(resolve) { return Promise.resolve({ data: [], error: null }).then(resolve); },
+        });
+        window.supabase = {
+          createClient() {
+            return {
+              auth: {
+                getSession: async () => {
+                  const out = sessionStorage.getItem('__e2eSignedOut') === '1';
+                  return { data: { session: out ? null : { user, access_token: 'mock-token' } }, error: null };
+                },
+                getUser: async () => ({ data: { user }, error: null }),
+                signUp: async () => ({ data: {}, error: null }),
+                signInWithPassword: async () => ({ data: {}, error: null }),
+                signInWithOAuth: async () => ({ data: {}, error: null }),
+                signOut: async () => { sessionStorage.setItem('__e2eSignedOut', '1'); return { error: null }; },
+                resetPasswordForEmail: async () => ({ data: {}, error: null }),
+                updateUser: async () => ({ data: {}, error: null }),
+                onAuthStateChange: () => ({ data: { subscription: { unsubscribe() {} } } }),
+              },
+              from: () => qb(),
+              storage: {
+                from: (bucket) => ({
+                  upload: async () => ({ error: null }),
+                  createSignedUrl: async (p) => ({ data: { signedUrl: 'https://mock.invalid/signed/' + bucket + '/' + p }, error: null }),
+                  getPublicUrl: (p) => ({ data: { publicUrl: 'https://mock.invalid/public/' + bucket + '/' + p } }),
+                  remove: async () => ({ error: null }),
+                }),
+              },
+              channel: () => ({ on: () => ({ subscribe: () => ({}) }) }),
+              removeChannel: () => {},
+              rpc: async () => ({ data: null, error: null }),
+              functions: { invoke: async () => ({ data: { ok: true }, error: null }) },
+            };
+          },
+        };
+      });
+      const dashPage = await dashCtx.newPage();
+      await dashPage.goto(base + '/dashboard.html', { waitUntil: 'domcontentloaded', timeout: 30000 });
+      await dashPage.waitForFunction(() => {
+        const b = document.getElementById('signOutBtn');
+        return b && !b.hidden;
+      }, null, { timeout: 15000 }).catch(() => {});
+      const dashBefore = await dashPage.evaluate(() => {
+        const b = document.getElementById('signOutBtn');
+        const name = document.getElementById('profileName');
+        return { signOutVisible: b ? !b.hidden : false, profileName: name ? name.textContent : '' };
+      });
+      check('dashboard sign-out: button is shown while signed in', dashBefore.signOutVisible === true, JSON.stringify(dashBefore));
+      if (dashBefore.signOutVisible) {
+        await dashPage.locator('#signOutBtn').click();
+        // The handler reloads after verifying the session is gone.
+        await dashPage.waitForFunction(() => {
+          const b = document.getElementById('signOutBtn');
+          const name = document.getElementById('profileName');
+          return b && b.hidden && name && /Guest/.test(name.textContent);
+        }, null, { timeout: 15000 }).catch(() => {});
+        const dashAfter = await dashPage.evaluate(() => {
+          const b = document.getElementById('signOutBtn');
+          const name = document.getElementById('profileName');
+          return { signOutHidden: b ? b.hidden : null, profileName: name ? name.textContent : '' };
+        });
+        check('dashboard sign-out: session ends (guest state after sign-out)', dashAfter.signOutHidden === true && /Guest/.test(dashAfter.profileName), JSON.stringify(dashAfter));
+      }
+      check('dashboard sign-out: no JS exception', dashErrors.length === 0, dashErrors.slice(0, 2).join(' | '));
+      await dashCtx.close();
     }
 
     // ---------- 18. Graceful degradation with CDNs blocked ----------
@@ -1055,6 +1533,16 @@ async function run() {
       check('images: king cobra detail photo renders (naturalWidth > 0)', !!(detail && detail.w > 0), detail ? detail.src + ' w=' + detail.w : 'detail photo did not load');
       check('images: king cobra detail photo is served locally', !!(detail && detail.src.includes('/assets/snakes/')), detail ? detail.src : 'no detail img');
       check('images: detail photo credit + licence shown', !!(detail && /Licence:/.test(detail.credit || '')), detail ? (detail.credit || '') : 'no credit');
+      // Detail COUNTRIES field renders country names, never the __FLAGS__ placeholder
+      // (regression: the live site showed "__FLAGS__" — the openDetail label is
+      // 'COUNTRIES (APPROXIMATE)' but the render condition checked 'COUNTRIES').
+      const countries = await page.evaluate(() => {
+        const fields = [...document.querySelectorAll('#detailDialog .detail-field')];
+        const f = fields.find((d) => d.querySelector('span') && d.querySelector('span').textContent.trim() === 'COUNTRIES (APPROXIMATE)');
+        const b = f ? f.querySelector('b') : null;
+        return b ? b.textContent : '';
+      });
+      check('detail: COUNTRIES field lists country names (no __FLAGS__ placeholder)', countries.includes('India') && !countries.includes('__FLAGS__'), countries.slice(0, 160));
     }
     // No-photo species page stays honest.
     {

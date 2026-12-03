@@ -134,7 +134,6 @@ const SNAKES = [
     "id": "eastern-brown-snake",
     "slug": "eastern-brown-snake",
     "continents": [
-      "Asia",
       "Oceania"
     ],
     "lastReviewed": "2026-12-01",
@@ -165,7 +164,6 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Xyxyzyz (CC0)",
     "countries": [
       "Australia",
-      "Indonesia",
       "Papua New Guinea"
     ],
     "imagePhotographer": "Xyxyzyz",
@@ -231,11 +229,9 @@ const SNAKES = [
       "Cameroon",
       "DR Congo",
       "Ethiopia",
-      "Ghana",
       "Kenya",
       "Mozambique",
       "Namibia",
-      "Nigeria",
       "South Africa",
       "Tanzania",
       "Uganda",
@@ -298,13 +294,14 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/Ophiophagus_hannah_%283%29.jpg",
     "imageCredit": "Wikimedia / User:TimVickers (Public domain)",
     "countries": [
+      "Bangladesh",
+      "Bhutan",
       "Cambodia",
-      "Indonesia",
+      "China",
+      "India",
       "Laos",
-      "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
+      "Nepal",
       "Thailand",
       "Vietnam"
     ],
@@ -368,7 +365,13 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Naja-naja-kobra-kopf.jpg",
     "imageCredit": "Wikimedia / Holger Krisp (CC BY 3.0)",
     "countries": [
-      "India"
+      "Afghanistan",
+      "Bangladesh",
+      "Bhutan",
+      "India",
+      "Nepal",
+      "Pakistan",
+      "Sri Lanka"
     ],
     "imagePhotographer": "Holger Krisp",
     "imageLicense": "CC BY 3.0",
@@ -430,7 +433,11 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/6/6a/Elapidae_-_Naja_kaouthia.jpg",
     "imageCredit": "Wikimedia / Hectonichus (CC BY-SA 3.0)",
     "countries": [
+      "Bangladesh",
+      "Bhutan",
       "Cambodia",
+      "China",
+      "India",
       "Laos",
       "Malaysia",
       "Myanmar",
@@ -550,7 +557,12 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/9/92/Common_Krait_Bungarus_caeruleus_by_Dr._Raju_Kasambe_DSCN6488_%283%29_01.jpg",
     "imageCredit": "Wikimedia / Dr. Raju Kasambe (CC BY-SA 4.0)",
     "countries": [
-      "India"
+      "Afghanistan",
+      "Bangladesh",
+      "India",
+      "Nepal",
+      "Pakistan",
+      "Sri Lanka"
     ],
     "imagePhotographer": "Dr. Raju Kasambe",
     "imageLicense": "CC BY-SA 4.0",
@@ -611,10 +623,10 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/8/84/Bungarus_multicinctus.jpg",
     "imageCredit": "Wikimedia / Thomas Brown (CC BY 2.0)",
     "countries": [
-      "Cambodia",
+      "China",
       "Laos",
-      "Malaysia",
       "Myanmar",
+      "Taiwan",
       "Thailand",
       "Vietnam"
     ],
@@ -676,11 +688,16 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Bungarus_fasciatus_ewart.jpg",
     "imageCredit": "Wikimedia / Joseph Ewart (Public domain)",
     "countries": [
+      "Bangladesh",
+      "Bhutan",
       "Cambodia",
+      "China",
+      "India",
       "Indonesia",
       "Laos",
       "Malaysia",
       "Myanmar",
+      "Nepal",
       "Singapore",
       "Thailand",
       "Vietnam"
@@ -805,14 +822,16 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Saw-scaled_Viper_%28Echis_carinatus%29_Photographed_By_Shantanu_Kuveskar.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Bangladesh",
-      "Bhutan",
+      "Afghanistan",
       "India",
-      "Nepal",
+      "Iran",
       "Oman",
       "Pakistan",
       "Sri Lanka",
-      "United Arab Emirates"
+      "Tajikistan",
+      "Turkmenistan",
+      "United Arab Emirates",
+      "Uzbekistan"
     ],
     "imagePhotographer": "Shantanu Kuveskar",
     "imageLicense": "CC BY-SA 4.0",
@@ -1000,7 +1019,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/d/df/Acanthophis_antarcticus_drawing.jpg",
     "imageCredit": "Wikimedia / R. Soedirman (Public domain)",
     "countries": [
-      "Australia"
+      "Australia",
+      "Papua New Guinea"
     ],
     "imagePhotographer": "R. Soedirman",
     "imageLicense": "Public domain",
@@ -1029,7 +1049,6 @@ const SNAKES = [
     "id": "beaked-sea-snake",
     "slug": "beaked-sea-snake",
     "continents": [
-      "Africa",
       "Asia",
       "Oceania"
     ],
@@ -1061,13 +1080,17 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Australia",
+      "Bangladesh",
       "India",
-      "Indonesia",
-      "Japan",
-      "Madagascar",
-      "Papua New Guinea",
-      "Philippines",
-      "South Africa"
+      "Iran",
+      "Malaysia",
+      "Myanmar",
+      "Oman",
+      "Singapore",
+      "Sri Lanka",
+      "Thailand",
+      "United Arab Emirates",
+      "Vietnam"
     ],
     "imagePhotographer": "Nelly de Rooij",
     "imageLicense": "Public domain",
@@ -1099,7 +1122,10 @@ const SNAKES = [
     "id": "yellow-bellied-sea-snake",
     "slug": "yellow-bellied-sea-snake",
     "continents": [
+      "Africa",
       "Asia",
+      "North America",
+      "South America",
       "Oceania"
     ],
     "lastReviewed": "2026-12-01",
@@ -1130,11 +1156,37 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Calistemon (CC BY-SA 4.0)",
     "countries": [
       "Australia",
+      "Bangladesh",
+      "Colombia",
+      "Costa Rica",
+      "Ecuador",
+      "Ethiopia",
+      "Guatemala",
+      "Honduras",
       "India",
       "Indonesia",
+      "Iran",
       "Japan",
-      "Papua New Guinea",
-      "Philippines"
+      "Madagascar",
+      "Malaysia",
+      "Mexico",
+      "Mozambique",
+      "Myanmar",
+      "New Caledonia",
+      "Nicaragua",
+      "Oman",
+      "Pakistan",
+      "Panama",
+      "Peru",
+      "Philippines",
+      "Singapore",
+      "South Africa",
+      "South Korea",
+      "Sri Lanka",
+      "Tanzania",
+      "United Arab Emirates",
+      "United States",
+      "Vietnam"
     ],
     "imagePhotographer": "Calistemon",
     "imageLicense": "CC BY-SA 4.0",
@@ -1251,7 +1303,6 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Naja_nivea_-_Vivarium_de_Meyrin.JPG",
     "imageCredit": "Wikimedia / Eveha (CC BY-SA 3.0)",
     "countries": [
-      "Angola",
       "Botswana",
       "Namibia",
       "South Africa"
@@ -1314,12 +1365,10 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/3/35/Naja_melanoleuca_187777741.jpg",
     "imageCredit": "Wikimedia / Marius Burger (CC0)",
     "countries": [
+      "Angola",
       "Cameroon",
-      "Ghana",
-      "Kenya",
-      "Nigeria",
-      "South Africa",
-      "Tanzania"
+      "DR Congo",
+      "Nigeria"
     ],
     "imagePhotographer": "Marius Burger",
     "imageLicense": "CC0",
@@ -1376,12 +1425,12 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Eastern_green_mamba_%28Dendroaspis_angusticeps%29%2C_Kenya.jpg",
     "imageCredit": "Wikimedia / Hobbyfotowiki (CC0)",
     "countries": [
-      "Cameroon",
-      "Ghana",
+      "DR Congo",
       "Kenya",
-      "Nigeria",
+      "Mozambique",
       "South Africa",
-      "Tanzania"
+      "Tanzania",
+      "Zimbabwe"
     ],
     "imagePhotographer": "Hobbyfotowiki",
     "imageLicense": "CC0",
@@ -1439,12 +1488,17 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c7/Gabunviper_Bitis_gabonica.jpg",
     "imageCredit": "Wikimedia / Holger Krisp (CC BY 3.0)",
     "countries": [
+      "Angola",
       "Cameroon",
-      "Ghana",
+      "DR Congo",
       "Kenya",
+      "Mozambique",
       "Nigeria",
       "South Africa",
-      "Tanzania"
+      "Tanzania",
+      "Uganda",
+      "Zambia",
+      "Zimbabwe"
     ],
     "imagePhotographer": "Holger Krisp",
     "imageLicense": "CC BY 3.0",
@@ -1513,6 +1567,7 @@ const SNAKES = [
       "Ethiopia",
       "Ghana",
       "Kenya",
+      "Morocco",
       "Mozambique",
       "Namibia",
       "Nigeria",
@@ -1521,8 +1576,6 @@ const SNAKES = [
       "South Africa",
       "Tanzania",
       "Uganda",
-      "United Arab Emirates",
-      "Yemen",
       "Zambia",
       "Zimbabwe"
     ],
@@ -1706,24 +1759,15 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f3/Bothrops_asper_170971120.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Argentina",
       "Belize",
-      "Bolivia",
-      "Brazil",
       "Colombia",
       "Costa Rica",
       "Ecuador",
-      "French Guiana",
       "Guatemala",
-      "Guyana",
       "Honduras",
       "Mexico",
       "Nicaragua",
       "Panama",
-      "Paraguay",
-      "Peru",
-      "Suriname",
-      "Uruguay",
       "Venezuela"
     ],
     "imagePhotographer": "thibaudaronson",
@@ -1756,7 +1800,6 @@ const SNAKES = [
     "id": "south-american-bushmaster",
     "slug": "south-american-bushmaster",
     "continents": [
-      "North America",
       "South America"
     ],
     "lastReviewed": "2026-12-01",
@@ -1786,24 +1829,14 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/5/5e/Lachesis_muta_muta.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Argentina",
-      "Belize",
       "Bolivia",
       "Brazil",
       "Colombia",
-      "Costa Rica",
       "Ecuador",
       "French Guiana",
-      "Guatemala",
       "Guyana",
-      "Honduras",
-      "Mexico",
-      "Nicaragua",
-      "Panama",
-      "Paraguay",
       "Peru",
       "Suriname",
-      "Uruguay",
       "Venezuela"
     ],
     "imagePhotographer": "Christopher Murray",
@@ -1892,8 +1925,7 @@ const SNAKES = [
     "id": "egyptian-cobra",
     "slug": "egyptian-cobra",
     "continents": [
-      "Africa",
-      "Asia"
+      "Africa"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -1923,16 +1955,17 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Moe Epsilon (CC BY-SA 3.0)",
     "countries": [
       "Algeria",
+      "Cameroon",
+      "DR Congo",
       "Egypt",
-      "Israel",
-      "Jordan",
+      "Ethiopia",
+      "Kenya",
       "Libya",
       "Morocco",
-      "Oman",
-      "Saudi Arabia",
-      "Tunisia",
-      "United Arab Emirates",
-      "Yemen"
+      "Nigeria",
+      "Tanzania",
+      "Uganda",
+      "Zimbabwe"
     ],
     "imagePhotographer": "Moe Epsilon",
     "imageLicense": "CC BY-SA 3.0",
@@ -1995,9 +2028,11 @@ const SNAKES = [
     "countries": [
       "Angola",
       "Botswana",
+      "DR Congo",
       "Mozambique",
       "Namibia",
       "South Africa",
+      "Tanzania",
       "Zambia",
       "Zimbabwe"
     ],
@@ -2057,20 +2092,15 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Marius Burger (CC0)",
     "countries": [
       "Angola",
-      "Botswana",
       "Cameroon",
       "DR Congo",
       "Ethiopia",
       "Ghana",
       "Kenya",
-      "Mozambique",
-      "Namibia",
       "Nigeria",
-      "South Africa",
       "Tanzania",
       "Uganda",
-      "Zambia",
-      "Zimbabwe"
+      "Zambia"
     ],
     "imagePhotographer": "Marius Burger",
     "imageLicense": "CC0",
@@ -2132,9 +2162,6 @@ const SNAKES = [
       "Indonesia",
       "Laos",
       "Malaysia",
-      "Myanmar",
-      "Philippines",
-      "Singapore",
       "Thailand",
       "Vietnam"
     ],
@@ -2194,13 +2221,13 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/1/1d/Trimeresurus_albolabris_male.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
+      "Bhutan",
       "Cambodia",
+      "China",
       "Indonesia",
       "Laos",
-      "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
+      "Nepal",
       "Thailand",
       "Vietnam"
     ],
@@ -2380,6 +2407,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/4/40/Agkistrodon-contortrix-kupferkopf.jpg",
     "imageCredit": "Wikimedia / Holger Krisp (CC BY 3.0)",
     "countries": [
+      "Mexico",
       "United States"
     ],
     "imagePhotographer": "Holger Krisp",
@@ -2412,6 +2440,7 @@ const SNAKES = [
     "id": "common-european-adder",
     "slug": "common-european-adder",
     "continents": [
+      "Asia",
       "Europe"
     ],
     "lastReviewed": "2026-12-01",
@@ -2441,12 +2470,13 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Adder_-_vipera_berus_3.jpg",
     "imageCredit": "Wikimedia / Bouke ten Cate (CC BY 4.0)",
     "countries": [
+      "China",
       "France",
       "Germany",
-      "Greece",
       "Italy",
-      "Portugal",
-      "Spain",
+      "Kazakhstan",
+      "Russia",
+      "Turkey",
       "United Kingdom"
     ],
     "imagePhotographer": "Bouke ten Cate",
@@ -2573,11 +2603,7 @@ const SNAKES = [
       "Jordan",
       "Libya",
       "Morocco",
-      "Oman",
-      "Saudi Arabia",
-      "Tunisia",
-      "United Arab Emirates",
-      "Yemen"
+      "Tunisia"
     ],
     "imagePhotographer": "Holger Krisp",
     "imageLicense": "CC BY 3.0",
@@ -2639,6 +2665,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/3/38/Crotalus_horridus_155851111.jpg",
     "imageCredit": "Wikimedia / evangrimes (CC BY 4.0)",
     "countries": [
+      "Canada",
       "United States"
     ],
     "imagePhotographer": "evangrimes",
@@ -2698,11 +2725,9 @@ const SNAKES = [
     "countries": [
       "Cambodia",
       "Indonesia",
-      "Laos",
       "Malaysia",
       "Myanmar",
       "Philippines",
-      "Singapore",
       "Thailand",
       "Vietnam"
     ],
@@ -2761,15 +2786,13 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Chrysopelea_paradisi_%286032067972%29.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cambodia",
+      "India",
       "Indonesia",
-      "Laos",
       "Malaysia",
       "Myanmar",
       "Philippines",
       "Singapore",
-      "Thailand",
-      "Vietnam"
+      "Thailand"
     ],
     "imagePhotographer": "Alan Couch from Australia",
     "imageLicense": "CC BY 2.0",
@@ -2798,7 +2821,6 @@ const SNAKES = [
     "id": "brown-tree-snake",
     "slug": "brown-tree-snake",
     "continents": [
-      "Asia",
       "Oceania"
     ],
     "lastReviewed": "2026-12-01",
@@ -2828,10 +2850,7 @@ const SNAKES = [
     "imageCredit": "iNaturalist",
     "countries": [
       "Australia",
-      "Indonesia",
-      "Japan",
-      "Papua New Guinea",
-      "Philippines"
+      "Papua New Guinea"
     ],
     "imagePhotographer": "gregtasney",
     "imageLicense": "CC BY-SA 4.0",
@@ -2889,7 +2908,6 @@ const SNAKES = [
     "imageCredit": "iNaturalist",
     "countries": [
       "Canada",
-      "Mexico",
       "United States"
     ],
     "imagePhotographer": "aiva",
@@ -2950,14 +2968,11 @@ const SNAKES = [
       "Argentina",
       "Bolivia",
       "Brazil",
-      "Colombia",
-      "Ecuador",
       "French Guiana",
       "Guyana",
       "Paraguay",
       "Peru",
       "Suriname",
-      "Uruguay",
       "Venezuela"
     ],
     "imagePhotographer": "J. Polák",
@@ -3013,9 +3028,11 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Python_regius--_the_Royal_Python_%2821376489304%29.jpg",
     "imageCredit": "Wikimedia / Dick Culbert from Gibsons, B.C., Canada (CC BY 2.0)",
     "countries": [
-      "Angola",
       "Cameroon",
-      "DR Congo"
+      "DR Congo",
+      "Ghana",
+      "Nigeria",
+      "Uganda"
     ],
     "imagePhotographer": "Dick Culbert from Gibsons, B.C., Canada",
     "imageLicense": "CC BY 2.0",
@@ -3047,7 +3064,8 @@ const SNAKES = [
     "id": "burmese-python",
     "slug": "burmese-python",
     "continents": [
-      "Asia"
+      "Asia",
+      "North America"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -3073,14 +3091,17 @@ const SNAKES = [
     "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/717860557/large.jpg",
     "imageCredit": "iNaturalist",
     "countries": [
+      "Bangladesh",
+      "Bhutan",
       "Cambodia",
+      "China",
+      "India",
       "Indonesia",
       "Laos",
-      "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
+      "Nepal",
       "Thailand",
+      "United States",
       "Vietnam"
     ],
     "imagePhotographer": "observe-syz",
@@ -3137,7 +3158,9 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Malayopython_reticulatus.jpg",
     "imageCredit": "Wikimedia / Rina.saa (CC BY-SA 4.0)",
     "countries": [
+      "Bangladesh",
       "Cambodia",
+      "India",
       "Indonesia",
       "Laos",
       "Malaysia",
@@ -3145,6 +3168,7 @@ const SNAKES = [
       "Philippines",
       "Singapore",
       "Thailand",
+      "Timor-Leste",
       "Vietnam"
     ],
     "imagePhotographer": "Rina.saa",
@@ -3205,8 +3229,7 @@ const SNAKES = [
       "Bhutan",
       "India",
       "Nepal",
-      "Pakistan",
-      "Sri Lanka"
+      "Pakistan"
     ],
     "imagePhotographer": "nicksonr36067",
     "imageLicense": "CC0",
@@ -3239,7 +3262,8 @@ const SNAKES = [
     "id": "african-rock-python",
     "slug": "african-rock-python",
     "continents": [
-      "Africa"
+      "Africa",
+      "North America"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -3266,20 +3290,15 @@ const SNAKES = [
     "imageCredit": "iNaturalist",
     "countries": [
       "Angola",
-      "Botswana",
       "Cameroon",
       "DR Congo",
       "Ethiopia",
       "Ghana",
       "Kenya",
-      "Mozambique",
-      "Namibia",
       "Nigeria",
-      "South Africa",
       "Tanzania",
       "Uganda",
-      "Zambia",
-      "Zimbabwe"
+      "United States"
     ],
     "imagePhotographer": "nathan_vancooten",
     "imageLicense": "CC BY 4.0",
@@ -3453,7 +3472,6 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/c/cc/Eunectes_murinus_%281%29.jpg",
     "imageCredit": "Wikimedia / TimVickers (Public domain)",
     "countries": [
-      "Argentina",
       "Bolivia",
       "Brazil",
       "Colombia",
@@ -3462,8 +3480,6 @@ const SNAKES = [
       "Guyana",
       "Paraguay",
       "Peru",
-      "Suriname",
-      "Uruguay",
       "Venezuela"
     ],
     "imagePhotographer": "TimVickers",
@@ -3522,15 +3538,8 @@ const SNAKES = [
       "Argentina",
       "Bolivia",
       "Brazil",
-      "Colombia",
-      "Ecuador",
-      "French Guiana",
-      "Guyana",
       "Paraguay",
-      "Peru",
-      "Suriname",
-      "Uruguay",
-      "Venezuela"
+      "Uruguay"
     ],
     "imagePhotographer": "vmoser",
     "imageLicense": "CC BY 4.0",
@@ -3559,6 +3568,7 @@ const SNAKES = [
     "id": "boa-constrictor",
     "slug": "boa-constrictor",
     "continents": [
+      "North America",
       "South America"
     ],
     "lastReviewed": "2026-12-01",
@@ -3589,13 +3599,13 @@ const SNAKES = [
       "Bolivia",
       "Brazil",
       "Colombia",
-      "Ecuador",
       "French Guiana",
       "Guyana",
+      "Honduras",
       "Paraguay",
       "Peru",
       "Suriname",
-      "Uruguay",
+      "United States",
       "Venezuela"
     ],
     "imagePhotographer": "Charles J. Sharp",
@@ -3651,17 +3661,10 @@ const SNAKES = [
     "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/737961393/large.jpg",
     "imageCredit": "iNaturalist",
     "countries": [
-      "Argentina",
-      "Bolivia",
       "Brazil",
-      "Colombia",
-      "Ecuador",
       "French Guiana",
       "Guyana",
-      "Paraguay",
-      "Peru",
       "Suriname",
-      "Uruguay",
       "Venezuela"
     ],
     "imagePhotographer": "guillaume_delaitre",
@@ -3721,13 +3724,10 @@ const SNAKES = [
       "Bolivia",
       "Brazil",
       "Colombia",
-      "Ecuador",
       "French Guiana",
       "Guyana",
-      "Paraguay",
       "Peru",
       "Suriname",
-      "Uruguay",
       "Venezuela"
     ],
     "imagePhotographer": "dhfischer",
@@ -3757,7 +3757,8 @@ const SNAKES = [
     "id": "corn-snake",
     "slug": "corn-snake",
     "continents": [
-      "North America"
+      "North America",
+      "South America"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -3783,6 +3784,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/0/01/Pantherophis_guttatus_Head.jpg",
     "imageCredit": "Wikimedia / Linda Tanner from Los Osos, California, U.S.A. (CC BY 2.0)",
     "countries": [
+      "Brazil",
       "United States"
     ],
     "imagePhotographer": "Linda Tanner from Los Osos, California, U.S.A.",
@@ -3899,14 +3901,23 @@ const SNAKES = [
     "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/323553661/large.jpg",
     "imageCredit": "iNaturalist",
     "countries": [
+      "Afghanistan",
+      "Bangladesh",
+      "Bhutan",
       "Cambodia",
+      "China",
+      "India",
       "Indonesia",
+      "Iran",
       "Laos",
       "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
+      "Nepal",
+      "Pakistan",
+      "Sri Lanka",
+      "Taiwan",
       "Thailand",
+      "Turkmenistan",
       "Vietnam"
     ],
     "imagePhotographer": "Arun Kumar Thyadi",
@@ -4026,13 +4037,9 @@ const SNAKES = [
     "imageModification": "allowed",
     "imageAttribution": "Eastern Milk Snake (Lampropeltis triangulum triangulum)",
     "countries": [
-      "Belize",
-      "Costa Rica",
-      "Guatemala",
-      "Honduras",
+      "Canada",
       "Mexico",
-      "Nicaragua",
-      "Panama"
+      "United States"
     ],
     "references": [
       {
@@ -4079,15 +4086,14 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/8/84/Indian_wolf_snake_%282013%29.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cambodia",
-      "Indonesia",
-      "Laos",
-      "Malaysia",
+      "Bangladesh",
+      "Bhutan",
+      "China",
+      "India",
       "Myanmar",
-      "Philippines",
-      "Singapore",
-      "Thailand",
-      "Vietnam"
+      "Nepal",
+      "Pakistan",
+      "Sri Lanka"
     ],
     "imagePhotographer": "Davidvraju",
     "imageLicense": "CC BY-SA 4.0",
@@ -4143,13 +4149,17 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Checkered_keelback_%28Fowlea_piscator%29_inside_a_fish_tank_at_Diamond_Harbour%2C_WB%2C_In_03.jpg",
     "imageCredit": "Wikimedia / Kingshuk Mondal (CC BY 4.0)",
     "countries": [
-      "Cambodia",
-      "Indonesia",
+      "Afghanistan",
+      "Bangladesh",
+      "Bhutan",
+      "China",
+      "India",
       "Laos",
       "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
+      "Nepal",
+      "Pakistan",
+      "Sri Lanka",
       "Thailand",
       "Vietnam"
     ],
@@ -4211,7 +4221,6 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Bangladesh",
-      "Bhutan",
       "India",
       "Nepal",
       "Pakistan",
@@ -4274,12 +4283,11 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Eryx_johniii.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Bangladesh",
-      "Bhutan",
+      "Afghanistan",
       "India",
+      "Iran",
       "Nepal",
-      "Pakistan",
-      "Sri Lanka"
+      "Pakistan"
     ],
     "imagePhotographer": "Sagar khunte",
     "imageLicense": "CC BY-SA 4.0",
@@ -4308,7 +4316,11 @@ const SNAKES = [
     "id": "brahminy-blind-snake",
     "slug": "brahminy-blind-snake",
     "continents": [
+      "Africa",
       "Asia",
+      "Europe",
+      "North America",
+      "South America",
       "Oceania"
     ],
     "lastReviewed": "2026-12-01",
@@ -4336,14 +4348,50 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Australia",
+      "Bahamas",
       "Bangladesh",
+      "Belize",
+      "Bhutan",
+      "Cambodia",
+      "Cameroon",
+      "China",
+      "Costa Rica",
+      "Cuba",
+      "DR Congo",
+      "Ecuador",
+      "Egypt",
+      "Guatemala",
+      "Honduras",
       "India",
       "Indonesia",
+      "Iran",
+      "Japan",
+      "Laos",
+      "Libya",
+      "Madagascar",
       "Malaysia",
+      "Mexico",
+      "Mozambique",
       "Myanmar",
+      "Nepal",
+      "New Caledonia",
+      "Nicaragua",
+      "Oman",
+      "Pakistan",
       "Philippines",
+      "Portugal",
+      "Saudi Arabia",
+      "Singapore",
+      "South Africa",
+      "Spain",
       "Sri Lanka",
-      "Thailand"
+      "Taiwan",
+      "Tanzania",
+      "Thailand",
+      "Timor-Leste",
+      "United Arab Emirates",
+      "United States",
+      "Vietnam"
     ],
     "imagePhotographer": "MH Herpetology",
     "imageLicense": "CC BY 4.0",
@@ -4398,6 +4446,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Opheodrys_aestivus_-_Turner_Brockman_-_326180046.jpeg",
     "imageCredit": "Wikimedia",
     "countries": [
+      "Mexico",
       "United States"
     ],
     "imagePhotographer": "Turner Brockman",
@@ -4585,7 +4634,6 @@ const SNAKES = [
     "imageCredit": "Wikimedia (Public domain)",
     "countries": [
       "Canada",
-      "Mexico",
       "United States"
     ],
     "imageSource": "https://commons.wikimedia.org/wiki/File:Charina_bottae.jpg",
@@ -4862,15 +4910,12 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Naja_sumatrana_Hardwicke.jpg",
     "imageCredit": "Wikimedia / Thomas Hardwicke (Public domain)",
     "countries": [
-      "Cambodia",
       "Indonesia",
-      "Laos",
       "Malaysia",
       "Myanmar",
       "Philippines",
       "Singapore",
-      "Thailand",
-      "Vietnam"
+      "Thailand"
     ],
     "imagePhotographer": "Thomas Hardwicke",
     "imageLicense": "Public domain",
@@ -4987,12 +5032,8 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Gee (CC BY 2.0)",
     "countries": [
       "Cambodia",
-      "Indonesia",
       "Laos",
-      "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
       "Thailand",
       "Vietnam"
     ],
@@ -5057,7 +5098,6 @@ const SNAKES = [
     "countries": [
       "Oman",
       "Saudi Arabia",
-      "United Arab Emirates",
       "Yemen"
     ],
     "imagePhotographer": "m_burger",
@@ -5116,7 +5156,6 @@ const SNAKES = [
     "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/541791/large.jpg",
     "imageCredit": "iNaturalist",
     "countries": [
-      "Cameroon",
       "Ghana",
       "Nigeria"
     ],
@@ -5176,10 +5215,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/4/42/Snouted_Cobra_-_in_Egypt.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Angola",
       "Botswana",
       "Mozambique",
-      "Namibia",
       "South Africa",
       "Zambia",
       "Zimbabwe"
@@ -5241,9 +5278,7 @@ const SNAKES = [
     "countries": [
       "Angola",
       "Botswana",
-      "Mozambique",
       "Namibia",
-      "South Africa",
       "Zambia",
       "Zimbabwe"
     ],
@@ -5305,8 +5340,7 @@ const SNAKES = [
     "countries": [
       "Ethiopia",
       "Kenya",
-      "Tanzania",
-      "Uganda"
+      "Tanzania"
     ],
     "imagePhotographer": "Steven G. Johnson",
     "imageLicense": "CC BY-SA 4.0",
@@ -5425,8 +5459,10 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Afghanistan",
-      "Kazakhstan",
+      "India",
+      "Iran",
       "Kyrgyzstan",
+      "Pakistan",
       "Tajikistan",
       "Turkmenistan",
       "Uzbekistan"
@@ -5488,9 +5524,8 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "China",
-      "Japan",
-      "South Korea",
-      "Taiwan"
+      "Taiwan",
+      "Vietnam"
     ],
     "imagePhotographer": "Thomas Brown",
     "imageLicense": "CC BY 2.0",
@@ -5609,15 +5644,11 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/d/de/A_royal_meal_-_Flickr_-_Lip_Kee.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cambodia",
       "Indonesia",
-      "Laos",
       "Malaysia",
-      "Myanmar",
       "Philippines",
       "Singapore",
-      "Thailand",
-      "Vietnam"
+      "Thailand"
     ],
     "imagePhotographer": "Lip Kee from Singapore, Republic of Singapore",
     "imageLicense": "CC BY-SA 2.0",
@@ -5674,10 +5705,14 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/5/50/Black-tailed_Jameson%27s_Mamba_%28Dendroaspis_jamesoni_kaimosae%29.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
+      "Angola",
       "Cameroon",
       "DR Congo",
       "Ghana",
-      "Nigeria"
+      "Kenya",
+      "Nigeria",
+      "Uganda",
+      "Zambia"
     ],
     "imagePhotographer": "Richard RoZ",
     "imageLicense": "Public domain",
@@ -5737,7 +5772,6 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/d/de/Dendroaspis_viridisPCCA20051227-1885B.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cameroon",
       "Ghana",
       "Nigeria"
     ],
@@ -5800,9 +5834,6 @@ const SNAKES = [
       "Indonesia",
       "Laos",
       "Malaysia",
-      "Myanmar",
-      "Philippines",
-      "Singapore",
       "Thailand",
       "Vietnam"
     ],
@@ -5864,9 +5895,7 @@ const SNAKES = [
       "Bangladesh",
       "Bhutan",
       "India",
-      "Nepal",
-      "Pakistan",
-      "Sri Lanka"
+      "Nepal"
     ],
     "imagePhotographer": "Jijomodak007",
     "imageLicense": "CC BY-SA 3.0",
@@ -5926,9 +5955,7 @@ const SNAKES = [
       "Bangladesh",
       "Bhutan",
       "India",
-      "Nepal",
-      "Pakistan",
-      "Sri Lanka"
+      "Nepal"
     ],
     "imagePhotographer": "Sp.herp",
     "imageLicense": "CC BY-SA 3.0",
@@ -5988,9 +6015,7 @@ const SNAKES = [
       "Bangladesh",
       "Bhutan",
       "India",
-      "Nepal",
-      "Pakistan",
-      "Sri Lanka"
+      "Nepal"
     ],
     "imagePhotographer": "Ganesh SahSudi",
     "imageLicense": "CC BY-SA 4.0",
@@ -6047,12 +6072,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Sind_Krait.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Bangladesh",
-      "Bhutan",
       "India",
-      "Nepal",
-      "Pakistan",
-      "Sri Lanka"
+      "Pakistan"
     ],
     "imagePhotographer": "Sp.herp",
     "imageLicense": "CC BY-SA 3.0",
@@ -6111,11 +6132,8 @@ const SNAKES = [
     "countries": [
       "Cambodia",
       "Indonesia",
-      "Laos",
       "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
       "Thailand",
       "Vietnam"
     ],
@@ -6174,7 +6192,12 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Bungarus_bungaroides.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "India"
+      "Bhutan",
+      "China",
+      "India",
+      "Myanmar",
+      "Nepal",
+      "Vietnam"
     ],
     "imagePhotographer": "Animish Mandrekar",
     "imageLicense": "CC BY 3.0",
@@ -6232,17 +6255,8 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Argentina",
-      "Bolivia",
       "Brazil",
-      "Colombia",
-      "Ecuador",
-      "French Guiana",
-      "Guyana",
-      "Paraguay",
-      "Peru",
-      "Suriname",
-      "Uruguay",
-      "Venezuela"
+      "Paraguay"
     ],
     "imagePhotographer": "Jonathan Lorencetti Ehlert",
     "imageLicense": "CC BY-SA 4.0",
@@ -6309,7 +6323,6 @@ const SNAKES = [
       "Paraguay",
       "Peru",
       "Suriname",
-      "Uruguay",
       "Venezuela"
     ],
     "imagePhotographer": "Lvulgaris",
@@ -6397,7 +6410,8 @@ const SNAKES = [
     "id": "central-american-coral-snake",
     "slug": "central-american-coral-snake",
     "continents": [
-      "North America"
+      "North America",
+      "South America"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -6426,6 +6440,7 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Belize",
+      "Colombia",
       "Costa Rica",
       "Guatemala",
       "Honduras",
@@ -6492,8 +6507,9 @@ const SNAKES = [
       "Brazil",
       "Colombia",
       "Ecuador",
-      "Peru",
-      "Venezuela"
+      "French Guiana",
+      "Guyana",
+      "Peru"
     ],
     "imagePhotographer": "Kristof Zyskowski & Yulia Bereshpolova",
     "imageLicense": "CC BY 2.0",
@@ -7046,7 +7062,6 @@ const SNAKES = [
     "id": "northern-death-adder",
     "slug": "northern-death-adder",
     "continents": [
-      "Asia",
       "Oceania"
     ],
     "lastReviewed": "2026-12-01",
@@ -7075,9 +7090,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Acanthophis_praelongus_-_Lawrence_Hylton_-_475449098_%28cropped%29.jpeg",
     "imageCredit": "Wikimedia / Lawrence Hylton (CC BY 4.0)",
     "countries": [
-      "Australia",
-      "Indonesia",
-      "Papua New Guinea"
+      "Australia"
     ],
     "imagePhotographer": "Lawrence Hylton",
     "imageLicense": "CC BY 4.0",
@@ -7106,7 +7119,6 @@ const SNAKES = [
     "id": "rough-scaled-snake",
     "slug": "rough-scaled-snake",
     "continents": [
-      "Asia",
       "Oceania"
     ],
     "lastReviewed": "2026-12-01",
@@ -7136,9 +7148,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/6/62/Tropidechis_carinatus-0124.JPG",
     "imageCredit": "Wikimedia / Danny S. (CC BY-SA 4.0)",
     "countries": [
-      "Australia",
-      "Indonesia",
-      "Papua New Guinea"
+      "Australia"
     ],
     "imagePhotographer": "Danny S.",
     "imageLicense": "CC BY-SA 4.0",
@@ -7367,12 +7377,8 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Angola",
-      "Botswana",
-      "Mozambique",
       "Namibia",
-      "South Africa",
-      "Zambia",
-      "Zimbabwe"
+      "South Africa"
     ],
     "imagePhotographer": "Ryanvanhuyssteen",
     "imageLicense": "CC BY-SA 3.0",
@@ -7429,12 +7435,10 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/3/33/Aspidelaps_scutatus_scutatus_457253869.jpg",
     "imageCredit": "Wikimedia / Marius Burger (CC0)",
     "countries": [
-      "Angola",
       "Botswana",
       "Mozambique",
       "Namibia",
       "South Africa",
-      "Zambia",
       "Zimbabwe"
     ],
     "imagePhotographer": "Marius Burger",
@@ -7493,17 +7497,11 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/2/29/Black_snake_IMG.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Algeria",
       "Egypt",
       "Israel",
       "Jordan",
-      "Libya",
-      "Morocco",
-      "Oman",
-      "Saudi Arabia",
-      "Tunisia",
-      "United Arab Emirates",
-      "Yemen"
+      "Palestine",
+      "Saudi Arabia"
     ],
     "imagePhotographer": "Kimo1211",
     "imageLicense": "CC BY 4.0",
@@ -7561,12 +7559,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Elapidae_-_Hemachatus_haemachatus.JPG",
     "imageCredit": "Wikimedia / Hectonichus (CC BY-SA 3.0)",
     "countries": [
-      "Angola",
-      "Botswana",
-      "Mozambique",
-      "Namibia",
       "South Africa",
-      "Zambia",
       "Zimbabwe"
     ],
     "imagePhotographer": "Hectonichus",
@@ -7626,9 +7619,12 @@ const SNAKES = [
     "countries": [
       "Angola",
       "Botswana",
+      "Cameroon",
+      "DR Congo",
+      "Ghana",
       "Mozambique",
       "Namibia",
-      "South Africa",
+      "Nigeria",
       "Zambia",
       "Zimbabwe"
     ],
@@ -7690,13 +7686,9 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Australia",
-      "India",
       "Indonesia",
-      "Japan",
-      "Malaysia",
-      "Papua New Guinea",
-      "Philippines",
-      "Thailand"
+      "New Caledonia",
+      "Papua New Guinea"
     ],
     "imagePhotographer": "Richard Ling",
     "imageLicense": "CC BY-SA 2.0",
@@ -7755,13 +7747,12 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Australia",
-      "India",
+      "Cambodia",
       "Indonesia",
-      "Japan",
       "Malaysia",
       "Papua New Guinea",
-      "Philippines",
-      "Thailand"
+      "Singapore",
+      "Vietnam"
     ],
     "imagePhotographer": "R. Soedirman",
     "imageLicense": "Public domain",
@@ -7821,8 +7812,8 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Australia",
-      "Indonesia",
-      "Papua New Guinea"
+      "Papua New Guinea",
+      "Philippines"
     ],
     "imagePhotographer": "coenobita",
     "imageLicense": "CC BY 4.0",
@@ -7851,7 +7842,6 @@ const SNAKES = [
     "id": "yellow-sea-snake",
     "slug": "yellow-sea-snake",
     "continents": [
-      "Africa",
       "Asia",
       "Oceania"
     ],
@@ -7882,14 +7872,22 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Descriptiones_et_icones_amphibiorum_%2819276173624%29.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Australia",
+      "China",
       "India",
       "Indonesia",
-      "Japan",
-      "Madagascar",
+      "Iran",
+      "Malaysia",
+      "Myanmar",
+      "New Caledonia",
+      "Oman",
+      "Pakistan",
       "Papua New Guinea",
       "Philippines",
-      "South Africa"
+      "Singapore",
+      "Sri Lanka",
+      "Thailand",
+      "United Arab Emirates",
+      "Vietnam"
     ],
     "imagePhotographer": "Wagler, Johann",
     "imageLicense": "Public domain",
@@ -7948,14 +7946,23 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/8/8b/Hydrophis_cyanocinctus_lores.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Australia",
+      "Bangladesh",
+      "China",
       "India",
       "Indonesia",
-      "Japan",
+      "Iran",
       "Malaysia",
+      "Myanmar",
+      "Oman",
+      "Pakistan",
       "Papua New Guinea",
       "Philippines",
-      "Thailand"
+      "South Korea",
+      "Sri Lanka",
+      "Taiwan",
+      "Thailand",
+      "United Arab Emirates",
+      "Vietnam"
     ],
     "imageLicense": "Public domain",
     "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Hydrophis_cyanocinctus_lores.jpg",
@@ -8017,13 +8024,20 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Australia",
+      "Bangladesh",
+      "China",
       "India",
       "Indonesia",
-      "Japan",
+      "Iran",
       "Malaysia",
-      "Papua New Guinea",
+      "Myanmar",
+      "Oman",
+      "Pakistan",
       "Philippines",
-      "Thailand"
+      "Sri Lanka",
+      "Thailand",
+      "United Arab Emirates",
+      "Vietnam"
     ],
     "imageLicense": "Public domain",
     "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Hydrophis_pelamido%C3%AFdes_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ11800187.tif",
@@ -8051,7 +8065,8 @@ const SNAKES = [
     "id": "black-headed-sea-snake",
     "slug": "black-headed-sea-snake",
     "continents": [
-      "Asia"
+      "Asia",
+      "Oceania"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -8079,13 +8094,10 @@ const SNAKES = [
     "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/473053148/large.jpg",
     "imageCredit": "iNaturalist",
     "countries": [
-      "Cambodia",
+      "Australia",
       "Indonesia",
-      "Laos",
-      "Malaysia",
-      "Myanmar",
+      "Papua New Guinea",
       "Philippines",
-      "Singapore",
       "Thailand",
       "Vietnam"
     ],
@@ -8116,9 +8128,7 @@ const SNAKES = [
     "id": "persian-gulf-sea-snake",
     "slug": "persian-gulf-sea-snake",
     "continents": [
-      "Africa",
-      "Asia",
-      "Oceania"
+      "Asia"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -8146,11 +8156,14 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Persian_Gulf_Sea_Snake_imported_from_iNaturalist_photo_343059922_on_18_February_2024.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Australia",
+      "Bangladesh",
       "India",
-      "Indonesia",
-      "Madagascar",
-      "South Africa"
+      "Iran",
+      "Malaysia",
+      "Pakistan",
+      "Sri Lanka",
+      "Thailand",
+      "United Arab Emirates"
     ],
     "imagePhotographer": "(c) Анна Митрошенкова, some rights reserved (CC BY)",
     "imageLicense": "CC BY 4.0",
@@ -8214,9 +8227,11 @@ const SNAKES = [
       "Indonesia",
       "Japan",
       "Malaysia",
-      "Papua New Guinea",
+      "Pakistan",
       "Philippines",
-      "Thailand"
+      "Singapore",
+      "Thailand",
+      "Vietnam"
     ],
     "imagePhotographer": "Hugo Innes",
     "imageLicense": "CC BY 4.0",
@@ -8275,12 +8290,18 @@ const SNAKES = [
     "imageCredit": "iNaturalist",
     "countries": [
       "Australia",
+      "Bangladesh",
+      "China",
       "India",
       "Indonesia",
       "Japan",
-      "Malaysia",
+      "Myanmar",
+      "New Caledonia",
       "Papua New Guinea",
       "Philippines",
+      "South Korea",
+      "Sri Lanka",
+      "Taiwan",
       "Thailand"
     ],
     "imagePhotographer": "Joey Santore",
@@ -8340,13 +8361,18 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Diego Delso (CC BY-SA 4.0)",
     "countries": [
       "Australia",
+      "China",
       "India",
       "Indonesia",
       "Japan",
       "Malaysia",
-      "Papua New Guinea",
+      "Myanmar",
       "Philippines",
-      "Thailand"
+      "Singapore",
+      "Sri Lanka",
+      "Taiwan",
+      "Timor-Leste",
+      "Vietnam"
     ],
     "imagePhotographer": "Diego Delso",
     "imageLicense": "CC BY-SA 4.0",
@@ -8465,13 +8491,9 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Australia",
-      "India",
-      "Indonesia",
-      "Japan",
-      "Malaysia",
-      "Papua New Guinea",
+      "New Caledonia",
       "Philippines",
-      "Thailand"
+      "Vietnam"
     ],
     "imagePhotographer": "IG: divecycle",
     "imageLicense": "CC BY-SA 4.0",
@@ -8531,11 +8553,8 @@ const SNAKES = [
     "countries": [
       "France",
       "Germany",
-      "Greece",
       "Italy",
-      "Portugal",
-      "Spain",
-      "United Kingdom"
+      "Spain"
     ],
     "imagePhotographer": "Bernard DUPONT from FRANCE",
     "imageLicense": "CC BY-SA 2.0",
@@ -8564,6 +8583,7 @@ const SNAKES = [
     "id": "nose-horned-viper",
     "slug": "nose-horned-viper",
     "continents": [
+      "Asia",
       "Europe"
     ],
     "lastReviewed": "2026-12-01",
@@ -8593,13 +8613,9 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/3/35/Vipera-ammodytes-ruffoi-weiblich.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "France",
-      "Germany",
+      "Georgia",
       "Greece",
-      "Italy",
-      "Portugal",
-      "Spain",
-      "United Kingdom"
+      "Italy"
     ],
     "imagePhotographer": "Holger Krisp",
     "imageLicense": "CC BY 3.0",
@@ -8628,7 +8644,6 @@ const SNAKES = [
     "id": "meadow-viper",
     "slug": "meadow-viper",
     "continents": [
-      "Asia",
       "Europe"
     ],
     "lastReviewed": "2026-12-01",
@@ -8657,19 +8672,9 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Benny_Trapp_Vipera_ursinii.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Afghanistan",
       "France",
-      "Germany",
       "Greece",
-      "Italy",
-      "Kazakhstan",
-      "Kyrgyzstan",
-      "Portugal",
-      "Spain",
-      "Tajikistan",
-      "Turkmenistan",
-      "United Kingdom",
-      "Uzbekistan"
+      "Italy"
     ],
     "imagePhotographer": "Benny Trapp",
     "imageLicense": "CC BY 3.0",
@@ -8698,7 +8703,8 @@ const SNAKES = [
     "id": "latastes-viper",
     "slug": "latastes-viper",
     "continents": [
-      "Africa"
+      "Africa",
+      "Europe"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -8727,12 +8733,11 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Vivora_de_mijas.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cameroon",
-      "Ghana",
-      "Kenya",
-      "Nigeria",
-      "South Africa",
-      "Tanzania"
+      "Algeria",
+      "Morocco",
+      "Portugal",
+      "Spain",
+      "Tunisia"
     ],
     "imagePhotographer": "Elguerreroalex",
     "imageLicense": "CC BY-SA 3.0",
@@ -8853,7 +8858,6 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/2/22/Vipera_kaznakovi_%285%29.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Armenia",
       "Georgia",
       "Russia",
       "Turkey"
@@ -8917,18 +8921,11 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Viper2.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Afghanistan",
-      "France",
-      "Germany",
-      "Greece",
-      "Italy",
+      "China",
       "Kazakhstan",
       "Kyrgyzstan",
-      "Portugal",
-      "Spain",
+      "Russia",
       "Tajikistan",
-      "Turkmenistan",
-      "United Kingdom",
       "Uzbekistan"
     ],
     "imagePhotographer": "Chasovskikh",
@@ -8958,7 +8955,8 @@ const SNAKES = [
     "id": "levantine-viper",
     "slug": "levantine-viper",
     "continents": [
-      "Asia"
+      "Asia",
+      "Europe"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -8988,15 +8986,18 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Afghanistan",
-      "Israel",
+      "Armenia",
+      "Georgia",
+      "India",
+      "Iran",
       "Jordan",
       "Kazakhstan",
       "Kyrgyzstan",
-      "Oman",
-      "Saudi Arabia",
+      "Pakistan",
+      "Russia",
       "Tajikistan",
+      "Turkey",
       "Turkmenistan",
-      "United Arab Emirates",
       "Uzbekistan",
       "Yemen"
     ],
@@ -9178,8 +9179,6 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Julien Renoult (CC BY 4.0)",
     "countries": [
       "Algeria",
-      "Egypt",
-      "Libya",
       "Morocco",
       "Tunisia"
     ],
@@ -9240,6 +9239,7 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Israel",
+      "Jordan",
       "Palestine"
     ],
     "imagePhotographer": "Guy Haimovitch",
@@ -9299,14 +9299,11 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Cambodia",
+      "China",
       "Indonesia",
-      "Laos",
-      "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
-      "Thailand",
-      "Vietnam"
+      "Taiwan",
+      "Thailand"
     ],
     "imagePhotographer": "Tontanthailand",
     "imageLicense": "CC BY-SA 4.0",
@@ -9367,7 +9364,6 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/2/26/Echis_ocellatus.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cameroon",
       "Ghana",
       "Nigeria"
     ],
@@ -9398,6 +9394,7 @@ const SNAKES = [
     "id": "egyptian-saw-scaled-viper",
     "slug": "egyptian-saw-scaled-viper",
     "continents": [
+      "Africa",
       "Asia"
     ],
     "lastReviewed": "2026-12-01",
@@ -9427,9 +9424,14 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/4/43/Echis_pyramidum-4.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Oman",
+      "Algeria",
+      "Egypt",
+      "Ethiopia",
+      "Kenya",
+      "Libya",
       "Saudi Arabia",
-      "United Arab Emirates",
+      "Tunisia",
+      "Uganda",
       "Yemen"
     ],
     "imagePhotographer": "TimVickers",
@@ -9487,8 +9489,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/4/48/Echis_leucogaster.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cameroon",
-      "Ghana",
+      "Morocco",
       "Nigeria"
     ],
     "imagePhotographer": "B. P. White",
@@ -9518,6 +9519,7 @@ const SNAKES = [
     "id": "painted-saw-scaled-viper",
     "slug": "painted-saw-scaled-viper",
     "continents": [
+      "Africa",
       "Asia"
     ],
     "lastReviewed": "2026-12-01",
@@ -9547,11 +9549,12 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/0/08/%D7%90%D7%A4%D7%A2%D7%94_%D7%9E%D7%92%D7%95%D7%95%D7%9F-2.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
+      "Egypt",
       "Israel",
       "Jordan",
       "Oman",
+      "Palestine",
       "Saudi Arabia",
-      "United Arab Emirates",
       "Yemen"
     ],
     "imagePhotographer": "דוד דוד.. Original uploader was Androctonus at he.wikipedia",
@@ -9610,10 +9613,15 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/Bitis_nasicornis_Nashornviper_%28cropped%29.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
+      "Angola",
       "Cameroon",
       "DR Congo",
       "Ghana",
-      "Nigeria"
+      "Kenya",
+      "Nigeria",
+      "Tanzania",
+      "Uganda",
+      "Zambia"
     ],
     "imagePhotographer": "Holger Krisp",
     "imageLicense": "CC BY 3.0",
@@ -9671,9 +9679,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d6/Viperidae_-_Bitis_gabonica_rhinoceros.JPG",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cameroon",
-      "Ghana",
-      "Nigeria"
+      "Ghana"
     ],
     "imagePhotographer": "Hectonichus",
     "imageLicense": "CC BY-SA 3.0",
@@ -9788,12 +9794,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/6/64/Bitis_atropos_87940987.jpg",
     "imageCredit": "Wikimedia / Marius Burger (CC0)",
     "countries": [
-      "Angola",
-      "Botswana",
       "Mozambique",
-      "Namibia",
       "South Africa",
-      "Zambia",
       "Zimbabwe"
     ],
     "imagePhotographer": "Marius Burger",
@@ -9853,7 +9855,6 @@ const SNAKES = [
     "countries": [
       "Angola",
       "Botswana",
-      "Mozambique",
       "Namibia",
       "South Africa",
       "Zambia",
@@ -9914,13 +9915,8 @@ const SNAKES = [
     "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/609876062/large.jpg",
     "imageCredit": "iNaturalist",
     "countries": [
-      "Angola",
-      "Botswana",
-      "Mozambique",
       "Namibia",
-      "South Africa",
-      "Zambia",
-      "Zimbabwe"
+      "South Africa"
     ],
     "imagePhotographer": "marcus_t",
     "imageLicense": "CC0",
@@ -9977,7 +9973,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Namibian_Sidewinder_Bitis_peringueyi.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Namibia"
+      "Angola"
     ],
     "imagePhotographer": "Jay Iwasaki",
     "imageLicense": "CC BY 2.0",
@@ -10037,7 +10033,11 @@ const SNAKES = [
     "countries": [
       "Angola",
       "Cameroon",
-      "DR Congo"
+      "DR Congo",
+      "Ghana",
+      "Kenya",
+      "Nigeria",
+      "Uganda"
     ],
     "imagePhotographer": "LA Dawson",
     "imageLicense": "CC BY 2.5",
@@ -10094,9 +10094,10 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Atheris_hispida.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Angola",
-      "Cameroon",
-      "DR Congo"
+      "DR Congo",
+      "Kenya",
+      "Tanzania",
+      "Uganda"
     ],
     "imagePhotographer": "Bree Mc, soulsurvivor08 at flickr.com",
     "imageLicense": "CC BY 2.0",
@@ -10154,9 +10155,9 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Atheris_nitschei.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Angola",
-      "Cameroon",
-      "DR Congo"
+      "DR Congo",
+      "Tanzania",
+      "Uganda"
     ],
     "imagePhotographer": "Esquilo",
     "imageLicense": "CC BY-SA 3.0",
@@ -10274,17 +10275,8 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Argentina",
-      "Bolivia",
       "Brazil",
-      "Colombia",
-      "Ecuador",
-      "French Guiana",
-      "Guyana",
-      "Paraguay",
-      "Peru",
-      "Suriname",
-      "Uruguay",
-      "Venezuela"
+      "Paraguay"
     ],
     "imagePhotographer": "Leandro Avelar",
     "imageLicense": "CC BY-SA 4.0",
@@ -10343,17 +10335,8 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Argentina",
-      "Bolivia",
       "Brazil",
-      "Colombia",
-      "Ecuador",
-      "French Guiana",
-      "Guyana",
-      "Paraguay",
-      "Peru",
-      "Suriname",
-      "Uruguay",
-      "Venezuela"
+      "Paraguay"
     ],
     "imagePhotographer": "Wanderbio",
     "imageLicense": "Public domain",
@@ -10412,17 +10395,9 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Argentina",
-      "Bolivia",
       "Brazil",
-      "Colombia",
-      "Ecuador",
-      "French Guiana",
-      "Guyana",
       "Paraguay",
-      "Peru",
-      "Suriname",
-      "Uruguay",
-      "Venezuela"
+      "Uruguay"
     ],
     "imagePhotographer": "Gionorossi",
     "imageLicense": "CC BY-SA 4.0",
@@ -10480,17 +10455,14 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Bothrops_atrox_113840233.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Argentina",
       "Bolivia",
       "Brazil",
       "Colombia",
       "Ecuador",
       "French Guiana",
       "Guyana",
-      "Paraguay",
       "Peru",
       "Suriname",
-      "Uruguay",
       "Venezuela"
     ],
     "imagePhotographer": "Darío De la Fuente",
@@ -10549,7 +10521,10 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/9/9e/BrazilianLancehead.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Brazil"
+      "Argentina",
+      "Bolivia",
+      "Brazil",
+      "Paraguay"
     ],
     "imagePhotographer": "(Greg Hume)",
     "imageLicense": "CC BY 3.0",
@@ -10607,17 +10582,7 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Argentina",
-      "Bolivia",
-      "Brazil",
-      "Colombia",
-      "Ecuador",
-      "French Guiana",
-      "Guyana",
-      "Paraguay",
-      "Peru",
-      "Suriname",
-      "Uruguay",
-      "Venezuela"
+      "Brazil"
     ],
     "imagePhotographer": "Daderot",
     "imageLicense": "CC0",
@@ -10678,7 +10643,9 @@ const SNAKES = [
       "Brazil",
       "Colombia",
       "Ecuador",
+      "Guyana",
       "Peru",
+      "Suriname",
       "Venezuela"
     ],
     "imagePhotographer": "Santiagoper",
@@ -10740,6 +10707,8 @@ const SNAKES = [
       "Brazil",
       "Colombia",
       "Ecuador",
+      "French Guiana",
+      "Guyana",
       "Peru",
       "Venezuela"
     ],
@@ -10770,7 +10739,7 @@ const SNAKES = [
     "id": "eyelash-viper",
     "slug": "eyelash-viper",
     "continents": [
-      "North America"
+      "South America"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -10799,13 +10768,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Bothriechis_schlegelii_from_Antioquia_department%2C_Colombia%2C_in_life.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Belize",
-      "Costa Rica",
-      "Guatemala",
-      "Honduras",
-      "Mexico",
-      "Nicaragua",
-      "Panama"
+      "Colombia"
     ],
     "imagePhotographer": "Alejandro Arteaga, R. Alexander Pyron, Abel Batista, Jose Vieira, Elson Meneses Pelayo, Eric N. Smith, César L. Barrio Amorós, Claudia Koch, Stefanie Agne, Jorge H. Valencia, Lucas Bustamante, Kyle J. Harris",
     "imageLicense": "CC BY 4.0",
@@ -10923,12 +10886,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/2/21/Bothriechis_nigroviridis_351398117.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Belize",
       "Costa Rica",
-      "Guatemala",
-      "Honduras",
-      "Mexico",
-      "Nicaragua",
       "Panama"
     ],
     "imagePhotographer": "Wouter Beukema",
@@ -11049,13 +11007,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/0/0b/Godman%27s-groefkopadder-2.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Belize",
-      "Costa Rica",
       "Guatemala",
-      "Honduras",
-      "Mexico",
-      "Nicaragua",
-      "Panama"
+      "Mexico"
     ],
     "imagePhotographer": "Patrick Gijsbers",
     "imageLicense": "CC BY-SA 4.0",
@@ -11112,13 +11065,11 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/6/67/Porthidium_ophryomegas.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Belize",
       "Costa Rica",
       "Guatemala",
       "Honduras",
       "Mexico",
-      "Nicaragua",
-      "Panama"
+      "Nicaragua"
     ],
     "imagePhotographer": "Goodshort",
     "imageLicense": "CC BY-SA 3.0",
@@ -11176,13 +11127,9 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/2/29/Agkistrodon_bilineatus_2.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Belize",
-      "Costa Rica",
       "Guatemala",
       "Honduras",
-      "Mexico",
-      "Nicaragua",
-      "Panama"
+      "Mexico"
     ],
     "imagePhotographer": "User:Haplochromis",
     "imageLicense": "CC BY-SA 3.0",
@@ -11359,7 +11306,6 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Canada",
-      "Mexico",
       "United States"
     ],
     "imagePhotographer": "Connor Long",
@@ -11592,6 +11538,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/7/70/Crotalus_cerastes_mesquite_springs_CA-2.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
+      "Mexico",
       "United States"
     ],
     "imagePhotographer": "derivative work: Victorrocha (talk · contribs) Crotalus_cerastes_mesquite_springs_CA.JPG: Tigerhawkvok (talk · contribs)",
@@ -11707,7 +11654,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c0/Crotalus_pricei_pricei.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Mexico"
+      "Mexico",
+      "United States"
     ],
     "imagePhotographer": "Juan Cruzado Cortés",
     "imageLicense": "CC BY-SA 4.0",
@@ -11764,7 +11712,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/4/45/Crotalus_willardi_%2810.3897-zookeys.658.10665%29_Figure_5.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Mexico"
+      "Mexico",
+      "United States"
     ],
     "imagePhotographer": "Robert Bryson",
     "imageLicense": "CC BY 4.0",
@@ -11822,7 +11771,8 @@ const SNAKES = [
     "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/764232193/large.jpg",
     "imageCredit": "iNaturalist",
     "countries": [
-      "Mexico"
+      "Mexico",
+      "United States"
     ],
     "imagePhotographer": "biobr1",
     "imageLicense": "CC BY 4.0",
@@ -11884,7 +11834,6 @@ const SNAKES = [
       "Bolivia",
       "Brazil",
       "Colombia",
-      "Ecuador",
       "French Guiana",
       "Guyana",
       "Paraguay",
@@ -12179,6 +12128,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/0/0c/Sistrurus_catetanus_tergeminus_by_LA_Dawson.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
+      "Mexico",
       "United States"
     ],
     "imagePhotographer": "LA Dawson",
@@ -12236,14 +12186,11 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Trimeresurus_stejnegeri.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cambodia",
-      "Indonesia",
+      "China",
+      "India",
       "Laos",
-      "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
-      "Thailand",
+      "Taiwan",
       "Vietnam"
     ],
     "imagePhotographer": "Evan Pickett",
@@ -12361,15 +12308,11 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Mangrove_Pit_Viper.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cambodia",
       "Indonesia",
-      "Laos",
       "Malaysia",
       "Myanmar",
-      "Philippines",
       "Singapore",
-      "Thailand",
-      "Vietnam"
+      "Thailand"
     ],
     "imagePhotographer": "Psumuseum",
     "imageLicense": "CC BY-SA 3.0",
@@ -12426,15 +12369,15 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/0/03/Trimeresurus_popeiorum%2C_Pope%27s_pit_viper_-_Doi_Phu_Kha_National_Park_%2846846412805%29.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cambodia",
-      "Indonesia",
+      "Bangladesh",
+      "Bhutan",
+      "China",
+      "India",
       "Laos",
       "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
-      "Thailand",
-      "Vietnam"
+      "Nepal",
+      "Thailand"
     ],
     "imagePhotographer": "Rushenb",
     "imageLicense": "CC BY-SA 2.0",
@@ -12491,15 +12434,12 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Trimeresurus_erythrurus_crotale_bambous_41.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cambodia",
-      "Indonesia",
-      "Laos",
-      "Malaysia",
+      "Bangladesh",
+      "Bhutan",
+      "India",
       "Myanmar",
-      "Philippines",
-      "Singapore",
-      "Thailand",
-      "Vietnam"
+      "Nepal",
+      "Thailand"
     ],
     "imagePhotographer": "Patrick JEAN",
     "imageLicense": "Attribution",
@@ -12556,7 +12496,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/7/76/White-lipped_Island_Pitviper%2C_Komodo%2C_ID-NT-MB%2C_ID-NT%2C_ID_imported_from_iNaturalist_photo_414496582.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Indonesia"
+      "Indonesia",
+      "Timor-Leste"
     ],
     "imagePhotographer": "no rights reserved",
     "imageLicense": "CC0",
@@ -12727,15 +12668,10 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/b/be/Trimeresurus_hageni_2002_Indonesia_stamp.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cambodia",
       "Indonesia",
-      "Laos",
       "Malaysia",
-      "Myanmar",
-      "Philippines",
       "Singapore",
-      "Thailand",
-      "Vietnam"
+      "Thailand"
     ],
     "imageLicense": "Public domain",
     "imageLicenseUrl": "https://commons.wikimedia.org/wiki/File:Trimeresurus_hageni_2002_Indonesia_stamp.jpg",
@@ -12791,13 +12727,14 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b2/Indo-malayan_Mountain_Pitviper_%28Ovophis_monticola_convictus%29_%2818085351724%29.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
+      "Bhutan",
       "Cambodia",
-      "Indonesia",
+      "China",
+      "India",
       "Laos",
       "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
+      "Nepal",
       "Thailand",
       "Vietnam"
     ],
@@ -12856,13 +12793,12 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/4/40/Trimeresurus_mucrosquamatus_Taiwan.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cambodia",
-      "Indonesia",
+      "China",
+      "India",
+      "Japan",
       "Laos",
-      "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
+      "Taiwan",
       "Thailand",
       "Vietnam"
     ],
@@ -12982,7 +12918,12 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/6/6e/Protobothropsjerdonii.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "China"
+      "Bhutan",
+      "China",
+      "India",
+      "Myanmar",
+      "Nepal",
+      "Vietnam"
     ],
     "imagePhotographer": "Stickpen",
     "imageLicense": "Public domain",
@@ -13011,7 +12952,8 @@ const SNAKES = [
     "id": "japanese-mamushi",
     "slug": "japanese-mamushi",
     "continents": [
-      "Asia"
+      "Asia",
+      "Europe"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -13040,8 +12982,8 @@ const SNAKES = [
     "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/740171705/large.jpg",
     "imageCredit": "iNaturalist",
     "countries": [
-      "China",
-      "Japan"
+      "Japan",
+      "Russia"
     ],
     "imagePhotographer": "watcherwoman",
     "imageLicense": "CC0",
@@ -13073,7 +13015,8 @@ const SNAKES = [
     "id": "short-tailed-mamushi",
     "slug": "short-tailed-mamushi",
     "continents": [
-      "Asia"
+      "Asia",
+      "Europe"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "requires expert review",
@@ -13102,9 +13045,8 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "China",
-      "Japan",
-      "South Korea",
-      "Taiwan"
+      "Russia",
+      "South Korea"
     ],
     "imagePhotographer": "Kim, Hyun-tae",
     "imageLicense": "CC BY 4.0",
@@ -13133,7 +13075,8 @@ const SNAKES = [
     "id": "central-asian-pit-viper",
     "slug": "central-asian-pit-viper",
     "continents": [
-      "Asia"
+      "Asia",
+      "Europe"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -13161,12 +13104,9 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/3/31/Gloydius_intermedius_by_Nick_Longrich.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Afghanistan",
-      "Kazakhstan",
-      "Kyrgyzstan",
-      "Tajikistan",
-      "Turkmenistan",
-      "Uzbekistan"
+      "China",
+      "Russia",
+      "South Korea"
     ],
     "imagePhotographer": "NickLongrich",
     "imageLicense": "CC BY-SA 4.0",
@@ -13195,7 +13135,8 @@ const SNAKES = [
     "id": "halys-pit-viper",
     "slug": "halys-pit-viper",
     "continents": [
-      "Asia"
+      "Asia",
+      "Europe"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -13224,8 +13165,11 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Afghanistan",
+      "China",
+      "Iran",
       "Kazakhstan",
       "Kyrgyzstan",
+      "Russia",
       "Tajikistan",
       "Turkmenistan",
       "Uzbekistan"
@@ -13286,14 +13230,9 @@ const SNAKES = [
     "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/752125947/large.jpg",
     "imageCredit": "iNaturalist",
     "countries": [
-      "Cambodia",
-      "Indonesia",
+      "China",
       "Laos",
-      "Malaysia",
-      "Myanmar",
-      "Philippines",
-      "Singapore",
-      "Thailand",
+      "Taiwan",
       "Vietnam"
     ],
     "imagePhotographer": "max_tibby",
@@ -13354,15 +13293,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Azemiops_feae_in_China.jpg",
     "imageCredit": "Wikimedia / Max Tibby (CC0)",
     "countries": [
-      "Cambodia",
       "China",
-      "Indonesia",
-      "Laos",
-      "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
-      "Thailand",
       "Vietnam"
     ],
     "imagePhotographer": "Max Tibby",
@@ -13425,7 +13357,6 @@ const SNAKES = [
       "Cameroon",
       "DR Congo",
       "Ethiopia",
-      "Ghana",
       "Kenya",
       "Mozambique",
       "Namibia",
@@ -13491,9 +13422,13 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/Causus_maculatus_in_Gabon.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
+      "Angola",
       "Cameroon",
+      "DR Congo",
+      "Ethiopia",
       "Ghana",
-      "Nigeria"
+      "Nigeria",
+      "Uganda"
     ],
     "imagePhotographer": "Ryan van Huyssteen",
     "imageLicense": "CC BY 4.0",
@@ -13613,12 +13548,13 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Pseudocerastes_persicus_By_Omid_Mozaffar_%2849819697863%29.jpg",
     "imageCredit": "Wikimedia / Omid Mozaffari (CC BY 2.0)",
     "countries": [
-      "Israel",
+      "Afghanistan",
+      "Iran",
       "Jordan",
       "Oman",
+      "Pakistan",
       "Saudi Arabia",
-      "United Arab Emirates",
-      "Yemen"
+      "United Arab Emirates"
     ],
     "imagePhotographer": "Omid Mozaffari",
     "imageLicense": "CC BY 2.0",
@@ -13736,14 +13672,9 @@ const SNAKES = [
       "Algeria",
       "Egypt",
       "Israel",
-      "Jordan",
       "Libya",
       "Morocco",
-      "Oman",
-      "Saudi Arabia",
-      "Tunisia",
-      "United Arab Emirates",
-      "Yemen"
+      "Tunisia"
     ],
     "imageLicense": "CC BY-SA 2.5",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
@@ -13799,6 +13730,9 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/7/73/Cerastes_gasperetti_%28hornless%29.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
+      "Iran",
+      "Israel",
+      "Jordan",
       "Oman",
       "Saudi Arabia",
       "United Arab Emirates",
@@ -13859,17 +13793,14 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/3/35/Mexican_vine_snake.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Argentina",
       "Bolivia",
       "Brazil",
       "Colombia",
       "Ecuador",
       "French Guiana",
       "Guyana",
-      "Paraguay",
       "Peru",
       "Suriname",
-      "Uruguay",
       "Venezuela"
     ],
     "imagePhotographer": "The Cosmonaut",
@@ -13899,6 +13830,7 @@ const SNAKES = [
     "id": "green-vine-snake",
     "slug": "green-vine-snake",
     "continents": [
+      "North America",
       "South America"
     ],
     "lastReviewed": "2026-12-01",
@@ -13927,17 +13859,21 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Oxybelis_fulgidus_%28Yasuni%29.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Argentina",
+      "Belize",
       "Bolivia",
       "Brazil",
       "Colombia",
+      "Costa Rica",
       "Ecuador",
       "French Guiana",
+      "Guatemala",
       "Guyana",
-      "Paraguay",
+      "Honduras",
+      "Mexico",
+      "Nicaragua",
+      "Panama",
       "Peru",
       "Suriname",
-      "Uruguay",
       "Venezuela"
     ],
     "imagePhotographer": "Geoff Gallice",
@@ -13995,15 +13931,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/d/de/Davidraju_Vine_snake.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cambodia",
-      "Indonesia",
-      "Laos",
-      "Malaysia",
-      "Myanmar",
-      "Philippines",
-      "Singapore",
-      "Thailand",
-      "Vietnam"
+      "Bhutan",
+      "Sri Lanka"
     ],
     "imagePhotographer": "Davidvraju",
     "imageLicense": "CC BY-SA 4.0",
@@ -14064,7 +13993,10 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/d/de/Ahaetulla-prasina-kaeng-krachan-national-park.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
+      "Bangladesh",
+      "Bhutan",
       "Cambodia",
+      "China",
       "Indonesia",
       "Laos",
       "Malaysia",
@@ -14132,11 +14064,6 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Ahaetulla_pulverulenta5.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Bangladesh",
-      "Bhutan",
-      "India",
-      "Nepal",
-      "Pakistan",
       "Sri Lanka"
     ],
     "imagePhotographer": "Gihan Jayaweera",
@@ -14194,10 +14121,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/3/3c/Thelotornis_capensis_capensis_15216611.jpg",
     "imageCredit": "Wikimedia / Wynand Uys (CC BY 4.0)",
     "countries": [
-      "Ethiopia",
-      "Kenya",
-      "Tanzania",
-      "Uganda"
+      "Mozambique",
+      "South Africa"
     ],
     "imagePhotographer": "Wynand Uys",
     "imageLicense": "CC BY 4.0",
@@ -14257,10 +14182,15 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/a/aa/NHM_London_Twig_snake_%28Thelotornis_kirtlandii%29.jpg",
     "imageCredit": "Wikimedia / Chipmunkdavis (CC BY-SA 3.0)",
     "countries": [
+      "Angola",
       "Cameroon",
       "DR Congo",
       "Ghana",
-      "Nigeria"
+      "Kenya",
+      "Nigeria",
+      "Tanzania",
+      "Uganda",
+      "Zambia"
     ],
     "imagePhotographer": "Chipmunkdavis",
     "imageLicense": "CC BY-SA 3.0",
@@ -14319,9 +14249,7 @@ const SNAKES = [
     "countries": [
       "Cambodia",
       "Indonesia",
-      "Laos",
       "Malaysia",
-      "Myanmar",
       "Philippines",
       "Singapore",
       "Thailand",
@@ -14382,11 +14310,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Forsten%E2%80%99s_Cat_Snake.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Bangladesh",
-      "Bhutan",
       "India",
       "Nepal",
-      "Pakistan",
       "Sri Lanka"
     ],
     "imagePhotographer": "Jidnesh Doshi",
@@ -14454,8 +14379,7 @@ const SNAKES = [
       "Myanmar",
       "Philippines",
       "Singapore",
-      "Thailand",
-      "Vietnam"
+      "Thailand"
     ],
     "imagePhotographer": "Bjørn Christian Tørrissen",
     "imageLicense": "CC BY-SA 3.0",
@@ -14512,12 +14436,16 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/7/72/Common_Cat_Snake_02.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
+      "Afghanistan",
       "Bangladesh",
-      "Bhutan",
       "India",
+      "Iran",
       "Nepal",
       "Pakistan",
-      "Sri Lanka"
+      "Sri Lanka",
+      "Tajikistan",
+      "Turkmenistan",
+      "Uzbekistan"
     ],
     "imagePhotographer": "Jidnesh Doshi",
     "imageLicense": "CC BY-SA 4.0",
@@ -14578,13 +14506,15 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Boiga_ochracea_Tawny_Cat_snake_by_Ashahar_alias_Krishna_Khan.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
+      "Bangladesh",
+      "Bhutan",
       "Cambodia",
+      "China",
+      "India",
       "Indonesia",
       "Laos",
       "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
       "Thailand",
       "Vietnam"
     ],
@@ -14643,15 +14573,11 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/6/6f/Chrysopelea_pelias.jpg",
     "imageCredit": "Wikimedia / Fauché Joël (CC BY-SA 4.0)",
     "countries": [
-      "Cambodia",
       "Indonesia",
-      "Laos",
       "Malaysia",
       "Myanmar",
-      "Philippines",
       "Singapore",
-      "Thailand",
-      "Vietnam"
+      "Thailand"
     ],
     "imagePhotographer": "Fauché Joël",
     "imageLicense": "CC BY-SA 4.0",
@@ -14708,13 +14634,17 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Chrysopelea_ornata.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
+      "Bangladesh",
+      "Bhutan",
       "Cambodia",
-      "Indonesia",
+      "China",
+      "India",
       "Laos",
       "Malaysia",
       "Myanmar",
+      "Nepal",
       "Philippines",
-      "Singapore",
+      "Sri Lanka",
       "Thailand",
       "Vietnam"
     ],
@@ -14774,6 +14704,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/6/68/Thamnophis_sirtalis_ssp._sirtalis_-_Eastern_Garter_Snake.jpg",
     "imageCredit": "Wikimedia / Jasper Shide (CC0)",
     "countries": [
+      "Bahamas",
       "Canada",
       "Mexico",
       "United States"
@@ -14892,7 +14823,6 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Ryan Hodnett (CC BY-SA 4.0)",
     "countries": [
       "Canada",
-      "Mexico",
       "United States"
     ],
     "imagePhotographer": "Ryan Hodnett",
@@ -14948,7 +14878,12 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/4/42/Thamnophis_marcianus.jpg",
     "imageCredit": "Wikimedia / The original uploader was Dawson at English Wikipedia. (CC BY-SA 2.5)",
     "countries": [
+      "Belize",
+      "Costa Rica",
+      "Guatemala",
+      "Honduras",
       "Mexico",
+      "Nicaragua",
       "United States"
     ],
     "imagePhotographer": "The original uploader was Dawson at English Wikipedia.",
@@ -15006,6 +14941,7 @@ const SNAKES = [
     "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/198456500/large.jpg",
     "imageCredit": "iNaturalist",
     "countries": [
+      "Canada",
       "United States"
     ],
     "imagePhotographer": "evangrimes",
@@ -15327,6 +15263,7 @@ const SNAKES = [
     "id": "aesculapian-snake",
     "slug": "aesculapian-snake",
     "continents": [
+      "Asia",
       "Europe"
     ],
     "lastReviewed": "2026-12-01",
@@ -15354,11 +15291,14 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Arthur Badel (CC BY 4.0)",
     "countries": [
       "France",
+      "Georgia",
       "Germany",
       "Greece",
+      "Iran",
       "Italy",
-      "Portugal",
+      "Russia",
       "Spain",
+      "Turkey",
       "United Kingdom"
     ],
     "imagePhotographer": "Arthur Badel",
@@ -15414,13 +15354,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b0/Four-lined_Snake_%28Elaphe_quatuorlineata%29_%28Captive_specimen%29_%2830474530948%29.jpg",
     "imageCredit": "Wikimedia / Bernard DUPONT from FRANCE (CC BY-SA 2.0)",
     "countries": [
-      "France",
-      "Germany",
       "Greece",
-      "Italy",
-      "Portugal",
-      "Spain",
-      "United Kingdom"
+      "Italy"
     ],
     "imagePhotographer": "Bernard DUPONT from FRANCE",
     "imageLicense": "CC BY-SA 2.0",
@@ -15449,6 +15384,7 @@ const SNAKES = [
     "id": "leopard-snake",
     "slug": "leopard-snake",
     "continents": [
+      "Asia",
       "Europe"
     ],
     "lastReviewed": "2026-12-01",
@@ -15475,13 +15411,9 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/7/73/Zamenis_situla_181473159.jpg",
     "imageCredit": "Wikimedia / Stephan Kleinfelder (CC0)",
     "countries": [
-      "France",
-      "Germany",
       "Greece",
       "Italy",
-      "Portugal",
-      "Spain",
-      "United Kingdom"
+      "Turkey"
     ],
     "imagePhotographer": "Stephan Kleinfelder",
     "imageLicense": "CC0",
@@ -15510,6 +15442,7 @@ const SNAKES = [
     "id": "grass-snake",
     "slug": "grass-snake",
     "continents": [
+      "Asia",
       "Europe"
     ],
     "lastReviewed": "2026-12-01",
@@ -15544,13 +15477,18 @@ const SNAKES = [
     "imageModification": "share-alike",
     "imageAttribution": "(c) Andreas Eichler, some rights reserved (CC BY-SA)",
     "countries": [
+      "Armenia",
+      "China",
       "France",
+      "Georgia",
       "Germany",
       "Greece",
+      "Iran",
       "Italy",
-      "Portugal",
-      "Spain",
-      "United Kingdom"
+      "Kazakhstan",
+      "Kyrgyzstan",
+      "Russia",
+      "Turkmenistan"
     ],
     "references": [
       {
@@ -15571,6 +15509,8 @@ const SNAKES = [
     "id": "dice-snake",
     "slug": "dice-snake",
     "continents": [
+      "Africa",
+      "Asia",
       "Europe"
     ],
     "lastReviewed": "2026-12-01",
@@ -15597,13 +15537,26 @@ const SNAKES = [
     "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/767983687/large.jpg",
     "imageCredit": "iNaturalist",
     "countries": [
+      "Afghanistan",
+      "Armenia",
+      "Egypt",
       "France",
+      "Georgia",
       "Germany",
       "Greece",
+      "Iran",
+      "Israel",
       "Italy",
-      "Portugal",
-      "Spain",
-      "United Kingdom"
+      "Jordan",
+      "Kazakhstan",
+      "Kyrgyzstan",
+      "Pakistan",
+      "Palestine",
+      "Russia",
+      "Tajikistan",
+      "Turkey",
+      "Turkmenistan",
+      "Uzbekistan"
     ],
     "imagePhotographer": "galyna_mykytynets",
     "imageLicense": "CC BY 4.0",
@@ -15632,6 +15585,7 @@ const SNAKES = [
     "id": "viperine-water-snake",
     "slug": "viperine-water-snake",
     "continents": [
+      "Africa",
       "Europe"
     ],
     "lastReviewed": "2026-12-01",
@@ -15658,13 +15612,14 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Natrix_maura_-_tongue_out.jpg",
     "imageCredit": "Wikimedia / 5snake5 (CC0)",
     "countries": [
+      "Algeria",
       "France",
-      "Germany",
-      "Greece",
       "Italy",
+      "Libya",
+      "Morocco",
       "Portugal",
       "Spain",
-      "United Kingdom"
+      "Tunisia"
     ],
     "imagePhotographer": "5snake5",
     "imageLicense": "CC0",
@@ -15721,9 +15676,7 @@ const SNAKES = [
     "countries": [
       "France",
       "Germany",
-      "Greece",
       "Italy",
-      "Portugal",
       "Spain",
       "United Kingdom"
     ],
@@ -15781,7 +15734,6 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Yann Kemper (CC0)",
     "countries": [
       "Canada",
-      "Mexico",
       "United States"
     ],
     "imagePhotographer": "Yann Kemper",
@@ -15921,7 +15873,8 @@ const SNAKES = [
     "id": "red-banded-snake",
     "slug": "red-banded-snake",
     "continents": [
-      "Asia"
+      "Asia",
+      "Europe"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -15948,9 +15901,11 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Kim, Hyun-tae (CC BY 4.0)",
     "countries": [
       "China",
-      "Japan",
+      "Laos",
+      "Russia",
       "South Korea",
-      "Taiwan"
+      "Taiwan",
+      "Vietnam"
     ],
     "imagePhotographer": "Kim, Hyun-tae",
     "imageLicense": "CC BY 4.0",
@@ -15979,7 +15934,8 @@ const SNAKES = [
     "id": "house-wolf-snake",
     "slug": "house-wolf-snake",
     "continents": [
-      "Asia"
+      "Asia",
+      "Oceania"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -16005,7 +15961,9 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Lycodon_capucinus.jpg",
     "imageCredit": "Wikimedia / Mark O’Shea (CC BY 3.0)",
     "countries": [
+      "Australia",
       "Cambodia",
+      "China",
       "Indonesia",
       "Laos",
       "Malaysia",
@@ -16013,6 +15971,7 @@ const SNAKES = [
       "Philippines",
       "Singapore",
       "Thailand",
+      "Timor-Leste",
       "Vietnam"
     ],
     "imagePhotographer": "Mark O’Shea",
@@ -16073,15 +16032,12 @@ const SNAKES = [
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
     "imageCredit": "Wikimedia (CC BY-SA 3.0)",
     "countries": [
-      "Cambodia",
+      "China",
       "Indonesia",
-      "Laos",
       "Malaysia",
-      "Myanmar",
-      "Philippines",
       "Singapore",
       "Thailand",
-      "Vietnam"
+      "Timor-Leste"
     ],
     "imageSource": "https://commons.wikimedia.org/wiki/File:COLLECTIE_TROPENMUSEUM_Volwassen_Lycodon_subcinctus_ongevaarlijk_TMnr_10006443.jpg",
     "mediaType": "photo",
@@ -16135,10 +16091,10 @@ const SNAKES = [
     "countries": [
       "Bangladesh",
       "Bhutan",
+      "China",
       "India",
-      "Nepal",
-      "Pakistan",
-      "Sri Lanka"
+      "Myanmar",
+      "Nepal"
     ],
     "imagePhotographer": "Anirban Chaudhuri",
     "imageLicense": "CC BY 4.0",
@@ -16194,10 +16150,7 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Dr. Raju Kasambe (CC BY-SA 4.0)",
     "countries": [
       "Bangladesh",
-      "Bhutan",
       "India",
-      "Nepal",
-      "Pakistan",
       "Sri Lanka"
     ],
     "imagePhotographer": "Dr. Raju Kasambe",
@@ -16254,10 +16207,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d2/Oligodon_taeniolatus_2.JPG",
     "imageCredit": "Wikimedia / Dhaval Momaya (CC BY-SA 3.0)",
     "countries": [
-      "Bangladesh",
-      "Bhutan",
+      "Afghanistan",
       "India",
-      "Nepal",
       "Pakistan",
       "Sri Lanka"
     ],
@@ -16314,15 +16265,10 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Striped_Kukri_Snake_%28Oligodon_octolineatus%29_%286749987741%29.jpg",
     "imageCredit": "Wikimedia / Bernard DUPONT from FRANCE (CC BY-SA 2.0)",
     "countries": [
-      "Cambodia",
       "Indonesia",
-      "Laos",
       "Malaysia",
-      "Myanmar",
       "Philippines",
-      "Singapore",
-      "Thailand",
-      "Vietnam"
+      "Singapore"
     ],
     "imagePhotographer": "Bernard DUPONT from FRANCE",
     "imageLicense": "CC BY-SA 2.0",
@@ -16378,12 +16324,9 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Bernard DUPONT from FRANCE (CC BY-SA 2.0)",
     "countries": [
       "Cambodia",
-      "Indonesia",
+      "China",
       "Laos",
-      "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
       "Thailand",
       "Vietnam"
     ],
@@ -16441,6 +16384,8 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Scott Loarie (CC0)",
     "countries": [
       "Cambodia",
+      "China",
+      "India",
       "Indonesia",
       "Laos",
       "Malaysia",
@@ -16505,11 +16450,7 @@ const SNAKES = [
     "countries": [
       "Cambodia",
       "Indonesia",
-      "Laos",
       "Malaysia",
-      "Myanmar",
-      "Philippines",
-      "Singapore",
       "Thailand",
       "Vietnam"
     ],
@@ -16571,13 +16512,19 @@ const SNAKES = [
     "imageCredit": "Wikimedia / coenobita (CC BY 4.0)",
     "countries": [
       "Australia",
+      "Cambodia",
+      "China",
       "India",
       "Indonesia",
-      "Japan",
       "Malaysia",
+      "Myanmar",
       "Papua New Guinea",
       "Philippines",
-      "Thailand"
+      "Singapore",
+      "Sri Lanka",
+      "Thailand",
+      "Timor-Leste",
+      "Vietnam"
     ],
     "imagePhotographer": "coenobita",
     "imageLicense": "CC BY 4.0",
@@ -16692,15 +16639,12 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Cerberus_rynchops_Andamans.jpg",
     "imageCredit": "Wikimedia / Swati Sidhu (CC BY-SA 4.0)",
     "countries": [
-      "Cambodia",
-      "Indonesia",
-      "Laos",
+      "Bangladesh",
+      "India",
       "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
       "Thailand",
-      "Vietnam"
+      "Timor-Leste"
     ],
     "imagePhotographer": "Swati Sidhu",
     "imageLicense": "CC BY-SA 4.0",
@@ -16761,8 +16705,6 @@ const SNAKES = [
       "Indonesia",
       "Laos",
       "Malaysia",
-      "Myanmar",
-      "Philippines",
       "Singapore",
       "Thailand",
       "Vietnam"
@@ -16824,8 +16766,7 @@ const SNAKES = [
     "imageCredit": "iNaturalist / Kjell Hensen (CC BY-NC 4.0)",
     "countries": [
       "Australia",
-      "Indonesia",
-      "Papua New Guinea"
+      "Indonesia"
     ],
     "imagePhotographer": "Kjell Hensen",
     "imageLicense": "CC BY-NC 4.0",
@@ -16882,15 +16823,9 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Psammodynastes_pictus_-_Sarawak_-_Shreeram_M_V.jpg",
     "imageCredit": "Wikimedia / Mvshreeram (CC BY-SA 4.0)",
     "countries": [
-      "Cambodia",
       "Indonesia",
-      "Laos",
       "Malaysia",
-      "Myanmar",
-      "Philippines",
-      "Singapore",
-      "Thailand",
-      "Vietnam"
+      "Singapore"
     ],
     "imagePhotographer": "Mvshreeram",
     "imageLicense": "CC BY-SA 4.0",
@@ -16920,7 +16855,6 @@ const SNAKES = [
     "slug": "montpellier-snake",
     "continents": [
       "Africa",
-      "Asia",
       "Europe"
     ],
     "lastReviewed": "2026-12-01",
@@ -16950,18 +16884,12 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Samuel GUIRAUDOU (CC BY 4.0)",
     "countries": [
       "Algeria",
-      "Egypt",
       "France",
-      "Germany",
-      "Greece",
       "Italy",
-      "Libya",
       "Morocco",
       "Portugal",
       "Spain",
-      "Tunisia",
-      "Turkey",
-      "United Kingdom"
+      "Tunisia"
     ],
     "imagePhotographer": "Samuel GUIRAUDOU",
     "imageLicense": "CC BY 4.0",
@@ -17018,21 +16946,9 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/2/29/Psammophis_phillipsii_Olive_Grass_Racer_2.jpg",
     "imageCredit": "Wikimedia / https://www.inaturalist.org/people/davehb (CC BY 4.0)",
     "countries": [
-      "Angola",
-      "Botswana",
-      "Cameroon",
-      "DR Congo",
-      "Ethiopia",
       "Ghana",
-      "Kenya",
-      "Mozambique",
-      "Namibia",
       "Nigeria",
-      "South Africa",
-      "Tanzania",
-      "Uganda",
-      "Zambia",
-      "Zimbabwe"
+      "Tanzania"
     ],
     "imagePhotographer": "https://www.inaturalist.org/people/davehb",
     "imageLicense": "CC BY 4.0",
@@ -17090,15 +17006,22 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/9/90/Psammophis_schokari_5.jpg",
     "imageCredit": "Wikimedia / Bikerhiker75 (CC BY-SA 4.0)",
     "countries": [
+      "Afghanistan",
       "Algeria",
       "Egypt",
+      "Ethiopia",
+      "India",
+      "Iran",
       "Israel",
       "Jordan",
       "Libya",
       "Morocco",
+      "Nigeria",
       "Oman",
+      "Pakistan",
+      "Palestine",
       "Saudi Arabia",
-      "Tunisia",
+      "Turkmenistan",
       "United Arab Emirates",
       "Yemen"
     ],
@@ -17157,18 +17080,9 @@ const SNAKES = [
     "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/121496994/large.jpg",
     "imageCredit": "iNaturalist",
     "countries": [
-      "Bangladesh",
-      "Bhutan",
+      "Afghanistan",
       "India",
-      "Israel",
-      "Jordan",
-      "Nepal",
-      "Oman",
-      "Pakistan",
-      "Saudi Arabia",
-      "Sri Lanka",
-      "United Arab Emirates",
-      "Yemen"
+      "Pakistan"
     ],
     "imagePhotographer": "viraljoshi",
     "imageLicense": "CC BY 4.0",
@@ -17223,11 +17137,10 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Dasypeltis_medici.jpg",
     "imageCredit": "Wikimedia / Giovanni Giuseppe Bianconi (1809-1878) (Public domain)",
     "countries": [
-      "Angola",
-      "Botswana",
+      "Kenya",
       "Mozambique",
-      "Namibia",
       "South Africa",
+      "Tanzania",
       "Zambia",
       "Zimbabwe"
     ],
@@ -17284,6 +17197,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/2/2b/Dasypeltis_atra5.jpg",
     "imageCredit": "Wikimedia / The original uploader was Dawson at English Wikipedia. (CC BY-SA 2.5)",
     "countries": [
+      "DR Congo",
       "Ethiopia",
       "Kenya",
       "Tanzania",
@@ -17343,12 +17257,11 @@ const SNAKES = [
     "imageCredit": "Wikimedia / nmoorhatch (CC BY 4.0)",
     "countries": [
       "Cambodia",
+      "China",
       "Indonesia",
       "Laos",
       "Malaysia",
       "Myanmar",
-      "Philippines",
-      "Singapore",
       "Thailand",
       "Vietnam"
     ],
@@ -17406,11 +17319,10 @@ const SNAKES = [
     "imageCredit": "iNaturalist / cello caruso-turiello (CC BY 4.0)",
     "countries": [
       "Cambodia",
+      "China",
       "Indonesia",
       "Laos",
       "Malaysia",
-      "Myanmar",
-      "Philippines",
       "Singapore",
       "Thailand",
       "Vietnam"
@@ -17469,11 +17381,11 @@ const SNAKES = [
     "imageCredit": "Wikimedia / Lawrence Hylton (CC BY 4.0)",
     "countries": [
       "Bangladesh",
-      "Bhutan",
-      "India",
-      "Nepal",
-      "Pakistan",
-      "Sri Lanka"
+      "China",
+      "Laos",
+      "Malaysia",
+      "Myanmar",
+      "Thailand"
     ],
     "imagePhotographer": "Lawrence Hylton",
     "imageLicense": "CC BY 4.0",
@@ -17526,12 +17438,8 @@ const SNAKES = [
     "activity": "Nocturnal",
     "conservation": "Least Concern",
     "countries": [
-      "Bangladesh",
-      "Bhutan",
       "India",
-      "Nepal",
-      "Pakistan",
-      "Sri Lanka"
+      "Pakistan"
     ],
     "references": [
       {
@@ -17552,6 +17460,7 @@ const SNAKES = [
     "id": "common-blind-snake",
     "slug": "common-blind-snake",
     "continents": [
+      "Africa",
       "Asia",
       "Europe"
     ],
@@ -17579,19 +17488,18 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c6/Typhlops_vermicularis_9.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "France",
-      "Germany",
+      "Afghanistan",
+      "Armenia",
+      "Egypt",
+      "Georgia",
       "Greece",
-      "Israel",
-      "Italy",
-      "Jordan",
-      "Oman",
-      "Portugal",
-      "Saudi Arabia",
-      "Spain",
-      "United Arab Emirates",
-      "United Kingdom",
-      "Yemen"
+      "Iran",
+      "Pakistan",
+      "Russia",
+      "Tajikistan",
+      "Turkey",
+      "Turkmenistan",
+      "Uzbekistan"
     ],
     "imagePhotographer": "ImagesFromBulgaria.com",
     "imageLicense": "CC BY 2.5",
@@ -17649,7 +17557,8 @@ const SNAKES = [
     "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/766506347/large.jpg",
     "imageCredit": "iNaturalist / Evan A Miller (CC BY 4.0)",
     "countries": [
-      "Mexico"
+      "Mexico",
+      "United States"
     ],
     "imagePhotographer": "Evan A Miller",
     "imageLicense": "CC BY 4.0",
@@ -17707,6 +17616,7 @@ const SNAKES = [
     "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/715091328/large.jpg",
     "imageCredit": "iNaturalist",
     "countries": [
+      "Mexico",
       "United States"
     ],
     "imagePhotographer": "dark_l0rd2",
@@ -17872,13 +17782,11 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/1/1e/Loxocemus_bicolor.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Belize",
       "Costa Rica",
       "Guatemala",
       "Honduras",
       "Mexico",
-      "Nicaragua",
-      "Panama"
+      "Nicaragua"
     ],
     "imageLicense": "CC BY-SA 2.5",
     "imageLicenseUrl": "https://creativecommons.org/licenses/by-sa/2.5/",
@@ -17936,6 +17844,8 @@ const SNAKES = [
       "Brazil",
       "Colombia",
       "Ecuador",
+      "French Guiana",
+      "Guyana",
       "Peru",
       "Venezuela"
     ],
@@ -18021,7 +17931,6 @@ const SNAKES = [
     "id": "water-python",
     "slug": "water-python",
     "continents": [
-      "Asia",
       "Oceania"
     ],
     "lastReviewed": "2026-12-01",
@@ -18049,7 +17958,6 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Australia",
-      "Indonesia",
       "Papua New Guinea"
     ],
     "imagePhotographer": "Sheba_Also 43,000 photos",
@@ -18108,7 +18016,8 @@ const SNAKES = [
     "countries": [
       "Australia",
       "Indonesia",
-      "Papua New Guinea"
+      "Papua New Guinea",
+      "Philippines"
     ],
     "imagePhotographer": "Mike from Canada",
     "imageLicense": "CC BY 2.0",
@@ -18386,13 +18295,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/9/94/Python_brongersmai%2C_Brongersma%27s_short-tailed_python.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Cambodia",
       "Indonesia",
-      "Laos",
       "Malaysia",
-      "Myanmar",
-      "Philippines",
-      "Singapore",
       "Thailand",
       "Vietnam"
     ],
@@ -18452,10 +18356,7 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a4/PythonCurtusRooij.jpg",
     "imageCredit": "Wikimedia / Nelly de Rooij (Public domain)",
     "countries": [
-      "Indonesia",
-      "Malaysia",
-      "Singapore",
-      "Thailand"
+      "Indonesia"
     ],
     "imagePhotographer": "Nelly de Rooij",
     "imageLicense": "Public domain",
@@ -18510,8 +18411,7 @@ const SNAKES = [
     "image": "https://inaturalist-open-data.s3.amazonaws.com/photos/290197929/large.jpg",
     "imageCredit": "iNaturalist",
     "countries": [
-      "Indonesia",
-      "Timor-Leste"
+      "Indonesia"
     ],
     "imagePhotographer": "james1203",
     "imageLicense": "CC BY 4.0",
@@ -18787,25 +18687,15 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b1/Boa_constrictor_imperator.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Argentina",
       "Belize",
-      "Bolivia",
-      "Brazil",
       "Colombia",
       "Costa Rica",
       "Ecuador",
-      "French Guiana",
       "Guatemala",
-      "Guyana",
       "Honduras",
       "Mexico",
       "Nicaragua",
-      "Panama",
-      "Paraguay",
-      "Peru",
-      "Suriname",
-      "Uruguay",
-      "Venezuela"
+      "Panama"
     ],
     "imagePhotographer": "Esteban Alzate",
     "imageLicense": "CC BY-SA 2.5",
@@ -18864,7 +18754,10 @@ const SNAKES = [
       "Brazil",
       "Colombia",
       "Ecuador",
+      "French Guiana",
+      "Guyana",
       "Peru",
+      "Suriname",
       "Venezuela"
     ],
     "imagePhotographer": "ggallice (Geoff Gallice)",
@@ -18894,6 +18787,7 @@ const SNAKES = [
     "id": "central-american-tree-boa",
     "slug": "central-american-tree-boa",
     "continents": [
+      "North America",
       "South America"
     ],
     "lastReviewed": "2026-12-01",
@@ -18920,17 +18814,9 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Corallus_ruschenbergerii.JPG",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Argentina",
-      "Bolivia",
-      "Brazil",
       "Colombia",
-      "Ecuador",
-      "French Guiana",
-      "Guyana",
-      "Paraguay",
-      "Peru",
-      "Suriname",
-      "Uruguay",
+      "Costa Rica",
+      "Panama",
       "Venezuela"
     ],
     "imagePhotographer": "Prprjp",
@@ -19125,7 +19011,8 @@ const SNAKES = [
     "id": "kenyan-sand-boa",
     "slug": "kenyan-sand-boa",
     "continents": [
-      "Africa"
+      "Africa",
+      "Asia"
     ],
     "lastReviewed": "2026-12-01",
     "verification": "partially verified",
@@ -19151,10 +19038,11 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Eryx_colubrinus_close_up.jpg",
     "imageCredit": "Wikimedia",
     "countries": [
+      "Egypt",
       "Ethiopia",
       "Kenya",
       "Tanzania",
-      "Uganda"
+      "Yemen"
     ],
     "imagePhotographer": "The Reptilarium",
     "imageLicense": "CC BY-SA 2.0",
@@ -19267,12 +19155,8 @@ const SNAKES = [
     "image": "https://upload.wikimedia.org/wikipedia/commons/1/17/Eunectes_deschauenseei.png",
     "imageCredit": "Wikimedia",
     "countries": [
-      "Bolivia",
       "Brazil",
-      "Colombia",
-      "Ecuador",
-      "Peru",
-      "Venezuela"
+      "French Guiana"
     ],
     "imagePhotographer": "Paola de La Quintana",
     "imageLicense": "CC BY 4.0",
@@ -19328,7 +19212,6 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Canada",
-      "Mexico",
       "United States"
     ],
     "imagePhotographer": "Andrew C",
@@ -19608,9 +19491,8 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Afghanistan",
+      "China",
       "Kazakhstan",
-      "Kyrgyzstan",
-      "Tajikistan",
       "Turkmenistan",
       "Uzbekistan"
     ],
@@ -19716,8 +19598,7 @@ const SNAKES = [
       "Brazil",
       "Colombia",
       "Ecuador",
-      "Peru",
-      "Venezuela"
+      "Peru"
     ],
     "imagePhotographer": "Tylervigen",
     "imageLicense": "CC BY 4.0",
@@ -19829,7 +19710,8 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Indonesia",
-      "Papua New Guinea"
+      "Papua New Guinea",
+      "Timor-Leste"
     ],
     "imagePhotographer": "TimVickers",
     "imageLicense": "Public domain",
@@ -19893,8 +19775,8 @@ const SNAKES = [
     "countries": [
       "Australia",
       "Indonesia",
-      "Papua New Guinea",
-      "Philippines"
+      "New Caledonia",
+      "Papua New Guinea"
     ],
     "imagePhotographer": "rcrofts",
     "imageLicense": "CC BY 4.0",
@@ -19959,7 +19841,6 @@ const SNAKES = [
       "Australia",
       "Indonesia",
       "Philippines",
-      "Thailand",
       "Vietnam"
     ],
     "imagePhotographer": "Rasmussen AR, Murphy JC, Ompi M, Gibbons JW, Uetz P (2011)",
@@ -20023,11 +19904,19 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Australia",
+      "China",
       "India",
       "Indonesia",
-      "Malaysia",
+      "Iran",
+      "Myanmar",
+      "Pakistan",
       "Philippines",
-      "Thailand"
+      "Singapore",
+      "Sri Lanka",
+      "Taiwan",
+      "Thailand",
+      "United Arab Emirates",
+      "Vietnam"
     ],
     "imagePhotographer": "R. Soedirman",
     "imageLicense": "Public domain",
@@ -20087,10 +19976,13 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Australia",
+      "China",
       "Indonesia",
+      "New Caledonia",
       "Papua New Guinea",
       "Philippines",
-      "Thailand"
+      "Thailand",
+      "Vietnam"
     ],
     "imagePhotographer": "Giorgio Jan",
     "imageLicense": "Public domain",
@@ -20122,7 +20014,6 @@ const SNAKES = [
     "id": "olive-headed-sea-snake",
     "slug": "olive-headed-sea-snake",
     "continents": [
-      "Asia",
       "Oceania"
     ],
     "lastReviewed": "2026-12-01",
@@ -20153,10 +20044,8 @@ const SNAKES = [
     "imageCredit": "Wikimedia",
     "countries": [
       "Australia",
-      "Indonesia",
       "New Caledonia",
-      "Papua New Guinea",
-      "Philippines"
+      "Papua New Guinea"
     ],
     "imagePhotographer": "Claire Goiran",
     "imageLicense": "CC BY 3.0",
