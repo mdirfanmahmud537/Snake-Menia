@@ -39,6 +39,11 @@ function boot(url, seed, files) {
     addListener() {}, removeListener() {},
     addEventListener() {}, removeEventListener() {}, dispatchEvent() { return false; },
   });
+  // jsdom has no viewport or scrolling, so its no-op IntersectionObserver
+  // stub above never fires: without this flag the lazy below-fold sections
+  // in script.js would never build and unit tests would see an empty DOM.
+  // The flag only affects test boots; real browsers scroll and build lazily.
+  window.__SM_EAGER_SECTIONS = true;
   // Images never load in jsdom; report them complete so photo timers don't stall.
   Object.defineProperty(window.HTMLImageElement.prototype, 'complete', { get: () => true, configurable: true });
   Object.defineProperty(window.HTMLImageElement.prototype, 'naturalWidth', { get: () => 100, configurable: true });

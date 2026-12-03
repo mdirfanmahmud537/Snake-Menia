@@ -220,6 +220,58 @@ async function run() {
     const mapPresent = await page.locator('#map').count() > 0;
     check('atlas: #map element present', mapPresent);
 
+    // ---------- 6b. Lazy below-fold sections build on scroll ----------
+    // Regions / collections / habitats / taxonomy tree / taxonomy / daily /
+    // spotlight are NOT built at load (homepage perf); each builds the
+    // first time it nears the viewport. Fresh load first: nothing below
+    // the fold may be built yet. Then scroll through and assert each
+    // section builds with its full content, and that a built section
+    // still filters the library (region card click).
+    {
+      await gotoStable('/');
+      const lazyEmpty = await page.evaluate(() => ({
+        regions: document.getElementById('regionGrid').children.length,
+        collections: document.getElementById('collectionGrid').children.length,
+        habitats: document.getElementById('habitatGrid').children.length,
+        tree: document.getElementById('treeRoot').children.length,
+        taxonomy: document.getElementById('taxonomyGrid').children.length,
+        genus: document.getElementById('genusList').children.length,
+        dailyLoading: /Picking today's snake/.test(document.getElementById('dailyCard').textContent),
+        spotlightLoading: /will appear here/.test(document.getElementById('spotlightCard').textContent),
+      }));
+      check('lazy: below-fold sections NOT built at load',
+        lazyEmpty.regions === 0 && lazyEmpty.collections === 0 && lazyEmpty.habitats === 0 &&
+        lazyEmpty.tree === 0 && lazyEmpty.taxonomy === 0 && lazyEmpty.genus === 0 &&
+        lazyEmpty.dailyLoading && lazyEmpty.spotlightLoading, JSON.stringify(lazyEmpty));
+      await page.locator('#regions').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelectorAll('.region-card').length === 7, null, { timeout: 10000 });
+      check('lazy: regions build on scroll (7 cards)', (await page.locator('.region-card').count()) === 7);
+      await page.locator('#collections').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelectorAll('.collection-card').length === 14, null, { timeout: 10000 });
+      check('lazy: collections build on scroll (14 cards)', (await page.locator('.collection-card').count()) === 14);
+      await page.locator('#habitats').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelectorAll('.habitat-card').length === 8, null, { timeout: 10000 });
+      check('lazy: habitats build on scroll (8 cards)', (await page.locator('.habitat-card').count()) === 8);
+      await page.locator('#taxonomy-tree').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelectorAll('.tree-family').length === 18, null, { timeout: 10000 });
+      check('lazy: taxonomy tree builds on scroll (18 families)', (await page.locator('.tree-family').count()) === 18);
+      await page.locator('#taxonomy').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => document.querySelectorAll('.taxonomy-card').length === 18, null, { timeout: 10000 });
+      check('lazy: taxonomy explorer builds on scroll (18 families, 24 genera)', (await page.locator('.taxonomy-card').count()) === 18 && (await page.locator('.genus-item').count()) === 24);
+      await page.locator('#daily').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => !!document.querySelector('#dailyCard h2'), null, { timeout: 10000 });
+      check('lazy: snake of the day builds on scroll', !!(await page.locator('#dailyCard h2').count()));
+      await page.locator('#spotlight').scrollIntoViewIfNeeded();
+      await page.waitForFunction(() => !!document.querySelector('#spotlightCard h3'), null, { timeout: 10000 });
+      check('lazy: spotlight builds on scroll', !!(await page.locator('#spotlightCard h3').count()));
+      // A lazily built section still works: region card filters the library.
+      await page.locator('#regions').scrollIntoViewIfNeeded();
+      await page.locator('.region-card', { hasText: 'Asia' }).first().click();
+      await page.waitForTimeout(600);
+      const asiaCount = await page.locator('#count').textContent().catch(() => '');
+      check('lazy: region card click filters library to Asia', /of \d+ matching/.test(asiaCount || '') && !/of 326 matching/.test(asiaCount || ''), asiaCount);
+    }
+
     // ---------- 7. Auth dialog, configured ----------
     // config.js is live now (2026-12-03), so the dialog shows the real
     // sign-in form. The old "not connected" state only appears when the

@@ -29,6 +29,7 @@ let liveSpeciesOn=false, liveUnsub=null;
 function setSyncBadge(mode,detail){
   const b=$('syncBadge');if(!b)return;
   if(mode==='live'){b.textContent='● Live database connected';b.classList.add('live');}
+  else if(mode==='cached'){b.textContent='◐ Cached live data';b.classList.remove('live');}
   else if(mode==='updating'){b.textContent='↻ Checking live database…';b.classList.remove('live');}
   else{b.textContent='○ Offline encyclopedia — static data';b.classList.remove('live');}
   if(detail)b.title=detail;
@@ -41,7 +42,10 @@ function applyLiveSpecies(list){
   liveSpeciesOn=true;
   // Re-validate favourites against the live set (archived species simply
   // stop rendering; the saved ids stay in storage).
-  buildRegions();buildCollections();buildTaxonomy();buildHabitats();buildTaxonomyTree();renderRecent();renderDaily();showSpotlight(randomSnake());
+  // Only lazy sections already built are rebuilt here — unbuilt ones read
+  // the fresh SNAKES array when scrolled into view, so rebuilding them now
+  // would throw away the lazy win.
+  rebuildBuiltLazySections();renderRecent();
   ['familyFilter','regionFilter','countryFilter','categoryFilter'].forEach(id=>{const sel=$(id);if(!sel)return;sel.querySelectorAll('option:not([value="all"])').forEach(o=>o.remove());});
   fillSelect('familyFilter',SNAKES.map(s=>s.family));fillSelect('regionFilter',SNAKES.map(s=>s.region));fillSelect('categoryFilter',SNAKES.map(s=>s.category));fillSelect('countryFilter',SNAKES.flatMap(s=>s.countries||[]));buildCountryDropdown();
   document.querySelectorAll('[data-total]').forEach(x=>x.textContent=SNAKES.length+'+');
@@ -54,7 +58,7 @@ async function initLiveContent(){
   try{
     const res=await Sync.fetchPublishedSpecies({onUpdate:(list,version)=>{if(applyLiveSpecies(list)){setSyncBadge('live','Published content updated (version '+(version===null||version===undefined?'?':version)+').');showToast('Species data updated from the live database');}}});
     if(res.ok){
-      if(res.source==='cache'){if(applyLiveSpecies(res.species))setSyncBadge('live','Showing cached live data while the database is re-checked.');else setSyncBadge('offline','Cached live data failed validation — using static data.');}
+      if(res.source==='cache'){if(applyLiveSpecies(res.species))setSyncBadge('cached','Showing cached live data while the database is re-checked.');else setSyncBadge('offline','Cached live data failed validation — using static data.');}
       else{if(applyLiveSpecies(res.species))setSyncBadge('live');else setSyncBadge('offline','Live data failed validation — using static data.');}
     }else{
       setSyncBadge('offline','Live data unavailable ('+res.reason+') — using static data.');
@@ -86,7 +90,7 @@ let _announceTimer=null;
 function announce(msg){const r=$('srAnnouncer');if(!r||!msg)return;clearTimeout(_announceTimer);r.textContent='';_announceTimer=setTimeout(()=>{r.textContent=msg;},40);}
 function showSpotlight(s){const c=$('spotlightCard');if(!c)return;c.innerHTML='';const h=document.createElement('h3');h.textContent=s.name;const sci=document.createElement('p');sci.className='scientific';sci.textContent=s.scientific;const note=document.createElement('p');note.textContent=s.note;const meta=document.createElement('div');meta.className='card-meta';[s.family,s.category,s.region].forEach(x=>{const sp=document.createElement('span');sp.className='meta-pill';sp.textContent=x;meta.append(sp);});const b=document.createElement('button');b.className='btn btn-primary';b.type='button';b.textContent='Explore profile ↗';b.addEventListener('click',()=>openDetail(s));c.append(h,sci);c.insertAdjacentHTML('beforeend',ratingMarkup(s));c.append(note,meta,b);}
 function buildRegions(){const g=$('regionGrid');if(!g)return;const defs=[['Asia','Asia — the most snake-diverse continent','Asia'],['Africa','Sub-Saharan Africa, North Africa, Madagascar','Africa'],['Europe','Europe & the Mediterranean','Europe'],['North America','Canada to Panama & the Caribbean','North America'],['South America','Amazon, Andes & the Atlantic coast','South America'],['Australia & Oceania','Australia, New Guinea & Pacific islands','Oceania'],['Oceans & Seas','Sea snakes & sea kraits','sea']];g.replaceChildren();defs.forEach(([label,desc,key])=>{const count=key==='sea'?SNAKES.filter(s=>s.category==='Sea snake'||s.category==='Sea krait').length:SNAKES.filter(s=>(s.continents||[]).includes(key)).length;const card=document.createElement('button');card.className='region-card';card.type='button';card.setAttribute('aria-pressed',String(state.continent===key));card.innerHTML=`<span class="region-count">${count}</span><b>${label}</b><span>${desc}</span>`;card.addEventListener('click',()=>{setContinent(state.continent===key?'all':key);document.getElementById('explore').scrollIntoView?.({behavior:'smooth'});});g.append(card);});}
-function setContinent(c){state.continent=c;state.limit=12;const chip=$('continentChip');if(chip){chip.hidden=c==='all';if(c!=='all')$('continentChipName').textContent=c==='sea'?'Oceans & Seas':c;}buildRegions();render();}
+function setContinent(c){state.continent=c;state.limit=12;const chip=$('continentChip');if(chip){chip.hidden=c==='all';if(c!=='all')$('continentChipName').textContent=c==='sea'?'Oceans & Seas':c;}if(lazySectionBuilt('regions'))buildRegions();render();}
 function clearContinent(){setContinent('all');}
 
 const photoCache=new Map();
@@ -599,7 +603,7 @@ const COLLECTIONS=[
  {key:'eaters',label:'Snake-eating snakes',desc:'Snakes that eat other snakes',test:s=>/snake/i.test(s.diet||'')},
  {key:'endangered',label:'Endangered & vulnerable',desc:'Vulnerable & Endangered species',test:s=>/Vulnerable|Endangered/.test(s.conservation||'')},
  {key:'rare',label:'Rare species',desc:'Not Least Concern — at risk or data-poor',test:s=>s.conservation!=='Least Concern'},
- {key:'bangladesh',label:'Snakes of Bangladesh',desc:'19 species found in Bangladesh',test:s=>(s.countries||[]).includes('Bangladesh')},
+ {key:'bangladesh',label:'Snakes of Bangladesh',desc:'33 species found in Bangladesh',test:s=>(s.countries||[]).includes('Bangladesh')},
 ];
 function setCollection(k){state.collection=k;state.limit=12;const chip=$('collectionChip');if(chip){chip.hidden=k==='all';if(k!=='all'){const c=COLLECTIONS.find(x=>x.key===k);if(c)$('collectionChipName').textContent=c.label;}}render();}
 function clearCollection(){setCollection('all');}
@@ -898,11 +902,42 @@ function updateNet(){const elx=$('netStatus');if(!elx)return;const on=navigator.
 window.addEventListener('online',()=>{updateNet();showToast('Back online');});
 window.addEventListener('offline',()=>{updateNet();showToast('You are offline — saved pages still work');});
 updateNet();
+// --- Lazy below-fold sections (homepage perf) ---
+// The builders below used to run synchronously at load, creating ~1,600
+// DOM nodes (the taxonomy tree alone is 1,259) before first paint. Each
+// section now builds the first time it nears the viewport (600px
+// rootMargin, so it is ready before the user arrives). Builders always read
+// the live SNAKES array and current state, so a section built late still
+// shows current data. The atlas keeps its own eager placeholder + lazy
+// Leaflet load (buildAtlas), and Recently Viewed stays eager (cheap, and
+// hidden when empty). Test harnesses that cannot scroll (jsdom: its
+// IntersectionObserver stub never fires) set
+// window.__SM_EAGER_SECTIONS before loading script.js to build everything
+// eagerly, preserving the pre-lazy DOM for unit tests.
+const LAZY_SECTIONS=[
+ {id:'regions',build:()=>buildRegions()},
+ {id:'collections',build:()=>buildCollections()},
+ {id:'habitats',build:()=>buildHabitats()},
+ {id:'taxonomy-tree',build:()=>buildTaxonomyTree()},
+ {id:'taxonomy',build:()=>buildTaxonomy()},
+ {id:'daily',build:()=>renderDaily()},
+ {id:'spotlight',build:()=>{const c=$('spotlightCard');if(c&&!c.querySelector('h3'))showSpotlight(randomSnake());}},
+];
+const lazyBuilt=new Set();
+function buildLazySection(entry){if(lazyBuilt.has(entry.id))return;lazyBuilt.add(entry.id);entry.build();const el=document.getElementById(entry.id);if(el)el.setAttribute('data-built','true');}
+function buildAllLazySections(){LAZY_SECTIONS.forEach(buildLazySection);}
+function rebuildBuiltLazySections(){LAZY_SECTIONS.forEach(e=>{if(lazyBuilt.has(e.id))e.build();});}
+function lazySectionBuilt(id){return lazyBuilt.has(id);}
+function initLazySections(){
+  if(window.__SM_EAGER_SECTIONS===true||!('IntersectionObserver' in window)){buildAllLazySections();return;}
+  const io=new IntersectionObserver(entries=>{entries.forEach(en=>{if(!en.isIntersecting)return;const entry=LAZY_SECTIONS.find(x=>x.id===en.target.id);if(!entry)return;io.unobserve(en.target);buildLazySection(entry);});},{rootMargin:'600px'});
+  LAZY_SECTIONS.forEach(entry=>{const el=document.getElementById(entry.id);if(el)io.observe(el);});
+}
 // Apply a fresh cached live set synchronously (before first paint) when one
 // exists — no network wait. initLiveContent() revalidates it in background.
 if(Sync&&Sync.isConfigured()){try{const cached=Sync.getCachedSpecies();if(cached&&cached.length>=300&&cached.every(s=>s&&s.id&&s.name&&s.scientific)){SNAKES.splice(0,SNAKES.length,...cached);liveSpeciesOn=true;}}catch(e){}}
 initLiveContent();
-buildRegions();buildCollections();buildTaxonomy();buildAtlas();buildHabitats();buildTaxonomyTree();renderRecent();renderDaily();showSpotlight(randomSnake());document.querySelectorAll('.atlas-filter').forEach(b=>b.addEventListener('click',()=>{atlasVenom=b.dataset.venom;document.querySelectorAll('.atlas-filter').forEach(x=>x.classList.toggle('active',x===b));applyAtlasVenom();}));
+initLazySections();buildAtlas();renderRecent();document.querySelectorAll('.atlas-filter').forEach(b=>b.addEventListener('click',()=>{atlasVenom=b.dataset.venom;document.querySelectorAll('.atlas-filter').forEach(x=>x.classList.toggle('active',x===b));applyAtlasVenom();}));
 fillSelect('familyFilter',SNAKES.map(s=>s.family));fillSelect('regionFilter',SNAKES.map(s=>s.region));fillSelect('categoryFilter',SNAKES.map(s=>s.category));fillSelect('countryFilter',SNAKES.flatMap(s=>s.countries||[]));buildCountryDropdown();animateStats();setupReveal();render();initAuth();
 // Auth links (password recovery / email verification) carry tokens in the hash.
 // They must reach auth.html BEFORE the species router ever sees the hash.
