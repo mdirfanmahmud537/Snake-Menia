@@ -161,6 +161,19 @@ async function run() {
     check('country dropdown: 96 options built on first open', (await page.locator('.country-option').count()) === 96);
     await page.keyboard.press('Escape');
     await page.waitForTimeout(200);
+    // Regression (live bug, user-reported 2026-12-04): buildCountryDropdown()
+    // also runs from applyLiveSpecies() when the Supabase sync lands, and it
+    // used to re-attach the button handlers — one tap then toggled the list
+    // twice (open + immediately close) so no options ever appeared. Simulate
+    // the sync re-init and confirm the dropdown still opens and selects.
+    await page.evaluate(() => applyLiveSpecies(SNAKES));
+    await page.waitForTimeout(300);
+    await page.locator('#countryBtn').click();
+    await page.waitForTimeout(300);
+    check('country dropdown: opens after live-sync re-init', await page.locator('#countryList').isVisible());
+    await page.locator('.country-option[data-value="Bangladesh"]').click();
+    await page.waitForTimeout(400);
+    check('country dropdown: Bangladesh selects after re-init', (await page.locator('#countryFilter').inputValue()) === 'Bangladesh');
     await page.fill('#search', 'cobra');
     await page.waitForTimeout(600);
     const cobraCards = await page.locator('.snake-card').count();
