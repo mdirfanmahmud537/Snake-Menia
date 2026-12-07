@@ -1,0 +1,223 @@
+{
+  "source": {
+    "name": "SYNTHETIC TEST checklist",
+    "version": "test-2026-12-07",
+    "date": "2026-12-07",
+    "url": "https://example.invalid/synthetic-checklist"
+  },
+  "counts": {
+    "new": 3,
+    "split": 0,
+    "lump": 0,
+    "rename": 1,
+    "synonym_update": 0,
+    "distribution_change": 0,
+    "status_change": 0,
+    "removal": 0,
+    "unchanged": 1
+  },
+  "changes": [
+    {
+      "class": "unchanged",
+      "slug": "synthetic-asp",
+      "scientific_name": "Testus syntheticus primus",
+      "needs_review": false,
+      "record": {
+        "slug": "synthetic-asp",
+        "common_name": "SYNTHETIC Test Asp",
+        "scientific_name": "Testus syntheticus primus",
+        "family": "Elapidae",
+        "category": "Elapid",
+        "status": "Venomous",
+        "rating": 3,
+        "rating_label": "Moderate potential severity",
+        "venom": [
+          "Neurotoxic"
+        ],
+        "note": "SYNTHETIC test entry — not a real species.",
+        "region": "Nowhere",
+        "habitat": "Test fixture",
+        "diet": "None",
+        "behavior": "Does not exist.",
+        "length": "1 m",
+        "activity": "Diurnal",
+        "conservation": "Least Concern",
+        "verification": "editorial",
+        "last_reviewed": "2026-12-07",
+        "countries": [
+          "bd"
+        ],
+        "synonyms": [],
+        "images": [],
+        "references": []
+      }
+    },
+    {
+      "class": "rename",
+      "slug": "synthetic-viper",
+      "scientific_name": "Testus syntheticus renominatus",
+      "previous_scientific_name": "Testus syntheticus secundus",
+      "also": [],
+      "country_diff": {
+        "added": [],
+        "removed": []
+      },
+      "synonym_diff": {
+        "added": [],
+        "removed": []
+      },
+      "changed_fields": [],
+      "needs_review": false,
+      "note": "Renamed Testus syntheticus secundus -> Testus syntheticus renominatus; old name kept as a synonym.",
+      "record": {
+        "slug": "synthetic-viper",
+        "common_name": "SYNTHETIC Test Viper",
+        "scientific_name": "Testus syntheticus renominatus",
+        "family": "Viperidae",
+        "category": "Viper",
+        "status": "Venomous",
+        "rating": 2,
+        "rating_label": "Low potential severity",
+        "venom": [],
+        "note": "SYNTHETIC test entry — not a real species.",
+        "region": "Nowhere",
+        "habitat": "Test fixture",
+        "diet": "None",
+        "behavior": "Does not exist.",
+        "length": "1 m",
+        "activity": "Nocturnal",
+        "conservation": "Least Concern",
+        "verification": "editorial",
+        "last_reviewed": "2026-12-07",
+        "countries": [
+          "in"
+        ],
+        "synonyms": [],
+        "images": [],
+        "references": [],
+        "previous_scientific_name": "Testus syntheticus secundus"
+      }
+    },
+    {
+      "class": "new",
+      "slug": "synthetic-alpha",
+      "scientific_name": "Testus syntheticus alpha",
+      "needs_review": false,
+      "note": "New species in the checklist.",
+      "record": {
+        "slug": "synthetic-alpha",
+        "common_name": "SYNTHETIC Test Alpha",
+        "scientific_name": "Testus syntheticus alpha",
+        "family": "Elapidae",
+        "category": "Elapid",
+        "status": "Non-venomous",
+        "rating": 0,
+        "rating_label": "No significant venom risk",
+        "venom": [],
+        "note": "SYNTHETIC test entry — not a real species.",
+        "region": "Nowhere",
+        "habitat": "Test fixture",
+        "diet": "None",
+        "behavior": "Does not exist.",
+        "length": "0.5 m",
+        "activity": "Diurnal",
+        "conservation": "Least Concern",
+        "verification": "editorial",
+        "last_reviewed": "2026-12-07",
+        "countries": [
+          "bd",
+          "in"
+        ],
+        "synonyms": [
+          "Testus syntheticus alpha-obsoleta"
+        ],
+        "images": [
+          {
+            "url": "https://example.invalid/synthetic-alpha.jpg",
+            "credit": "SYNTHETIC test image",
+            "license": "CC0",
+            "source_url": "https://example.invalid/synthetic-alpha",
+            "photographer": null,
+            "media_type": null,
+            "is_primary": true
+          }
+        ],
+        "references": [
+          {
+            "title": "SYNTHETIC test reference",
+            "url": "https://example.invalid/ref-alpha",
+            "source": "test"
+          }
+        ]
+      }
+    },
+    {
+      "class": "new",
+      "slug": "synthetic-beta",
+      "scientific_name": "Testus syntheticus beta",
+      "needs_review": false,
+      "note": "New species in the checklist.",
+      "record": {
+        "slug": "synthetic-beta",
+        "common_name": "SYNTHETIC Test Beta",
+        "scientific_name": "Testus syntheticus beta",
+        "family": "Viperidae",
+        "category": "Viper",
+        "status": "Mildly venomous",
+        "rating": 1,
+        "rating_label": "Low potential severity",
+        "venom": [],
+        "note": "SYNTHETIC test entry — not a real species.",
+        "region": "Nowhere",
+        "habitat": "Test fixture",
+        "diet": "None",
+        "behavior": "Does not exist.",
+        "length": "0.5 m",
+        "activity": "Nocturnal",
+        "conservation": "Least Concern",
+        "verification": "editorial",
+        "last_reviewed": "2026-12-07",
+        "countries": [
+          "au"
+        ],
+        "synonyms": [],
+        "images": [],
+        "references": []
+      }
+    },
+    {
+      "class": "new",
+      "slug": "synthetic-gamma",
+      "scientific_name": "Testus syntheticus gamma",
+      "needs_review": false,
+      "note": "New species in the checklist.",
+      "record": {
+        "slug": "synthetic-gamma",
+        "common_name": "SYNTHETIC Test Gamma",
+        "scientific_name": "Testus syntheticus gamma",
+        "family": "Elapidae",
+        "category": "Elapid",
+        "status": "Non-venomous",
+        "rating": 0,
+        "rating_label": "No significant venom risk",
+        "venom": [],
+        "note": "SYNTHETIC test entry — not a real species.",
+        "region": "Nowhere",
+        "habitat": "Test fixture",
+        "diet": "None",
+        "behavior": "Does not exist.",
+        "length": "0.5 m",
+        "activity": "Diurnal",
+        "conservation": "Least Concern",
+        "verification": "editorial",
+        "last_reviewed": "2026-12-07",
+        "countries": [
+          "bd"
+        ],
+        "synonyms": [],
+        "images": [],
+        "references": []
+      }
+    }
+  ]
+}

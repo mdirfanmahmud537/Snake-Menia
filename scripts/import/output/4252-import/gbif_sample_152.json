@@ -1,0 +1,6272 @@
+[
+ {
+  "scientific_name": "Acanthophis cryptamydros",
+  "family": "Elapidae",
+  "sp_id": 20324,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 8641441,
+   "canonicalName": "Acanthophis cryptamydros",
+   "gbifFamily": "Elapidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Kimberley Death Adder",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Kimberley death adder",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Kimberley Death Adder",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 68,
+  "occurrence_countries": [
+   {
+    "code": "AU",
+    "n": 68
+   }
+  ]
+ },
+ {
+  "scientific_name": "Achalinus sheni",
+  "family": "Xenodermidae",
+  "sp_id": 25409,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "HIGHERRANK",
+   "confidence": 94,
+   "usageKey": 2458201,
+   "canonicalName": "Achalinus",
+   "gbifFamily": "Xenodermidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Odd-scaled Snakes",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 0,
+  "occurrence_countries": []
+ },
+ {
+  "scientific_name": "Afronatrix anoscopus",
+  "family": "Colubridae",
+  "sp_id": 10204,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2452205,
+   "canonicalName": "Afronatrix anoscopus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "African Brown Water Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "African Brown Water Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "African Brown Water Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 595,
+  "occurrence_countries": [
+   {
+    "code": "CM",
+    "n": 125
+   },
+   {
+    "code": "LR",
+    "n": 119
+   },
+   {
+    "code": "GN",
+    "n": 98
+   },
+   {
+    "code": "GH",
+    "n": 66
+   },
+   {
+    "code": "BJ",
+    "n": 64
+   },
+   {
+    "code": "CI",
+    "n": 36
+   },
+   {
+    "code": "NG",
+    "n": 15
+   },
+   {
+    "code": "SL",
+    "n": 15
+   },
+   {
+    "code": "TG",
+    "n": 13
+   },
+   {
+    "code": "SN",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Afrotyphlops steinhausi",
+  "family": "Typhlopidae",
+  "sp_id": 10228,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 7393356,
+   "canonicalName": "Afrotyphlops steinhausi",
+   "gbifFamily": "Typhlopidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Steinhaus' Blind Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Steinhaus' Worm Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Steinhaus' Worm Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Steinhaus' Worm Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 46,
+  "occurrence_countries": [
+   {
+    "code": "CF",
+    "n": 20
+   },
+   {
+    "code": "CM",
+    "n": 15
+   },
+   {
+    "code": "CG",
+    "n": 6
+   },
+   {
+    "code": "CD",
+    "n": 2
+   },
+   {
+    "code": "CI",
+    "n": 1
+   },
+   {
+    "code": "GA",
+    "n": 1
+   },
+   {
+    "code": "NG",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Aipysurus fuscus",
+  "family": "Elapidae",
+  "sp_id": 10301,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2450136,
+   "canonicalName": "Aipysurus fuscus",
+   "gbifFamily": "Elapidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Dusky Seasnake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Dusky Seasnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Timor Reef Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Timor Reef Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Dusky Sea Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 6,
+  "occurrence_count": 214,
+  "occurrence_countries": [
+   {
+    "code": "AU",
+    "n": 198
+   }
+  ]
+ },
+ {
+  "scientific_name": "Amerotyphlops amoipira",
+  "family": "Typhlopidae",
+  "sp_id": 10410,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9476362,
+   "canonicalName": "Amerotyphlops amoipira",
+   "gbifFamily": "Typhlopidae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 8,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 4
+   }
+  ]
+ },
+ {
+  "scientific_name": "Anguiculus rappii",
+  "family": "Colubridae",
+  "sp_id": 15799,
+  "gbif_match": {
+   "status": null,
+   "matchType": "NONE",
+   "confidence": null,
+   "usageKey": null,
+   "canonicalName": null,
+   "gbifFamily": null
+  }
+ },
+ {
+  "scientific_name": "Aparallactus jacksonii",
+  "family": "Atractaspididae",
+  "sp_id": 11074,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2472643,
+   "canonicalName": "Aparallactus jacksonii",
+   "gbifFamily": "Atractaspididae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Jackson's Centipede-eater",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Jackson's Centipede-eater",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Jackson’s centipede-eater",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Jackson’s Centipede-eater",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 112,
+  "occurrence_countries": [
+   {
+    "code": "KE",
+    "n": 49
+   },
+   {
+    "code": "TZ",
+    "n": 42
+   },
+   {
+    "code": "SS",
+    "n": 7
+   },
+   {
+    "code": "ZZ",
+    "n": 5
+   },
+   {
+    "code": "MZ",
+    "n": 3
+   },
+   {
+    "code": "ET",
+    "n": 1
+   },
+   {
+    "code": "SD",
+    "n": 1
+   },
+   {
+    "code": "UG",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Apostolepis intermedia",
+  "family": "Colubridae",
+  "sp_id": 11103,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2458344,
+   "canonicalName": "Apostolepis intermedia",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Koslowsky’s Blackhead",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Lined Blackhead",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Mato Grosso Burrowing Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Mato Grosso Burrowing Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Mato Grosso Burrowing Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 5,
+  "occurrence_count": 17,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 17
+   }
+  ]
+ },
+ {
+  "scientific_name": "Argyrophis diardii",
+  "family": "Typhlopidae",
+  "sp_id": 11139,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9444799,
+   "canonicalName": "Argyrophis diardii",
+   "gbifFamily": "Typhlopidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Diard's Blindsnake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Diard's Blindsnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Diard’s blindsnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Indochinese Blindsnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Large Blind Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 10,
+  "occurrence_count": 222,
+  "occurrence_countries": [
+   {
+    "code": "MM",
+    "n": 60
+   },
+   {
+    "code": "IN",
+    "n": 50
+   },
+   {
+    "code": "TH",
+    "n": 28
+   },
+   {
+    "code": "ID",
+    "n": 18
+   },
+   {
+    "code": "BD",
+    "n": 13
+   },
+   {
+    "code": "VN",
+    "n": 10
+   },
+   {
+    "code": "CN",
+    "n": 7
+   },
+   {
+    "code": "MY",
+    "n": 6
+   },
+   {
+    "code": "LA",
+    "n": 4
+   },
+   {
+    "code": "KH",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Aspidomorphus schlegelii",
+  "family": "Elapidae",
+  "sp_id": 11198,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 4287503,
+   "canonicalName": "Aspidomorphus schlegelii",
+   "gbifFamily": "Elapidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Schlegel's Crown Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Schlegel's Crown Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Schlegel’s crown snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Schlegel’s Crown Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 72,
+  "occurrence_countries": [
+   {
+    "code": "ID",
+    "n": 32
+   },
+   {
+    "code": "ZZ",
+    "n": 13
+   },
+   {
+    "code": "PG",
+    "n": 12
+   }
+  ]
+ },
+ {
+  "scientific_name": "Atheris hirsuta",
+  "family": "Viperidae",
+  "sp_id": 11273,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2443780,
+   "canonicalName": "Atheris hirsuta",
+   "gbifFamily": "Viperidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Bristly Tree Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Tai Hairy Bush Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Tai Hairy Bush Viper",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 2,
+  "occurrence_countries": [
+   {
+    "code": "CI",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Atractaspis reticulata",
+  "family": "Atractaspididae",
+  "sp_id": 11301,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2472562,
+   "canonicalName": "Atractaspis reticulata",
+   "gbifFamily": "Atractaspididae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Mole Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Mole Viper",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Reticulate Burrowing Asp",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Mole Viper",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 62,
+  "occurrence_countries": [
+   {
+    "code": "CM",
+    "n": 28
+   },
+   {
+    "code": "CD",
+    "n": 20
+   },
+   {
+    "code": "GA",
+    "n": 4
+   },
+   {
+    "code": "CF",
+    "n": 3
+   },
+   {
+    "code": "CG",
+    "n": 1
+   },
+   {
+    "code": "GQ",
+    "n": 1
+   },
+   {
+    "code": "NG",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Atractus carrioni",
+  "family": "Colubridae",
+  "sp_id": 11325,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5223917,
+   "canonicalName": "Atractus carrioni",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Carrion's Ground Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Parker's Ground Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Parker's Ground Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Carrion's Ground Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   },
+   {
+    "name": "Parker's Ground Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 5,
+  "occurrence_count": 155,
+  "occurrence_countries": [
+   {
+    "code": "EC",
+    "n": 145
+   },
+   {
+    "code": "PE",
+    "n": 9
+   },
+   {
+    "code": "CD",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Atractus franciscopaivai",
+  "family": "Colubridae",
+  "sp_id": 11347,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 8261364,
+   "canonicalName": "Atractus franciscopaivai",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 5,
+  "occurrence_countries": [
+   {
+    "code": "CO",
+    "n": 5
+   }
+  ]
+ },
+ {
+  "scientific_name": "Atractus medusa",
+  "family": "Colubridae",
+  "sp_id": 11372,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 8193055,
+   "canonicalName": "Atractus medusa",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 1,
+  "occurrence_countries": [
+   {
+    "code": "CO",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Atractus pamplonensis",
+  "family": "Colubridae",
+  "sp_id": 11395,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5223877,
+   "canonicalName": "Atractus pamplonensis",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Pamplona Ground Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Pamplona Ground Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Pamplona Ground Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 89,
+  "occurrence_countries": [
+   {
+    "code": "CO",
+    "n": 89
+   }
+  ]
+ },
+ {
+  "scientific_name": "Atractus tamessari",
+  "family": "Colubridae",
+  "sp_id": 11421,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5223951,
+   "canonicalName": "Atractus tamessari",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 16,
+  "occurrence_countries": [
+   {
+    "code": "GY",
+    "n": 12
+   },
+   {
+    "code": "BR",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "scientific_name": "Atropoides picadoi",
+  "family": "Viperidae",
+  "sp_id": 11449,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2444133,
+   "canonicalName": "Atropoides picadoi",
+   "gbifFamily": "Viperidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Picado's Pit Viper",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Picado's Pit Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Picado's Pit Viper",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 71,
+  "occurrence_countries": [
+   {
+    "code": "CR",
+    "n": 59
+   },
+   {
+    "code": "GT",
+    "n": 1
+   },
+   {
+    "code": "PA",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Boaedon fradei",
+  "family": "Lamprophiidae",
+  "sp_id": 23090,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 11181023,
+   "canonicalName": "Boaedon fradei",
+   "gbifFamily": "Lamprophiidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Frade’s Brown House Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 254,
+  "occurrence_countries": [
+   {
+    "code": "ZM",
+    "n": 212
+   },
+   {
+    "code": "AO",
+    "n": 13
+   },
+   {
+    "code": "KE",
+    "n": 10
+   },
+   {
+    "code": "UG",
+    "n": 9
+   },
+   {
+    "code": "BW",
+    "n": 4
+   },
+   {
+    "code": "BI",
+    "n": 2
+   },
+   {
+    "code": "CD",
+    "n": 2
+   },
+   {
+    "code": "NA",
+    "n": 1
+   },
+   {
+    "code": "RW",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Boiga beddomei",
+  "family": "Colubridae",
+  "sp_id": 11564,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2457896,
+   "canonicalName": "Boiga beddomei",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Beddome's Cat Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Beddome's Cat Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Beddome's Cat Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 173,
+  "occurrence_countries": [
+   {
+    "code": "IN",
+    "n": 120
+   },
+   {
+    "code": "LK",
+    "n": 48
+   }
+  ]
+ },
+ {
+  "scientific_name": "Boiga wallachi",
+  "family": "Colubridae",
+  "sp_id": 11593,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2457946,
+   "canonicalName": "Boiga wallachi",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Nicobar Cat Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Nicobar Cat Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Nicobar Cat Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 12,
+  "occurrence_countries": [
+   {
+    "code": "IN",
+    "n": 12
+   }
+  ]
+ },
+ {
+  "scientific_name": "Bothrocophias andianus",
+  "family": "Viperidae",
+  "sp_id": 11615,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9379695,
+   "canonicalName": "Bothrocophias andianus",
+   "gbifFamily": "Viperidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Andean Lancehead",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Andean Lancehead",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Andean Lancehead",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 62,
+  "occurrence_countries": [
+   {
+    "code": "PE",
+    "n": 43
+   },
+   {
+    "code": "BO",
+    "n": 14
+   }
+  ]
+ },
+ {
+  "scientific_name": "Bothrops jabrensis",
+  "family": "Viperidae",
+  "sp_id": 24491,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 12177117,
+   "canonicalName": "Bothrops jabrensis",
+   "gbifFamily": "Viperidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Jabre’s Lancehead",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 2,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Brachyophis krameri",
+  "family": "Micrelapidae",
+  "sp_id": 25757,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "HIGHERRANK",
+   "confidence": 94,
+   "usageKey": 2472737,
+   "canonicalName": "Brachyophis",
+   "gbifFamily": "Atractaspididae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Revoil's Short Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 0,
+  "occurrence_countries": []
+ },
+ {
+  "scientific_name": "Bungarus wanghaotingi",
+  "family": "Elapidae",
+  "sp_id": 25486,
+  "gbif_match": {
+   "status": "SYNONYM",
+   "matchType": "EXACT",
+   "confidence": 98,
+   "usageKey": 5226815,
+   "canonicalName": "Bungarus wanghaotingi",
+   "gbifFamily": "Elapidae"
+  }
+ },
+ {
+  "scientific_name": "Calamaria buchi",
+  "family": "Colubridae",
+  "sp_id": 11828,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5222983,
+   "canonicalName": "Calamaria buchi",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Buch's Reed Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Dalat Dwarf Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Dalat Dwarf Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Dalat Reed Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Buch's Reed Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 6,
+  "occurrence_count": 4,
+  "occurrence_countries": [
+   {
+    "code": "VN",
+    "n": 4
+   }
+  ]
+ },
+ {
+  "scientific_name": "Calamaria leucogaster",
+  "family": "Colubridae",
+  "sp_id": 11849,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5222919,
+   "canonicalName": "Calamaria leucogaster",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Ampat Lawang Dwarf Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Ampat Lawang Dwarf Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Collared Reed Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Collared Reed Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 65,
+  "occurrence_countries": [
+   {
+    "code": "MY",
+    "n": 27
+   },
+   {
+    "code": "ID",
+    "n": 10
+   },
+   {
+    "code": "PH",
+    "n": 8
+   }
+  ]
+ },
+ {
+  "scientific_name": "Calamaria sumatrana",
+  "family": "Colubridae",
+  "sp_id": 11871,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 97,
+   "usageKey": 5222871,
+   "canonicalName": "Calamaria sumatrana",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Sumatra Dwarf Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Sumatra Dwarf Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Sumatran Reed Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Sumatran Reed Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 14,
+  "occurrence_countries": [
+   {
+    "code": "ID",
+    "n": 14
+   }
+  ]
+ },
+ {
+  "scientific_name": "Calliophis philippinus",
+  "family": "Elapidae",
+  "sp_id": 22372,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 11166304,
+   "canonicalName": "Calliophis philippinus",
+   "gbifFamily": "Elapidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Philippine Coral Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Philippine [banded or striped] Coral Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 2,
+  "occurrence_count": 10,
+  "occurrence_countries": [
+   {
+    "code": "PH",
+    "n": 9
+   }
+  ]
+ },
+ {
+  "scientific_name": "Cercophis auratus",
+  "family": "Colubridae",
+  "sp_id": 12096,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2451814,
+   "canonicalName": "Cercophis auratus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Schlegel's Golden Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Schlegel's Golden Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "São Paulo Sharp Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Schlegel's Golden Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 35,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 33
+   },
+   {
+    "code": "SR",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Chironius brazili",
+  "family": "Colubridae",
+  "sp_id": 20323,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 8465570,
+   "canonicalName": "Chironius brazili",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Southeast Brazilian Sipo",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 102,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 94
+   }
+  ]
+ },
+ {
+  "scientific_name": "Chironius xaraes",
+  "family": "Colubridae",
+  "sp_id": 26373,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "HIGHERRANK",
+   "confidence": 94,
+   "usageKey": 2457244,
+   "canonicalName": "Chironius",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Chironius Keelback Snakes",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Sipos",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 2,
+  "occurrence_count": 0,
+  "occurrence_countries": []
+ },
+ {
+  "scientific_name": "Compsophis boulengeri",
+  "family": "Pseudoxyrhophiidae",
+  "sp_id": 12475,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2459049,
+   "canonicalName": "Compsophis boulengeri",
+   "gbifFamily": "Pseudoxyrhophiidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Boulenger's Forest Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Boulenger's Forest Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Boulenger's Forest Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 21,
+  "occurrence_countries": [
+   {
+    "code": "MG",
+    "n": 21
+   }
+  ]
+ },
+ {
+  "scientific_name": "Conophis vittatus",
+  "family": "Colubridae",
+  "sp_id": 12513,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2457027,
+   "canonicalName": "Conophis vittatus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Striped Road Guarder",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Striped Road Guarder",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   }
+  ],
+  "vernacular_en_count": 2,
+  "occurrence_count": 612,
+  "occurrence_countries": [
+   {
+    "code": "MX",
+    "n": 586
+   },
+   {
+    "code": "GT",
+    "n": 2
+   },
+   {
+    "code": "US",
+    "n": 2
+   },
+   {
+    "code": "HN",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Craspedocephalus travancoricus",
+  "family": "Viperidae",
+  "sp_id": 24187,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 11664115,
+   "canonicalName": "Craspedocephalus travancoricus",
+   "gbifFamily": "Viperidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Travancore Pit Viper",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 48,
+  "occurrence_countries": [
+   {
+    "code": "IN",
+    "n": 48
+   }
+  ]
+ },
+ {
+  "scientific_name": "Crotalus polystictus",
+  "family": "Viperidae",
+  "sp_id": 12623,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2444429,
+   "canonicalName": "Crotalus polystictus",
+   "gbifFamily": "Viperidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Mexican Lancehead Rattlesnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Mexican Lancehead Rattlesnake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Mexican lance-headed rattlesnake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 490,
+  "occurrence_countries": [
+   {
+    "code": "MX",
+    "n": 422
+   },
+   {
+    "code": "US",
+    "n": 4
+   }
+  ]
+ },
+ {
+  "scientific_name": "Cryptophis nigrostriatus",
+  "family": "Elapidae",
+  "sp_id": 12715,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2450075,
+   "canonicalName": "Cryptophis nigrostriatus",
+   "gbifFamily": "Elapidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Black-striped Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Black-striped snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Black-striped Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 252,
+  "occurrence_countries": [
+   {
+    "code": "AU",
+    "n": 235
+   },
+   {
+    "code": "PG",
+    "n": 14
+   },
+   {
+    "code": "MP",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Cylindrophis engkariensis",
+  "family": "Cylindrophiidae",
+  "sp_id": 12921,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2448601,
+   "canonicalName": "Cylindrophis engkariensis",
+   "gbifFamily": "Cylindrophiidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Engkari Pipe Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Engkari Pipe Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 2,
+  "occurrence_count": 0,
+  "occurrence_countries": []
+ },
+ {
+  "scientific_name": "Dasypeltis sahelensis",
+  "family": "Colubridae",
+  "sp_id": 13234,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2456049,
+   "canonicalName": "Dasypeltis sahelensis",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Sahel Egg Eater",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Sahel Egg Eater",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Sahel Egg Eater",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 51,
+  "occurrence_countries": [
+   {
+    "code": "MA",
+    "n": 28
+   },
+   {
+    "code": "SN",
+    "n": 14
+   },
+   {
+    "code": "NE",
+    "n": 5
+   },
+   {
+    "code": "DZ",
+    "n": 1
+   },
+   {
+    "code": "MR",
+    "n": 1
+   },
+   {
+    "code": "TD",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Dendrelaphis chairecacos",
+  "family": "Colubridae",
+  "sp_id": 13280,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 8019087,
+   "canonicalName": "Dendrelaphis chairecacos",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Karnataka Bronzeback",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Western Ghats Bronze back",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 2,
+  "occurrence_count": 160,
+  "occurrence_countries": [
+   {
+    "code": "IN",
+    "n": 160
+   }
+  ]
+ },
+ {
+  "scientific_name": "Dendrelaphis oliveri",
+  "family": "Colubridae",
+  "sp_id": 13301,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2459364,
+   "canonicalName": "Dendrelaphis oliveri",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Oliver's Bronzeback",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Oliver's Bronzeback",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Oliver's Bronzeback",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 1,
+  "occurrence_countries": [
+   {
+    "code": "LK",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Dendrophidion dendrophis",
+  "family": "Colubridae",
+  "sp_id": 13326,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2452597,
+   "canonicalName": "Dendrophidion dendrophis",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Olive Forest Racer",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Olive Forest Racer",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Olive Forest Racer",
+    "source": "TAXREF"
+   },
+   {
+    "name": "Olive Forest Racer",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 603,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 224
+   },
+   {
+    "code": "EC",
+    "n": 141
+   },
+   {
+    "code": "PE",
+    "n": 55
+   },
+   {
+    "code": "GF",
+    "n": 53
+   },
+   {
+    "code": "CO",
+    "n": 38
+   },
+   {
+    "code": "BO",
+    "n": 25
+   },
+   {
+    "code": "SR",
+    "n": 19
+   },
+   {
+    "code": "VE",
+    "n": 10
+   },
+   {
+    "code": "GT",
+    "n": 7
+   },
+   {
+    "code": "GY",
+    "n": 7
+   }
+  ]
+ },
+ {
+  "scientific_name": "Dinodon davidi",
+  "family": "Colubridae",
+  "sp_id": 15930,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "HIGHERRANK",
+   "confidence": 94,
+   "usageKey": 2455579,
+   "canonicalName": "Dinodon",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 0,
+  "occurrence_countries": []
+ },
+ {
+  "scientific_name": "Dinodon zoosvictoriae",
+  "family": "Colubridae",
+  "sp_id": 15971,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "HIGHERRANK",
+   "confidence": 94,
+   "usageKey": 2455579,
+   "canonicalName": "Dinodon",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 0,
+  "occurrence_countries": []
+ },
+ {
+  "scientific_name": "Dipsas chaparensis",
+  "family": "Colubridae",
+  "sp_id": 13460,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5223437,
+   "canonicalName": "Dipsas chaparensis",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Chapare Snail-eater",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 31,
+  "occurrence_countries": [
+   {
+    "code": "BO",
+    "n": 31
+   }
+  ]
+ },
+ {
+  "scientific_name": "Dipsas praeornata",
+  "family": "Colubridae",
+  "sp_id": 13476,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 7507696,
+   "canonicalName": "Dipsas praeornata",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Venezuelan Snail-eater",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 7,
+  "occurrence_countries": [
+   {
+    "code": "VE",
+    "n": 7
+   }
+  ]
+ },
+ {
+  "scientific_name": "Dolichophis schmidti",
+  "family": "Colubridae",
+  "sp_id": 13501,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2457240,
+   "canonicalName": "Dolichophis schmidti",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Red-bellied Racer",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Red-bellied Whip Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Schmidt's Whipsnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Red-Bellied Racer",
+    "source": "The IUCN Red List of Threatened Species"
+   },
+   {
+    "name": "Schmidt's Whip Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 5,
+  "occurrence_count": 188,
+  "occurrence_countries": [
+   {
+    "code": "GE",
+    "n": 48
+   },
+   {
+    "code": "RU",
+    "n": 44
+   },
+   {
+    "code": "TR",
+    "n": 28
+   },
+   {
+    "code": "AM",
+    "n": 21
+   },
+   {
+    "code": "IR",
+    "n": 17
+   },
+   {
+    "code": "AZ",
+    "n": 7
+   },
+   {
+    "code": "SY",
+    "n": 3
+   },
+   {
+    "code": "US",
+    "n": 3
+   },
+   {
+    "code": "TM",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Dryophylax duida",
+  "family": "Colubridae",
+  "sp_id": 19217,
+  "gbif_match": {
+   "status": "DOUBTFUL",
+   "matchType": "HIGHERRANK",
+   "confidence": 92,
+   "usageKey": 2453505,
+   "canonicalName": "Dryophylax",
+   "gbifFamily": "Colubridae"
+  }
+ },
+ {
+  "scientific_name": "Echis khosatzkii",
+  "family": "Viperidae",
+  "sp_id": 13603,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2443861,
+   "canonicalName": "Echis khosatzkii",
+   "gbifFamily": "Viperidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Dhofar Carpet Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Egyptian Saw-scaled Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Khosatzki's Saw-scaled Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Khosatzki’s Saw-scaled Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Khosatzki’s Saw-scaled Viper",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 5,
+  "occurrence_count": 45,
+  "occurrence_countries": [
+   {
+    "code": "OM",
+    "n": 45
+   }
+  ]
+ },
+ {
+  "scientific_name": "Eirenis yassujicus",
+  "family": "Colubridae",
+  "sp_id": 22484,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 11187636,
+   "canonicalName": "Eirenis yassujicus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 1,
+  "occurrence_countries": []
+ },
+ {
+  "scientific_name": "Elapsoidea boulengeri",
+  "family": "Elapidae",
+  "sp_id": 13665,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 4287556,
+   "canonicalName": "Elapsoidea boulengeri",
+   "gbifFamily": "Elapidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Boulenger's Garter Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Boulenger's Garter Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Boulenger's Garter Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 463,
+  "occurrence_countries": [
+   {
+    "code": "ZM",
+    "n": 192
+   },
+   {
+    "code": "ZW",
+    "n": 127
+   },
+   {
+    "code": "ZA",
+    "n": 67
+   },
+   {
+    "code": "MZ",
+    "n": 43
+   },
+   {
+    "code": "BW",
+    "n": 15
+   },
+   {
+    "code": "TZ",
+    "n": 9
+   },
+   {
+    "code": "MW",
+    "n": 7
+   },
+   {
+    "code": "CD",
+    "n": 1
+   },
+   {
+    "code": "NA",
+    "n": 1
+   },
+   {
+    "code": "UG",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Epacrophis reticulatus",
+  "family": "Leptotyphlopidae",
+  "sp_id": 13817,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 8314814,
+   "canonicalName": "Epacrophis reticulatus",
+   "gbifFamily": "Leptotyphlopidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Reticulate Blind Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Reticulate Blind Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Reticulate Blind Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 9,
+  "occurrence_countries": [
+   {
+    "code": "SO",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Epictia pauldwyeri",
+  "family": "Leptotyphlopidae",
+  "sp_id": 20568,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9632990,
+   "canonicalName": "Epictia pauldwyeri",
+   "gbifFamily": "Leptotyphlopidae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 8,
+  "occurrence_countries": [
+   {
+    "code": "PA",
+    "n": 7
+   },
+   {
+    "code": "CO",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Erythrolamprus aesculapii",
+  "family": "Colubridae",
+  "sp_id": 13905,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 97,
+   "usageKey": 2456090,
+   "canonicalName": "Erythrolamprus aesculapii",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Aesculapian False Coral",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Aesculapian False Coral Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Aesculapian False Coral Snake",
+    "source": "TAXREF"
+   },
+   {
+    "name": "Aesculapian False Coral Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "False Coral Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 8,
+  "occurrence_count": 2080,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 1134
+   },
+   {
+    "code": "CO",
+    "n": 175
+   },
+   {
+    "code": "SR",
+    "n": 104
+   },
+   {
+    "code": "GF",
+    "n": 92
+   },
+   {
+    "code": "EC",
+    "n": 86
+   },
+   {
+    "code": "GY",
+    "n": 62
+   },
+   {
+    "code": "PE",
+    "n": 62
+   },
+   {
+    "code": "BO",
+    "n": 49
+   },
+   {
+    "code": "AR",
+    "n": 43
+   },
+   {
+    "code": "PY",
+    "n": 34
+   }
+  ]
+ },
+ {
+  "scientific_name": "Erythrolamprus melanotus",
+  "family": "Colubridae",
+  "sp_id": 13927,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9367661,
+   "canonicalName": "Erythrolamprus melanotus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Black-backed Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Dark Groundsnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Grenada Groundsnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Shaw's Black-backed Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Shaw's Black-backed Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 12,
+  "occurrence_count": 1198,
+  "occurrence_countries": [
+   {
+    "code": "CO",
+    "n": 791
+   },
+   {
+    "code": "TT",
+    "n": 210
+   },
+   {
+    "code": "VE",
+    "n": 138
+   },
+   {
+    "code": "ZZ",
+    "n": 12
+   },
+   {
+    "code": "SR",
+    "n": 3
+   },
+   {
+    "code": "BR",
+    "n": 2
+   },
+   {
+    "code": "GD",
+    "n": 2
+   },
+   {
+    "code": "TZ",
+    "n": 2
+   },
+   {
+    "code": "BO",
+    "n": 1
+   },
+   {
+    "code": "EC",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Erythrolamprus vitti",
+  "family": "Colubridae",
+  "sp_id": 13951,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9496881,
+   "canonicalName": "Erythrolamprus vitti",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 26,
+  "occurrence_countries": [
+   {
+    "code": "EC",
+    "n": 22
+   },
+   {
+    "code": "CO",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "scientific_name": "Ficimia ruspator",
+  "family": "Colubridae",
+  "sp_id": 14064,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2457132,
+   "canonicalName": "Ficimia ruspator",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Guerreran Hooknose Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Guerreran Hooknose Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   }
+  ],
+  "vernacular_en_count": 2,
+  "occurrence_count": 7,
+  "occurrence_countries": [
+   {
+    "code": "MX",
+    "n": 7
+   }
+  ]
+ },
+ {
+  "scientific_name": "Geophis bellus",
+  "family": "Colubridae",
+  "sp_id": 14224,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2453792,
+   "canonicalName": "Geophis bellus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Altos de Pacora Earth Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 4,
+  "occurrence_countries": [
+   {
+    "code": "PA",
+    "n": 3
+   },
+   {
+    "code": "CO",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Geophis laticollaris",
+  "family": "Colubridae",
+  "sp_id": 14248,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2453667,
+   "canonicalName": "Geophis laticollaris",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Red Earth Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Red Earth Snake [russatus]",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Widecollar Earth Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Widecollar Earth Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Widecollar Earth Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 5,
+  "occurrence_count": 5,
+  "occurrence_countries": [
+   {
+    "code": "MX",
+    "n": 5
+   }
+  ]
+ },
+ {
+  "scientific_name": "Gerarda prevostiana",
+  "family": "Homalopsidae",
+  "sp_id": 14273,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2457717,
+   "canonicalName": "Gerarda prevostiana",
+   "gbifFamily": "Homalopsidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Cat-eyed Fishing Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Cat-eyed Water Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Gerard's Water Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Gerard's Water Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Gerard�s Water Snake",
+    "source": "Reptilia.my"
+   }
+  ],
+  "vernacular_en_count": 13,
+  "occurrence_count": 159,
+  "occurrence_countries": [
+   {
+    "code": "IN",
+    "n": 54
+   },
+   {
+    "code": "SG",
+    "n": 28
+   },
+   {
+    "code": "TH",
+    "n": 19
+   },
+   {
+    "code": "MM",
+    "n": 15
+   },
+   {
+    "code": "BD",
+    "n": 8
+   },
+   {
+    "code": "PH",
+    "n": 6
+   },
+   {
+    "code": "LK",
+    "n": 5
+   },
+   {
+    "code": "MY",
+    "n": 3
+   },
+   {
+    "code": "ZZ",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Gerrhopilus thurstoni",
+  "family": "Gerrhopilidae",
+  "sp_id": 14295,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9365959,
+   "canonicalName": "Gerrhopilus thurstoni",
+   "gbifFamily": "Gerrhopilidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Thurston's Worm Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Thurston's Worm Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Thurston's Worm Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 4,
+  "occurrence_countries": [
+   {
+    "code": "IN",
+    "n": 2
+   },
+   {
+    "code": "LA",
+    "n": 1
+   },
+   {
+    "code": "VN",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Gloydius ussuriensis",
+  "family": "Viperidae",
+  "sp_id": 14327,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2444547,
+   "canonicalName": "Gloydius ussuriensis",
+   "gbifFamily": "Viperidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Ussuri Mamushi",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Ussuri Mamushi",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Ussuri Pit Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Ussuri Mamushi",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 4120,
+  "occurrence_countries": [
+   {
+    "code": "KR",
+    "n": 3586
+   },
+   {
+    "code": "RU",
+    "n": 255
+   },
+   {
+    "code": "CN",
+    "n": 88
+   },
+   {
+    "code": "KP",
+    "n": 23
+   },
+   {
+    "code": "ZZ",
+    "n": 8
+   }
+  ]
+ },
+ {
+  "scientific_name": "Grayia ornata",
+  "family": "Colubridae",
+  "sp_id": 14449,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5224015,
+   "canonicalName": "Grayia ornata",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Ornate African Water Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Ornate African Water Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Ornate African Water Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 368,
+  "occurrence_countries": [
+   {
+    "code": "CD",
+    "n": 163
+   },
+   {
+    "code": "GA",
+    "n": 67
+   },
+   {
+    "code": "CM",
+    "n": 51
+   },
+   {
+    "code": "CG",
+    "n": 39
+   },
+   {
+    "code": "GQ",
+    "n": 7
+   },
+   {
+    "code": "AO",
+    "n": 5
+   },
+   {
+    "code": "CF",
+    "n": 5
+   },
+   {
+    "code": "RW",
+    "n": 2
+   },
+   {
+    "code": "NG",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Hebius deschauenseei",
+  "family": "Colubridae",
+  "sp_id": 14494,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9495761,
+   "canonicalName": "Hebius deschauenseei",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Deschauensee's Keelback",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Deschauensee's Keelback",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Deschauensee’s Keelback",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Deschaunsee's Keelback",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Northern Keelback",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 7,
+  "occurrence_count": 24,
+  "occurrence_countries": [
+   {
+    "code": "TH",
+    "n": 20
+   },
+   {
+    "code": "VN",
+    "n": 3
+   },
+   {
+    "code": "LA",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Hebius pryeri",
+  "family": "Colubridae",
+  "sp_id": 14515,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9383294,
+   "canonicalName": "Hebius pryeri",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Pryer's Keelback",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Pryer's Keelback",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Pryer's Keelback",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 531,
+  "occurrence_countries": [
+   {
+    "code": "JP",
+    "n": 506
+   }
+  ]
+ },
+ {
+  "scientific_name": "Helicops infrataeniatus",
+  "family": "Colubridae",
+  "sp_id": 14531,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2457678,
+   "canonicalName": "Helicops infrataeniatus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Brazilian Keelback",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 1382,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 1094
+   },
+   {
+    "code": "AR",
+    "n": 207
+   },
+   {
+    "code": "UY",
+    "n": 38
+   },
+   {
+    "code": "PY",
+    "n": 7
+   },
+   {
+    "code": "MX",
+    "n": 5
+   },
+   {
+    "code": "SR",
+    "n": 2
+   },
+   {
+    "code": "ZZ",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Hemirhagerrhis viperina",
+  "family": "Psammophiidae",
+  "sp_id": 14716,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2459073,
+   "canonicalName": "Hemirhagerrhis viperina",
+   "gbifFamily": "Psammophiidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Viperine Rock Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Western Bark Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Western Bark Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Western Bark Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 44,
+  "occurrence_countries": [
+   {
+    "code": "NA",
+    "n": 22
+   },
+   {
+    "code": "AO",
+    "n": 15
+   }
+  ]
+ },
+ {
+  "scientific_name": "Homalopsis hardwickii",
+  "family": "Homalopsidae",
+  "sp_id": 14777,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 7876466,
+   "canonicalName": "Homalopsis hardwickii",
+   "gbifFamily": "Homalopsidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Hardwick's Water Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Hardwick's Water Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Hardwick’s Water Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Hardwick’s Water Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 0,
+  "occurrence_countries": []
+ },
+ {
+  "scientific_name": "Hydrophis hendersoni",
+  "family": "Elapidae",
+  "sp_id": 14836,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 7582462,
+   "canonicalName": "Hydrophis hendersoni",
+   "gbifFamily": "Elapidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Rangoon Sea Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 2,
+  "occurrence_countries": [
+   {
+    "code": "IN",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Hydrops martii",
+  "family": "Colubridae",
+  "sp_id": 14868,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 7977911,
+   "canonicalName": "Hydrops martii",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Amazon Water Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Amazon Water Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "False Coral Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Amazon Water Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   },
+   {
+    "name": "False Coral Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 5,
+  "occurrence_count": 476,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 370
+   },
+   {
+    "code": "PE",
+    "n": 46
+   },
+   {
+    "code": "CO",
+    "n": 38
+   },
+   {
+    "code": "EC",
+    "n": 12
+   },
+   {
+    "code": "SR",
+    "n": 2
+   },
+   {
+    "code": "GF",
+    "n": 1
+   },
+   {
+    "code": "GY",
+    "n": 1
+   },
+   {
+    "code": "ZZ",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Hypsiscopus wettsteini",
+  "family": "Homalopsidae",
+  "sp_id": 26080,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "HIGHERRANK",
+   "confidence": 94,
+   "usageKey": 4819364,
+   "canonicalName": "Hypsiscopus",
+   "gbifFamily": "Homalopsidae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 0,
+  "occurrence_countries": []
+ },
+ {
+  "scientific_name": "Indotyphlops leucomelas",
+  "family": "Typhlopidae",
+  "sp_id": 14956,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9347035,
+   "canonicalName": "Indotyphlops leucomelas",
+   "gbifFamily": "Typhlopidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Pied Blind Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Pied Worm Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Pied Worm Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Pied Worm Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 1,
+  "occurrence_countries": [
+   {
+    "code": "LK",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Lampropeltis abnorma",
+  "family": "Colubridae",
+  "sp_id": 15110,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9366139,
+   "canonicalName": "Lampropeltis abnorma",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Central American Milksnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Honduran milk snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Milk Snake",
+    "source": "Catálogo Taxonômico da Fauna do Brasil"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 877,
+  "occurrence_countries": [
+   {
+    "code": "MX",
+    "n": 498
+   },
+   {
+    "code": "HN",
+    "n": 128
+   },
+   {
+    "code": "CR",
+    "n": 99
+   },
+   {
+    "code": "NI",
+    "n": 41
+   },
+   {
+    "code": "GT",
+    "n": 39
+   },
+   {
+    "code": "BZ",
+    "n": 20
+   },
+   {
+    "code": "SV",
+    "n": 17
+   },
+   {
+    "code": "US",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "scientific_name": "Lamprophis aurora",
+  "family": "Lamprophiidae",
+  "sp_id": 15132,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2455875,
+   "canonicalName": "Lamprophis aurora",
+   "gbifFamily": "Lamprophiidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Aurora House Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Aurora House Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Aurora Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Night Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Aurora Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 7,
+  "occurrence_count": 624,
+  "occurrence_countries": [
+   {
+    "code": "ZA",
+    "n": 611
+   },
+   {
+    "code": "LS",
+    "n": 5
+   }
+  ]
+ },
+ {
+  "scientific_name": "Leptodeira pulchriceps",
+  "family": "Colubridae",
+  "sp_id": 24686,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "HIGHERRANK",
+   "confidence": 94,
+   "usageKey": 2454945,
+   "canonicalName": "Leptodeira",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Cat-Eyed Snakes",
+    "source": "TAXREF"
+   },
+   {
+    "name": "Cat-eyed Snakes",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Cat-eyed Snakes",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 0,
+  "occurrence_countries": []
+ },
+ {
+  "scientific_name": "Leptophis nebulosus",
+  "family": "Colubridae",
+  "sp_id": 15365,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5959528,
+   "canonicalName": "Leptophis nebulosus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Oliver's Parrot Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Oliver's Parrot Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Oliver's Parrot Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 116,
+  "occurrence_countries": [
+   {
+    "code": "CR",
+    "n": 87
+   },
+   {
+    "code": "PA",
+    "n": 14
+   },
+   {
+    "code": "HN",
+    "n": 9
+   },
+   {
+    "code": "NI",
+    "n": 5
+   }
+  ]
+ },
+ {
+  "scientific_name": "Leptotyphlops scutifrons",
+  "family": "Leptotyphlopidae",
+  "sp_id": 15407,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9555790,
+   "canonicalName": "Leptotyphlops scutifrons",
+   "gbifFamily": "Leptotyphlopidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Peter's Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Peter's Thread Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Peter's Thread Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Peters' Worm Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Peter's Thread Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 5,
+  "occurrence_count": 1190,
+  "occurrence_countries": [
+   {
+    "code": "ZA",
+    "n": 598
+   },
+   {
+    "code": "ZW",
+    "n": 225
+   },
+   {
+    "code": "NA",
+    "n": 92
+   },
+   {
+    "code": "MZ",
+    "n": 90
+   },
+   {
+    "code": "BW",
+    "n": 40
+   },
+   {
+    "code": "TZ",
+    "n": 23
+   },
+   {
+    "code": "SZ",
+    "n": 12
+   },
+   {
+    "code": "AO",
+    "n": 10
+   },
+   {
+    "code": "KE",
+    "n": 6
+   },
+   {
+    "code": "MW",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Letheobia pauwelsi",
+  "family": "Typhlopidae",
+  "sp_id": 15522,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2471169,
+   "canonicalName": "Letheobia pauwelsi",
+   "gbifFamily": "Typhlopidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Pauwels' Beaked Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 2,
+  "occurrence_countries": [
+   {
+    "code": "GA",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Lielaphis keyensis",
+  "family": "Colubridae",
+  "sp_id": 21714,
+  "gbif_match": {
+   "status": "DOUBTFUL",
+   "matchType": "HIGHERRANK",
+   "confidence": 92,
+   "usageKey": 2458965,
+   "canonicalName": "Lielaphis",
+   "gbifFamily": "Colubridae"
+  }
+ },
+ {
+  "scientific_name": "Liophidium pattoni",
+  "family": "Pseudoxyrhophiidae",
+  "sp_id": 15806,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 8169515,
+   "canonicalName": "Liophidium pattoni",
+   "gbifFamily": "Pseudoxyrhophiidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Red-striped Smooth Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 5,
+  "occurrence_countries": [
+   {
+    "code": "MG",
+    "n": 4
+   }
+  ]
+ },
+ {
+  "scientific_name": "Liotyphlops ternetzii",
+  "family": "Anomalepididae",
+  "sp_id": 15845,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2460777,
+   "canonicalName": "Liotyphlops ternetzii",
+   "gbifFamily": "Anomalepididae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Dark Blind Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Santa Catarina Blind Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Ternetz's Blind Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Ternetz's Blind Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Ternetz's Blind Snake",
+    "source": "TAXREF"
+   }
+  ],
+  "vernacular_en_count": 6,
+  "occurrence_count": 223,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 176
+   },
+   {
+    "code": "AR",
+    "n": 22
+   },
+   {
+    "code": "PY",
+    "n": 22
+   },
+   {
+    "code": "SR",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Lycodon striatus",
+  "family": "Colubridae",
+  "sp_id": 15964,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9113553,
+   "canonicalName": "Lycodon striatus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Barred Wolf Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Barred Wolf Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Northern Wolf Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Northern Wolf Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Wolf Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 8,
+  "occurrence_count": 371,
+  "occurrence_countries": [
+   {
+    "code": "IN",
+    "n": 234
+   },
+   {
+    "code": "LK",
+    "n": 71
+   },
+   {
+    "code": "PK",
+    "n": 53
+   },
+   {
+    "code": "TJ",
+    "n": 5
+   },
+   {
+    "code": "TM",
+    "n": 2
+   },
+   {
+    "code": "BD",
+    "n": 1
+   },
+   {
+    "code": "MM",
+    "n": 1
+   },
+   {
+    "code": "US",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Lycophidion albomaculatum",
+  "family": "Lamprophiidae",
+  "sp_id": 15992,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2457793,
+   "canonicalName": "Lycophidion albomaculatum",
+   "gbifFamily": "Lamprophiidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Spotted Wolf Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "White-spotted Wolf Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 2,
+  "occurrence_count": 30,
+  "occurrence_countries": [
+   {
+    "code": "GM",
+    "n": 9
+   },
+   {
+    "code": "GW",
+    "n": 8
+   },
+   {
+    "code": "GN",
+    "n": 5
+   },
+   {
+    "code": "SN",
+    "n": 4
+   },
+   {
+    "code": "SL",
+    "n": 3
+   },
+   {
+    "code": "ML",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Lygophis lineatus",
+  "family": "Colubridae",
+  "sp_id": 16090,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 97,
+   "usageKey": 9746182,
+   "canonicalName": "Lygophis lineatus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Lined Ground Snake",
+    "source": "TAXREF"
+   },
+   {
+    "name": "Lined Ground Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Lined Ground Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 1030,
+  "occurrence_countries": [
+   {
+    "code": "CO",
+    "n": 539
+   },
+   {
+    "code": "BR",
+    "n": 91
+   },
+   {
+    "code": "SR",
+    "n": 78
+   },
+   {
+    "code": "GY",
+    "n": 66
+   },
+   {
+    "code": "VE",
+    "n": 55
+   },
+   {
+    "code": "PA",
+    "n": 43
+   },
+   {
+    "code": "GF",
+    "n": 35
+   },
+   {
+    "code": "PY",
+    "n": 12
+   },
+   {
+    "code": "US",
+    "n": 9
+   },
+   {
+    "code": "ZZ",
+    "n": 9
+   }
+  ]
+ },
+ {
+  "scientific_name": "Madagascarophis fuchsi",
+  "family": "Pseudoxyrhophiidae",
+  "sp_id": 16166,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 8412488,
+   "canonicalName": "Madagascarophis fuchsi",
+   "gbifFamily": "Pseudoxyrhophiidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Antsiranana Cat Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 6,
+  "occurrence_countries": [
+   {
+    "code": "MG",
+    "n": 6
+   }
+  ]
+ },
+ {
+  "scientific_name": "Malayotyphlops koekkoeki",
+  "family": "Typhlopidae",
+  "sp_id": 16204,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9547482,
+   "canonicalName": "Malayotyphlops koekkoeki",
+   "gbifFamily": "Typhlopidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Boenjoe Island Blind Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Boenjoe Island Worm Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Boenjoe Island Worm Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Koekkoek's Blind Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Koekkoek's Blind Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 6,
+  "occurrence_count": 2,
+  "occurrence_countries": [
+   {
+    "code": "ID",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Mastigodryas cliftoni",
+  "family": "Colubridae",
+  "sp_id": 16235,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2456176,
+   "canonicalName": "Mastigodryas cliftoni",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Clifton's Lizard Eater",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Clifton's Lizard Eater",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Clifton’s Lizard Eater",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Clifton’s Lizard Eater",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 82,
+  "occurrence_countries": [
+   {
+    "code": "MX",
+    "n": 82
+   }
+  ]
+ },
+ {
+  "scientific_name": "Metlapilcoatlus indomitus",
+  "family": "Viperidae",
+  "sp_id": 11444,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 11187634,
+   "canonicalName": "Metlapilcoatlus indomitus",
+   "gbifFamily": "Viperidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Central American Jumping Pit Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Honduras Jumping Pit Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Central American Jumping Pit Viper",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 31,
+  "occurrence_countries": [
+   {
+    "code": "HN",
+    "n": 27
+   },
+   {
+    "code": "NI",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Micrurus bonita",
+  "family": "Elapidae",
+  "sp_id": 25841,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "HIGHERRANK",
+   "confidence": 92,
+   "usageKey": 1,
+   "canonicalName": "Animalia",
+   "gbifFamily": null
+  },
+  "vernacular_en": [
+   {
+    "name": "Animals",
+    "source": "Phthiraptera.myspecies.info"
+   },
+   {
+    "name": "Animals",
+    "source": "Martha's Vineyard species checklist"
+   },
+   {
+    "name": "animals",
+    "source": "Taxon list of pest organisms for IPM at natural history collections compiled at the SNSB"
+   },
+   {
+    "name": "animals",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "animals",
+    "source": "TAXREF"
+   }
+  ],
+  "vernacular_en_count": 12,
+  "occurrence_count": 0,
+  "occurrence_countries": []
+ },
+ {
+  "scientific_name": "Micrurus laticollaris",
+  "family": "Elapidae",
+  "sp_id": 16408,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5226910,
+   "canonicalName": "Micrurus laticollaris",
+   "gbifFamily": "Elapidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Balsan Coralsnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Balsas Coral Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Balsas Coral Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Double collar coral snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Eastern double collar coral snake [laticollaris]",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 6,
+  "occurrence_count": 166,
+  "occurrence_countries": [
+   {
+    "code": "MX",
+    "n": 158
+   }
+  ]
+ },
+ {
+  "scientific_name": "Micrurus ruatanus",
+  "family": "Elapidae",
+  "sp_id": 16439,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5226890,
+   "canonicalName": "Micrurus ruatanus",
+   "gbifFamily": "Elapidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Roatan Coral Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Roatan Coral Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Roatan Coralsnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Roatán Coralsnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Roatan Coral Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 5,
+  "occurrence_count": 38,
+  "occurrence_countries": [
+   {
+    "code": "HN",
+    "n": 28
+   },
+   {
+    "code": "CO",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Montivipera raddei",
+  "family": "Viperidae",
+  "sp_id": 16510,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5789505,
+   "canonicalName": "Montivipera raddei",
+   "gbifFamily": "Viperidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Armenian Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Armenian mountain adder",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Armenian mountain viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Caucasus Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Caucasus Viper",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   }
+  ],
+  "vernacular_en_count": 14,
+  "occurrence_count": 325,
+  "occurrence_countries": [
+   {
+    "code": "AM",
+    "n": 117
+   },
+   {
+    "code": "TR",
+    "n": 111
+   },
+   {
+    "code": "IR",
+    "n": 18
+   },
+   {
+    "code": "ZZ",
+    "n": 6
+   },
+   {
+    "code": "IQ",
+    "n": 2
+   },
+   {
+    "code": "GA",
+    "n": 1
+   },
+   {
+    "code": "GR",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Myriopholis macrura",
+  "family": "Leptotyphlopidae",
+  "sp_id": 16547,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 7529273,
+   "canonicalName": "Myriopholis macrura",
+   "gbifFamily": "Leptotyphlopidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Boulenger's Blind Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Boulenger's Blind Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Socotra Long-tailed Thread Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Boulenger's Blind Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 31,
+  "occurrence_countries": [
+   {
+    "code": "YE",
+    "n": 29
+   }
+  ]
+ },
+ {
+  "scientific_name": "Naja samarensis",
+  "family": "Elapidae",
+  "sp_id": 16600,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2470388,
+   "canonicalName": "Naja samarensis",
+   "gbifFamily": "Elapidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Peters' Cobra",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Peters' Cobra",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Samar Cobra",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Southeastern Philippine Cobra",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Southern Philippine Cobra",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 7,
+  "occurrence_count": 179,
+  "occurrence_countries": [
+   {
+    "code": "PH",
+    "n": 176
+   }
+  ]
+ },
+ {
+  "scientific_name": "Ninia celata",
+  "family": "Colubridae",
+  "sp_id": 16683,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5223586,
+   "canonicalName": "Ninia celata",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Costa Rica Coffee Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Costa Rican Coffee Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Pale-collared Coffee Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Costa Rica Coffee Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 19,
+  "occurrence_countries": [
+   {
+    "code": "CR",
+    "n": 15
+   },
+   {
+    "code": "PA",
+    "n": 4
+   }
+  ]
+ },
+ {
+  "scientific_name": "Oligodon calamarius",
+  "family": "Colubridae",
+  "sp_id": 16740,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5222650,
+   "canonicalName": "Oligodon calamarius",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Reed-like Kukri Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Templeton's Kukri Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 2,
+  "occurrence_count": 32,
+  "occurrence_countries": [
+   {
+    "code": "LK",
+    "n": 30
+   }
+  ]
+ },
+ {
+  "scientific_name": "Oligodon macrurus",
+  "family": "Colubridae",
+  "sp_id": 16765,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5222660,
+   "canonicalName": "Oligodon macrurus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Angel's Kukri Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Angel's Kukri Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Dune Kukri Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Angel's Kukri Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 30,
+  "occurrence_countries": [
+   {
+    "code": "VN",
+    "n": 30
+   }
+  ]
+ },
+ {
+  "scientific_name": "Oligodon saintgironsi",
+  "family": "Colubridae",
+  "sp_id": 16788,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 7617315,
+   "canonicalName": "Oligodon saintgironsi",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Dong Nai Blotched Kukri Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Saint Giron's Kukri Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Saint Gironns’ Kukri Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Saint Girons Kukri Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Saint Giron's Kukri Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 5,
+  "occurrence_count": 22,
+  "occurrence_countries": [
+   {
+    "code": "VN",
+    "n": 20
+   },
+   {
+    "code": "KH",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Omoadiphas texiguatensis",
+  "family": "Colubridae",
+  "sp_id": 16849,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2455610,
+   "canonicalName": "Omoadiphas texiguatensis",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 2,
+  "occurrence_countries": [
+   {
+    "code": "HN",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Opisthotropis maxwelli",
+  "family": "Colubridae",
+  "sp_id": 16906,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5959321,
+   "canonicalName": "Opisthotropis maxwelli",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Maxwell's Mountain Keelback",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Maxwell's Mountain Keelback",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Maxwell's Mountain Keelback",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 24,
+  "occurrence_countries": [
+   {
+    "code": "CN",
+    "n": 14
+   },
+   {
+    "code": "IS",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Oxybelis rutherfordi",
+  "family": "Colubridae",
+  "sp_id": 23193,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 10740692,
+   "canonicalName": "Oxybelis rutherfordi",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Brown Vine Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Rutherford's Vine Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Rutherford’s Vine Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 350,
+  "occurrence_countries": [
+   {
+    "code": "TT",
+    "n": 241
+   },
+   {
+    "code": "GF",
+    "n": 76
+   },
+   {
+    "code": "VE",
+    "n": 17
+   },
+   {
+    "code": "SR",
+    "n": 7
+   },
+   {
+    "code": "BR",
+    "n": 3
+   },
+   {
+    "code": "CO",
+    "n": 3
+   },
+   {
+    "code": "GY",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Pantherophis ramspotti",
+  "family": "Colubridae",
+  "sp_id": 17045,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 7501483,
+   "canonicalName": "Pantherophis ramspotti",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Western Foxsnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Western Foxsnake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Western Foxsnake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 1231,
+  "occurrence_countries": [
+   {
+    "code": "US",
+    "n": 1225
+   }
+  ]
+ },
+ {
+  "scientific_name": "Pareas kuznetsovorum",
+  "family": "Pareidae",
+  "sp_id": 24364,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 12207444,
+   "canonicalName": "Pareas kuznetsovorum",
+   "gbifFamily": "Pareidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Kuznetsovs’ Slug-eating Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 5,
+  "occurrence_countries": [
+   {
+    "code": "VN",
+    "n": 5
+   }
+  ]
+ },
+ {
+  "scientific_name": "Phalotris multipunctatus",
+  "family": "Colubridae",
+  "sp_id": 17211,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2452392,
+   "canonicalName": "Phalotris multipunctatus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 2,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 1
+   },
+   {
+    "code": "PY",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Philothamnus belli",
+  "family": "Colubridae",
+  "sp_id": 24011,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9415068,
+   "canonicalName": "Philothamnus belli",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 6,
+  "occurrence_countries": [
+   {
+    "code": "GN",
+    "n": 6
+   }
+  ]
+ },
+ {
+  "scientific_name": "Phisalixella arctifasciata",
+  "family": "Pseudoxyrhophiidae",
+  "sp_id": 17319,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 7560894,
+   "canonicalName": "Phisalixella arctifasciata",
+   "gbifFamily": "Pseudoxyrhophiidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Iaraka Banded Tree Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "White Banded Tree Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 2,
+  "occurrence_count": 57,
+  "occurrence_countries": [
+   {
+    "code": "MG",
+    "n": 55
+   },
+   {
+    "code": "ZZ",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Platyceps brevis",
+  "family": "Colubridae",
+  "sp_id": 17522,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 7690293,
+   "canonicalName": "Platyceps brevis",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Short Racer",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Short Racer",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Smith's Racer",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Smith's Racer [smithi]",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Somali Racer",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   }
+  ],
+  "vernacular_en_count": 9,
+  "occurrence_count": 57,
+  "occurrence_countries": [
+   {
+    "code": "KE",
+    "n": 42
+   },
+   {
+    "code": "SO",
+    "n": 7
+   },
+   {
+    "code": "TZ",
+    "n": 5
+   },
+   {
+    "code": "ET",
+    "n": 1
+   },
+   {
+    "code": "GR",
+    "n": 1
+   },
+   {
+    "code": "SD",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Platyceps variabilis",
+  "family": "Colubridae",
+  "sp_id": 17540,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 8423544,
+   "canonicalName": "Platyceps variabilis",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Variable Racer",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Variable Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Variable Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Variable Racer",
+    "source": "The IUCN Red List of Threatened Species"
+   },
+   {
+    "name": "Variable Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 5,
+  "occurrence_count": 22,
+  "occurrence_countries": [
+   {
+    "code": "YE",
+    "n": 10
+   },
+   {
+    "code": "SA",
+    "n": 8
+   },
+   {
+    "code": "OM",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "scientific_name": "Porthidium arcosae",
+  "family": "Viperidae",
+  "sp_id": 17682,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 7633035,
+   "canonicalName": "Porthidium arcosae",
+   "gbifFamily": "Viperidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Manabi Hognose Pitviper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Manabi Hognose Pitviper",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Manabí Hognose Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Manabi Hognose Pitviper",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 258,
+  "occurrence_countries": [
+   {
+    "code": "EC",
+    "n": 257
+   }
+  ]
+ },
+ {
+  "scientific_name": "Prosymna stuhlmanni",
+  "family": "Prosymnidae",
+  "sp_id": 17776,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 4819971,
+   "canonicalName": "Prosymna stuhlmanni",
+   "gbifFamily": "Prosymnidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "East African Shovel-Snout",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "East African Shovel-Snout Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "East African Shovel-snout",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Stuhlmann's East African Shovelsnout Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "East African Shovel-Snout Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 5,
+  "occurrence_count": 581,
+  "occurrence_countries": [
+   {
+    "code": "ZA",
+    "n": 288
+   },
+   {
+    "code": "TZ",
+    "n": 102
+   },
+   {
+    "code": "ZW",
+    "n": 64
+   },
+   {
+    "code": "MZ",
+    "n": 47
+   },
+   {
+    "code": "MW",
+    "n": 23
+   },
+   {
+    "code": "KE",
+    "n": 20
+   },
+   {
+    "code": "ZM",
+    "n": 20
+   },
+   {
+    "code": "SZ",
+    "n": 10
+   },
+   {
+    "code": "BW",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Psammophis elegans",
+  "family": "Psammophiidae",
+  "sp_id": 17812,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5959464,
+   "canonicalName": "Psammophis elegans",
+   "gbifFamily": "Psammophiidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Elegant Sand Racer",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Elegant Sand Racer",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Elegant Sand Racer",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 509,
+  "occurrence_countries": [
+   {
+    "code": "BJ",
+    "n": 179
+   },
+   {
+    "code": "GH",
+    "n": 63
+   },
+   {
+    "code": "NG",
+    "n": 31
+   },
+   {
+    "code": "SN",
+    "n": 26
+   },
+   {
+    "code": "CI",
+    "n": 24
+   },
+   {
+    "code": "GN",
+    "n": 24
+   },
+   {
+    "code": "GW",
+    "n": 16
+   },
+   {
+    "code": "ML",
+    "n": 16
+   },
+   {
+    "code": "MR",
+    "n": 14
+   },
+   {
+    "code": "SL",
+    "n": 14
+   }
+  ]
+ },
+ {
+  "scientific_name": "Psammophylax rhombeatus",
+  "family": "Psammophiidae",
+  "sp_id": 17841,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2456956,
+   "canonicalName": "Psammophylax rhombeatus",
+   "gbifFamily": "Psammophiidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Rhombic Skaapsteker",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Rhombic Skaapsteker",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Spotted Grass Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Spotted Skaapsteker",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Spotted Skaapsteker",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 8,
+  "occurrence_count": 2619,
+  "occurrence_countries": [
+   {
+    "code": "ZA",
+    "n": 2540
+   },
+   {
+    "code": "SZ",
+    "n": 11
+   },
+   {
+    "code": "LS",
+    "n": 9
+   },
+   {
+    "code": "NA",
+    "n": 4
+   },
+   {
+    "code": "ZZ",
+    "n": 3
+   },
+   {
+    "code": "AO",
+    "n": 1
+   },
+   {
+    "code": "CF",
+    "n": 1
+   },
+   {
+    "code": "GW",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Pseudelaphe phaescens",
+  "family": "Colubridae",
+  "sp_id": 20634,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 10193080,
+   "canonicalName": "Pseudelaphe phaescens",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Yucatan Rat Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Yucatan Rat Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   }
+  ],
+  "vernacular_en_count": 2,
+  "occurrence_count": 152,
+  "occurrence_countries": [
+   {
+    "code": "MX",
+    "n": 152
+   }
+  ]
+ },
+ {
+  "scientific_name": "Pseudonaja modesta",
+  "family": "Elapidae",
+  "sp_id": 17950,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2450240,
+   "canonicalName": "Pseudonaja modesta",
+   "gbifFamily": "Elapidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Ringed Brown Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Ringed Brown Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Ringed Brown Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 2467,
+  "occurrence_countries": [
+   {
+    "code": "AU",
+    "n": 2450
+   }
+  ]
+ },
+ {
+  "scientific_name": "Pseudoxyrhopus ankafinaensis",
+  "family": "Pseudoxyrhophiidae",
+  "sp_id": 17985,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2453259,
+   "canonicalName": "Pseudoxyrhopus ankafinaensis",
+   "gbifFamily": "Pseudoxyrhophiidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Ankafina Ground Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 0,
+  "occurrence_countries": []
+ },
+ {
+  "scientific_name": "Python anchietae",
+  "family": "Pythonidae",
+  "sp_id": 18060,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2465352,
+   "canonicalName": "Python anchietae",
+   "gbifFamily": "Pythonidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Anchieta's Dwarf Python",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Anchieta's Dwarf Python",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Angolan Python",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Angolan Python",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Escarpment Python",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 10,
+  "occurrence_count": 62,
+  "occurrence_countries": [
+   {
+    "code": "NA",
+    "n": 28
+   },
+   {
+    "code": "AO",
+    "n": 11
+   },
+   {
+    "code": "AU",
+    "n": 2
+   },
+   {
+    "code": "US",
+    "n": 1
+   },
+   {
+    "code": "ZA",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Ramphotyphlops diversus",
+  "family": "Typhlopidae",
+  "sp_id": 10607,
+  "gbif_match": {
+   "status": "SYNONYM",
+   "matchType": "EXACT",
+   "confidence": 98,
+   "usageKey": 7669993,
+   "canonicalName": "Ramphotyphlops diversus",
+   "gbifFamily": "Typhlopidae"
+  }
+ },
+ {
+  "scientific_name": "Ramphotyphlops mollyozakiae",
+  "family": "Typhlopidae",
+  "sp_id": 14961,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 11221387,
+   "canonicalName": "Ramphotyphlops mollyozakiae",
+   "gbifFamily": "Typhlopidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Molly Ozaki's Blind Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Molly Ozaki’s Blindsnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Molly Ozaki's Blind Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 10,
+  "occurrence_countries": [
+   {
+    "code": "TH",
+    "n": 8
+   },
+   {
+    "code": "ID",
+    "n": 2
+   }
+  ]
+ },
+ {
+  "scientific_name": "Ramphotyphlops zonula",
+  "family": "Typhlopidae",
+  "sp_id": 20602,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "HIGHERRANK",
+   "confidence": 94,
+   "usageKey": 2471643,
+   "canonicalName": "Ramphotyphlops",
+   "gbifFamily": "Typhlopidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Long Tailed Blindsnakes",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Long Tailed Blindsnakes",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Long-Tailed Blind Snakes",
+    "source": "TAXREF"
+   },
+   {
+    "name": "Long-tailed Blind Snakes",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Long-tailed Blind Snakes",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   }
+  ],
+  "vernacular_en_count": 6,
+  "occurrence_count": 0,
+  "occurrence_countries": []
+ },
+ {
+  "scientific_name": "Rhabdophis formosanus",
+  "family": "Colubridae",
+  "sp_id": 25489,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "HIGHERRANK",
+   "confidence": 94,
+   "usageKey": 2452213,
+   "canonicalName": "Rhabdophis",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Asian Keelback Snakes",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 0,
+  "occurrence_countries": []
+ },
+ {
+  "scientific_name": "Rhadinaea flavilata",
+  "family": "Colubridae",
+  "sp_id": 18146,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5959337,
+   "canonicalName": "Rhadinaea flavilata",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Pine Woods Graceful Brown Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Pine Woods Littersnake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Pine Woods Littersnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Pine Woods Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Pine Woods Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 7,
+  "occurrence_count": 1751,
+  "occurrence_countries": [
+   {
+    "code": "US",
+    "n": 1716
+   }
+  ]
+ },
+ {
+  "scientific_name": "Rhadinella lisyae",
+  "family": "Colubridae",
+  "sp_id": 20988,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 10369383,
+   "canonicalName": "Rhadinella lisyae",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 5,
+  "occurrence_countries": [
+   {
+    "code": "HN",
+    "n": 5
+   }
+  ]
+ },
+ {
+  "scientific_name": "Rhinophis dinarzardae",
+  "family": "Uropeltidae",
+  "sp_id": 25749,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "HIGHERRANK",
+   "confidence": 94,
+   "usageKey": 2448683,
+   "canonicalName": "Rhinophis",
+   "gbifFamily": "Uropeltidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Rhinocerps earth snakes",
+    "source": "The Paleobiology Database"
+   },
+   {
+    "name": "Sharp-nosed Shieldtails",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Shieldtail Snakes",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 0,
+  "occurrence_countries": []
+ },
+ {
+  "scientific_name": "Rhinoplocephalus bicolor",
+  "family": "Elapidae",
+  "sp_id": 18239,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2450088,
+   "canonicalName": "Rhinoplocephalus bicolor",
+   "gbifFamily": "Elapidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Muller's Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Muller's Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Square-nosed Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Square-nosed Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Muller's Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 6,
+  "occurrence_count": 94,
+  "occurrence_countries": [
+   {
+    "code": "AU",
+    "n": 90
+   }
+  ]
+ },
+ {
+  "scientific_name": "Salvadora lemniscata",
+  "family": "Colubridae",
+  "sp_id": 18328,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5224348,
+   "canonicalName": "Salvadora lemniscata",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Pacific Patchnose Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Pacific Patchnose Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   }
+  ],
+  "vernacular_en_count": 2,
+  "occurrence_count": 402,
+  "occurrence_countries": [
+   {
+    "code": "MX",
+    "n": 394
+   },
+   {
+    "code": "GT",
+    "n": 4
+   },
+   {
+    "code": "US",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Sibon carri",
+  "family": "Colubridae",
+  "sp_id": 18545,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2458234,
+   "canonicalName": "Sibon carri",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Carr's Snail Sucker",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Carr's Snail Sucker",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Carr's Snail Sucker",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 62,
+  "occurrence_countries": [
+   {
+    "code": "SV",
+    "n": 34
+   },
+   {
+    "code": "HN",
+    "n": 15
+   },
+   {
+    "code": "GT",
+    "n": 13
+   }
+  ]
+ },
+ {
+  "scientific_name": "Sibynophis subpunctatus",
+  "family": "Colubridae",
+  "sp_id": 18576,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2456270,
+   "canonicalName": "Sibynophis subpunctatus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "(Duméril’s) Black-headed snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Black-headed Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Dumeril's Black-headed Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Duméril's Black-headed Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Jerdon's Black-headed Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 13,
+  "occurrence_count": 185,
+  "occurrence_countries": [
+   {
+    "code": "IN",
+    "n": 117
+   },
+   {
+    "code": "LK",
+    "n": 62
+   },
+   {
+    "code": "VN",
+    "n": 1
+   },
+   {
+    "code": "ZZ",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Siphlophis worontzowi",
+  "family": "Colubridae",
+  "sp_id": 18613,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5959420,
+   "canonicalName": "Siphlophis worontzowi",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Worontzow's Spotted Night Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Worontzow's Spotted Night Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Worontzow's Spotted Night Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 46,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 46
+   }
+  ]
+ },
+ {
+  "scientific_name": "Spalerosophis dolichospilus",
+  "family": "Colubridae",
+  "sp_id": 18638,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2458797,
+   "canonicalName": "Spalerosophis dolichospilus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Mograbin Diadem Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Werner's Diadem Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Werner's Diadem Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Mograbin Diadem Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   },
+   {
+    "name": "Werner's Diadem Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 5,
+  "occurrence_count": 70,
+  "occurrence_countries": [
+   {
+    "code": "MA",
+    "n": 50
+   },
+   {
+    "code": "DZ",
+    "n": 14
+   },
+   {
+    "code": "TN",
+    "n": 4
+   }
+  ]
+ },
+ {
+  "scientific_name": "Stichophanes ningshaanensis",
+  "family": "Colubridae",
+  "sp_id": 18978,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9611014,
+   "canonicalName": "Stichophanes ningshaanensis",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Ningshaan Kukri Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Ningshaan Kukri Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Ningshan Line-shaped Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Ningshan line-shaped snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Ningshaan Kukri Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 6,
+  "occurrence_count": 6,
+  "occurrence_countries": [
+   {
+    "code": "CN",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "scientific_name": "Synophis calamitus",
+  "family": "Colubridae",
+  "sp_id": 19015,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2453814,
+   "canonicalName": "Synophis calamitus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Calamitous Shadow Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Calamitous Shadow Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Ecuadorian Fishing Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 31,
+  "occurrence_countries": [
+   {
+    "code": "EC",
+    "n": 29
+   }
+  ]
+ },
+ {
+  "scientific_name": "Tantilla boipiranga",
+  "family": "Colubridae",
+  "sp_id": 19064,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2456509,
+   "canonicalName": "Tantilla boipiranga",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 24,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 24
+   }
+  ]
+ },
+ {
+  "scientific_name": "Tantilla miyatai",
+  "family": "Colubridae",
+  "sp_id": 19087,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2456430,
+   "canonicalName": "Tantilla miyatai",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Miyata's Centipede Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 3,
+  "occurrence_countries": [
+   {
+    "code": "EC",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "scientific_name": "Tantilla tayrae",
+  "family": "Colubridae",
+  "sp_id": 19110,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2456464,
+   "canonicalName": "Tantilla tayrae",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Volcan Tacana Centipede Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Volcan Tacaná Centipede Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Volcan Tacaná Centipede Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Volcan Tacana Centipede Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 23,
+  "occurrence_countries": [
+   {
+    "code": "MX",
+    "n": 23
+   }
+  ]
+ },
+ {
+  "scientific_name": "Telescopus obtusus",
+  "family": "Colubridae",
+  "sp_id": 19165,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2457445,
+   "canonicalName": "Telescopus obtusus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Egyptian Cat Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Egyptian Catsnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Egyptian Catsnake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Egyptian Catsnake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 55,
+  "occurrence_countries": [
+   {
+    "code": "EG",
+    "n": 16
+   },
+   {
+    "code": "TZ",
+    "n": 7
+   },
+   {
+    "code": "KE",
+    "n": 5
+   },
+   {
+    "code": "ET",
+    "n": 4
+   },
+   {
+    "code": "CF",
+    "n": 2
+   },
+   {
+    "code": "SD",
+    "n": 2
+   },
+   {
+    "code": "SS",
+    "n": 2
+   },
+   {
+    "code": "SY",
+    "n": 2
+   },
+   {
+    "code": "DJ",
+    "n": 1
+   },
+   {
+    "code": "DZ",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Thamnodynastes sertanejo",
+  "family": "Colubridae",
+  "sp_id": 19227,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2454767,
+   "canonicalName": "Thamnodynastes sertanejo",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 38,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 38
+   }
+  ]
+ },
+ {
+  "scientific_name": "Thamnophis rossmani",
+  "family": "Colubridae",
+  "sp_id": 19256,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2457646,
+   "canonicalName": "Thamnophis rossmani",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Rossman's Garter Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Rossman's Garter Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   }
+  ],
+  "vernacular_en_count": 2,
+  "occurrence_count": 27,
+  "occurrence_countries": [
+   {
+    "code": "MX",
+    "n": 27
+   }
+  ]
+ },
+ {
+  "scientific_name": "Toxicocalamus atratus",
+  "family": "Elapidae",
+  "sp_id": 24953,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 11528555,
+   "canonicalName": "Toxicocalamus atratus",
+   "gbifFamily": "Elapidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Black forest snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 26,
+  "occurrence_countries": [
+   {
+    "code": "PG",
+    "n": 26
+   }
+  ]
+ },
+ {
+  "scientific_name": "Toxicodryas pulverulenta",
+  "family": "Colubridae",
+  "sp_id": 19312,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 9392412,
+   "canonicalName": "Toxicodryas pulverulenta",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Fischer's Cat Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Fischer's Cat Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Powdered Tree Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Fischer's Cat Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 223,
+  "occurrence_countries": [
+   {
+    "code": "BJ",
+    "n": 79
+   },
+   {
+    "code": "CM",
+    "n": 30
+   },
+   {
+    "code": "CI",
+    "n": 22
+   },
+   {
+    "code": "CD",
+    "n": 20
+   },
+   {
+    "code": "GH",
+    "n": 9
+   },
+   {
+    "code": "LR",
+    "n": 8
+   },
+   {
+    "code": "GA",
+    "n": 6
+   },
+   {
+    "code": "GN",
+    "n": 5
+   },
+   {
+    "code": "CG",
+    "n": 3
+   },
+   {
+    "code": "KE",
+    "n": 3
+   }
+  ]
+ },
+ {
+  "scientific_name": "Trilepida brasiliensis",
+  "family": "Leptotyphlopidae",
+  "sp_id": 19449,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 8154246,
+   "canonicalName": "Trilepida brasiliensis",
+   "gbifFamily": "Leptotyphlopidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Brazilian Blind Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Brazilian Blind Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Brazilian Blind Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 36,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 34
+   }
+  ]
+ },
+ {
+  "scientific_name": "Trimeresurus gracilis",
+  "family": "Viperidae",
+  "sp_id": 19474,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5960927,
+   "canonicalName": "Trimeresurus gracilis",
+   "gbifFamily": "Viperidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Kikuchi Habu",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Kikuchi Habu",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Taiwan Mountain Pit Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Taiwan Pit Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Taiwan Pit Viper",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 5,
+  "occurrence_count": 285,
+  "occurrence_countries": [
+   {
+    "code": "TW",
+    "n": 256
+   },
+   {
+    "code": "NA",
+    "n": 12
+   }
+  ]
+ },
+ {
+  "scientific_name": "Trimeresurus salazar",
+  "family": "Viperidae",
+  "sp_id": 22848,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 10877666,
+   "canonicalName": "Trimeresurus salazar",
+   "gbifFamily": "Viperidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Salazar's Pit Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Salazar’s pit viper",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 2,
+  "occurrence_count": 46,
+  "occurrence_countries": [
+   {
+    "code": "IN",
+    "n": 37
+   },
+   {
+    "code": "BT",
+    "n": 4
+   },
+   {
+    "code": "NP",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Trimorphodon biscutatus",
+  "family": "Colubridae",
+  "sp_id": 19517,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2455922,
+   "canonicalName": "Trimorphodon biscutatus",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Costal Lyre Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Costal Lyre Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Western Lyre Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Western Lyre Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Western Lyre Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 7,
+  "occurrence_count": 2002,
+  "occurrence_countries": [
+   {
+    "code": "MX",
+    "n": 1399
+   },
+   {
+    "code": "US",
+    "n": 367
+   },
+   {
+    "code": "CR",
+    "n": 81
+   },
+   {
+    "code": "GT",
+    "n": 60
+   },
+   {
+    "code": "HN",
+    "n": 21
+   },
+   {
+    "code": "NI",
+    "n": 13
+   },
+   {
+    "code": "SV",
+    "n": 5
+   },
+   {
+    "code": "ZZ",
+    "n": 3
+   },
+   {
+    "code": "PA",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Tropidonophis dolasii",
+  "family": "Colubridae",
+  "sp_id": 19586,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2453982,
+   "canonicalName": "Tropidonophis dolasii",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [],
+  "vernacular_en_count": 0,
+  "occurrence_count": 5,
+  "occurrence_countries": [
+   {
+    "code": "PG",
+    "n": 5
+   }
+  ]
+ },
+ {
+  "scientific_name": "Tropidophis fuscus",
+  "family": "Tropidophiidae",
+  "sp_id": 19609,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5222266,
+   "canonicalName": "Tropidophis fuscus",
+   "gbifFamily": "Tropidophiidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "CUBAN DUSKY TROPE",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Cuban Dusky Trope",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Cuban Dusky Trope",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 3,
+  "occurrence_countries": [
+   {
+    "code": "CU",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Tropidophis wrighti",
+  "family": "Tropidophiidae",
+  "sp_id": 19632,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5222257,
+   "canonicalName": "Tropidophis wrighti",
+   "gbifFamily": "Tropidophiidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Gracile Banded Trope",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Gracile Banded Trope",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Wright's Dwarf Boa",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Wright's Dwarf Boa",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Wright's Dwarf Boa",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 5,
+  "occurrence_count": 18,
+  "occurrence_countries": [
+   {
+    "code": "CU",
+    "n": 13
+   }
+  ]
+ },
+ {
+  "scientific_name": "Uromacer catesbyi",
+  "family": "Colubridae",
+  "sp_id": 19804,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2454008,
+   "canonicalName": "Uromacer catesbyi",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Blunt-headed Hispaniolan Vinesnake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Catesby's Pointed Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Catesby's Pointed Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Catesby's Pointed Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 4,
+  "occurrence_count": 919,
+  "occurrence_countries": [
+   {
+    "code": "DO",
+    "n": 489
+   },
+   {
+    "code": "HT",
+    "n": 419
+   },
+   {
+    "code": "AU",
+    "n": 1
+   }
+  ]
+ },
+ {
+  "scientific_name": "Uropeltis rubrolineata",
+  "family": "Uropeltidae",
+  "sp_id": 19843,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 8285261,
+   "canonicalName": "Uropeltis rubrolineata",
+   "gbifFamily": "Uropeltidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Red-lined Earth Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Red-lined Earth Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Red-lined Earth Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 38,
+  "occurrence_countries": [
+   {
+    "code": "IN",
+    "n": 38
+   }
+  ]
+ },
+ {
+  "scientific_name": "Vipera monticola",
+  "family": "Viperidae",
+  "sp_id": 19994,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 5960900,
+   "canonicalName": "Vipera monticola",
+   "gbifFamily": "Viperidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Atlas Dwarf Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Atlas Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Mountain Viper",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Mountain Viper",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "North African Atlas Dwarf Viper",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 8,
+  "occurrence_count": 61,
+  "occurrence_countries": [
+   {
+    "code": "MA",
+    "n": 57
+   },
+   {
+    "code": "DZ",
+    "n": 4
+   }
+  ]
+ },
+ {
+  "scientific_name": "Xenodon nattereri",
+  "family": "Colubridae",
+  "sp_id": 20058,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 7973670,
+   "canonicalName": "Xenodon nattereri",
+   "gbifFamily": "Colubridae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Natterer's Hognose Snake",
+    "source": "Catalogue of Life"
+   }
+  ],
+  "vernacular_en_count": 1,
+  "occurrence_count": 24,
+  "occurrence_countries": [
+   {
+    "code": "BR",
+    "n": 23
+   }
+  ]
+ },
+ {
+  "scientific_name": "Xylophis stenorhynchus",
+  "family": "Pareidae",
+  "sp_id": 20089,
+  "gbif_match": {
+   "status": "ACCEPTED",
+   "matchType": "EXACT",
+   "confidence": 99,
+   "usageKey": 2455464,
+   "canonicalName": "Xylophis stenorhynchus",
+   "gbifFamily": "Pareidae"
+  },
+  "vernacular_en": [
+   {
+    "name": "Günther's Mountain Snake",
+    "source": "Catalogue of Life"
+   },
+   {
+    "name": "Günther's Mountain Snake",
+    "source": "Integrated Taxonomic Information System (ITIS)"
+   },
+   {
+    "name": "Günther's Mountain Snake",
+    "source": "The IUCN Red List of Threatened Species"
+   }
+  ],
+  "vernacular_en_count": 3,
+  "occurrence_count": 14,
+  "occurrence_countries": [
+   {
+    "code": "IN",
+    "n": 14
+   }
+  ]
+ }
+]

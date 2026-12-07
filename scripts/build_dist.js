@@ -58,19 +58,37 @@ const INCLUDE_FILES = [
   'index.html', 'dashboard.html', 'community.html', 'admin.html',
   'auth.html', 'messages.html', 'privacy.html', 'guidelines.html',
   'install.html', 'offline.html', '404.html',
+  // Round 2 Universe pages (Phases 5–7).
+  'battle.html', 'venom-lab.html', 'evolution.html', 'time-machine.html',
+  'museum.html', 'ecosystem.html', 'myths.html', 'passport.html',
+  'ai-scanner.html', 'anatomy.html', 'leaderboard.html',
   'style.css', 'script.js', 'data.js',
   'community.js', 'dashboard.js', 'admin.js', 'messages.js',
   // Self-hosted atlas (V8.0): local Leaflet + atlas module + boundaries.
   'js/atlas.js', 'data/countries-110m.geojson',
   // Native i18n (V8.0): core + selector (locales/ is a directory below).
   'js/i18n.js', 'js/language-selector.js',
+  // Phase 3 CSP: page scripts that replaced inline <script> blocks.
+  // (font-loader.js is loaded by index.html; auth-check.js + auth-page.js
+  // by auth.html; nav-toggle.js by guidelines.html + privacy.html;
+  // install-page.js by install.html.)
+  'js/font-loader.js', 'js/auth-check.js', 'js/auth-page.js',
+  'js/nav-toggle.js', 'js/install-page.js', 'js/404.js',
+  // Round 2 Universe page scripts (Phases 5–7).
+  'js/battle.js', 'js/venom-lab.js', 'js/evolution.js', 'js/time-machine.js',
+  'js/museum.js', 'js/ecosystem.js', 'js/myths.js', 'js/passport.js',
+  'js/ai-scanner.js', 'js/anatomy.js', 'js/leaderboard.js',
+  // Capacitor native bridge (Phase 2): generated js/capacitor.js (classic
+  // IIFE, bundled from js/capacitor.src.mjs by scripts/bundle.js).
+  'js/capacitor.js',
   'manifest.webmanifest', 'sw.js',
   'favicon.svg', 'og-image.png', 'apple-touch-icon.png',
   'icon-192.png', 'icon-512.png', 'icon-maskable-512.png',
   'sitemap.xml', 'robots.txt', '_headers', '_redirects', 'LICENSE',
 ];
 const INCLUDE_DIRS = [
-  'species', // 326 generated species pages
+  'species', // 326 generated species pages + the dynamic template (index.html)
+  'packs', // Track C: per-family offline packs (manifest + one JSON per family)
   'assets', // self-hosted Leaflet (V8.0 atlas) + images
   'locales', // native i18n dictionaries (V8.0, 22 languages)
   '.well-known', // Digital Asset Links (assetlinks.json) — Android TWA / app links
@@ -78,7 +96,10 @@ const INCLUDE_DIRS = [
 const INCLUDE_SUPABASE = [
   // Runtime client modules only. migrations/, seed/ and
   // storage_policies.sql are deliberately excluded.
-  'config.js', 'auth.js', 'sync.js', 'storage.js', 'site_config.js',
+  // supabase.js is the vendored @supabase/supabase-js UMD (Phase 2).
+  'config.js', 'auth.js', 'sync.js', 'storage.js', 'site_config.js', 'supabase.js',
+  // Track C: the DB-first paginated loader (pagination.js).
+  'pagination.js',
 ];
 
 function copyFile(src, dest) {
@@ -103,7 +124,18 @@ for (const f of INCLUDE_FILES) {
   if (!fs.existsSync(src)) throw new Error('build_dist: missing expected file: ' + f);
   copyFile(src, path.join(BUILD, f));
 }
-for (const d of INCLUDE_DIRS) copyDir(path.join(ROOT, d), path.join(BUILD, d));
+for (const d of INCLUDE_DIRS) {
+  // `.well-known/` is untracked locally (assetlinks.json lives on GitHub,
+  // pushed as edc27a1b) and is missing from the species-4252 worktree.
+  // The build must not crash on its absence — the directory is only for
+  // the Android TWA/app-links file, which the main tree still ships.
+  // Skip it with a warning instead of failing the whole build.
+  if (d === '.well-known' && !fs.existsSync(path.join(ROOT, d))) {
+    console.warn('build_dist: WARNING — .well-known/ missing in this worktree; skipping (assetlinks.json is on GitHub, main tree ships it)');
+    continue;
+  }
+  copyDir(path.join(ROOT, d), path.join(BUILD, d));
+}
 for (const f of INCLUDE_SUPABASE) {
   const src = path.join(ROOT, 'supabase', f);
   if (!fs.existsSync(src)) throw new Error('build_dist: missing expected file: supabase/' + f);
@@ -156,6 +188,9 @@ const failures = [];
   // ?v=9 form is never half-rewritten by a bare-name rule.
   const htmlRewrites = [
     ['supabase/sync.js?v=9', files['supabase/sync.js']],
+    ['supabase/pagination.js?v=9', files['supabase/pagination.js']],
+    ['js/species-page.js?v=9', files['js/species-page.js']],
+    ['js/capacitor.js?v=9', files['js/capacitor.js']],
     ['style.css?v=9', files['style.css']],
     ['script.js?v=9', files['script.js']],
     ['supabase/site_config.js', files['supabase/site_config.js']],
@@ -183,10 +218,16 @@ const failures = [];
   const swRewrites = [
     ["'./script.js?v=9'", "'./" + files['script.js'] + "'"],
     ["'./style.css?v=9'", "'./" + files['style.css'] + "'"],
+    ["'./supabase/pagination.js?v=9'", "'./" + files['supabase/pagination.js'] + "'"],
     ["'./dashboard.js'", "'./" + files['dashboard.js'] + "'"],
     ["'./community.js'", "'./" + files['community.js'] + "'"],
     ["'./admin.js'", "'./" + files['admin.js'] + "'"],
     ["'./supabase/auth.js'", "'./" + files['supabase/auth.js'] + "'"],
+    // Round 2 integration: sync.js + site_config.js were added to the
+    // root precache (passport/dashboard offline auth) — both are bundled
+    // to hashed names, so the dist worker must precache the shipped names.
+    ["'./supabase/sync.js?v=9'", "'./" + files['supabase/sync.js'] + "'"],
+    ["'./supabase/site_config.js'", "'./" + files['supabase/site_config.js'] + "'"],
   ];
   for (const [from, to] of swRewrites) sw = sw.split(from).join(to);
   if (sw !== swBefore) fs.writeFileSync(swPath, sw, 'utf8');
@@ -195,7 +236,7 @@ const failures = [];
   // and every manifest file must exist in dist.
   const staleForms = [
     'script.js?v=9', 'style.css?v=9',
-    'supabase/sync.js?v=9',
+    'supabase/sync.js?v=9', 'supabase/pagination.js?v=9', 'js/species-page.js?v=9',
     'supabase/auth.js"', 'supabase/site_config.js"', 'supabase/storage.js"',
     'community.js"', 'dashboard.js"', 'admin.js"', 'messages.js"',
   ];

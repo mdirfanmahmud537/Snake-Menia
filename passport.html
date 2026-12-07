@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://wmoublutvtsfwfudvejl.supabase.co wss://wmoublutvtsfwfudvejl.supabase.co https://api.inaturalist.org https://en.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<title>Snake Passport — Snake Menia Premium</title>
+<meta name="description" content="Your Snake Passport: collect country stamps by exploring species from all 95 countries, earn bronze, silver and gold stamps, and complete explorer challenges.">
+<meta name="robots" content="noindex, nofollow">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="style.css?v=9">
+
+</head>
+<body class="page-passport">
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 52 52"><path d="M39 9C26 1 9 10 13 22c2 7 13 8 22 13 9 5 2 15-9 12-5-1-8-4-9-8"/><circle cx="39" cy="9" r="4"/></svg></span><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a>
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html">Encyclopedia</a><a href="museum.html">Museum</a><a href="ecosystem.html">Ecosystem</a><a href="myths.html">Myth Buster</a><a href="passport.html" aria-current="page">Passport</a><a href="dashboard.html">Dashboard</a><a href="community.html">Community</a><a href="privacy.html">Privacy</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Menu">☰</button>
+</div></header>
+
+<main class="container page-wrap">
+  <div class="page-head">
+    <div class="section-kicker">Snake Passport</div>
+    <h1>Stamp every <em>country.</em></h1>
+    <p>Explore snakes from 95 countries and collect stamps for each one. Bronze for your first species, silver for half the country's snakes, gold for all of them. Stamps are earned by learning — never by approaching or handling a snake.</p>
+  </div>
+  <div class="notice"><b>Stored on this device for now.</b> Your stamps are computed from the species you have explored on this browser (recently viewed, favourites and collections). They do not yet sync to your account on other devices — account sync is planned with the app release.</div>
+
+  <div class="passport-summary" id="passportSummary" aria-label="Passport summary"></div>
+
+  <section class="card" aria-label="Explorer challenges">
+    <h2>Explorer challenges</h2>
+    <p class="sub">Country-linked challenges — complete them by exploring species from new countries.</p>
+    <ul class="challenge-list" id="challengeList"></ul>
+  </section>
+
+  <div class="tabs" id="passportContinents" aria-label="Filter stamps by continent"></div>
+  <div class="search-row"><input type="search" id="passportSearch" placeholder="Search countries…" aria-label="Search countries"></div>
+  <div class="stamp-grid" id="stampGrid"></div>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <a class="brand footer-brand" href="index.html"><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a>
+  <p>Developed by <b>Md Irfan Mahmud</b> · 326 species · <a href="privacy.html">Privacy</a> · <a href="guidelines.html">Community guidelines</a></p>
+  <a href="index.html">Back to encyclopedia ↑</a>
+</div></footer>
+
+<script defer src="data.js?v=9"></script>
+<script defer src="supabase/site_config.js"></script>
+<script defer src="supabase/config.js"></script>
+<script defer src="supabase/auth.js"></script>
+<script defer src="supabase/sync.js?v=9"></script>
+<script defer src="js/passport.js"></script>
+</body>
+</html>
