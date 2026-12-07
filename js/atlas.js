@@ -296,23 +296,31 @@ function buildMap(map, geo, deps, boundariesFailed) {
   state.refreshLabels = refreshLabels;
 
   // --- Legend ----------------------------------------------------------------
+  // Phase 3 CSP: swatch colours are dynamic (threshold colours), so they
+  // cannot be classes — they are set via the CSSOM (el.style.background)
+  // after innerHTML, which CSP style-src does NOT block (unlike inline
+  // style attributes, which are blocked without 'unsafe-inline').
   function renderLegend() {
     const box = document.getElementById('atlasLegend');
     if (!box) return;
     const mode = MODES[state.mode];
+    let colors;
     if (state.mode === 'distribution') {
-      box.innerHTML = '<b>' + deps.esc(mode.label) + '</b><span class="legend-row"><i class="legend-swatch" style="background:#e07a4a"></i> In the dataset (95 countries)</span><span class="legend-row"><i class="legend-swatch" style="background:' + NO_DATA + '"></i> Not in the dataset</span><span class="legend-note">Counts are species represented in the Snake Menia dataset.</span>';
-      return;
+      box.innerHTML = '<b>' + deps.esc(mode.label) + '</b><span class="legend-row"><i class="legend-swatch"></i> In the dataset (95 countries)</span><span class="legend-row"><i class="legend-swatch"></i> Not in the dataset</span><span class="legend-note">Counts are species represented in the Snake Menia dataset.</span>';
+      colors = ['#e07a4a', NO_DATA];
+    } else {
+      const { thresholds, max } = thresholdsFor(state.mode);
+      const ranges = rangesFor(thresholds, max);
+      let html = '<b>' + deps.esc(mode.label) + '</b>';
+      html += '<span class="legend-row"><i class="legend-swatch"></i> 0 — none in dataset</span>';
+      ranges.forEach((r) => {
+        html += '<span class="legend-row"><i class="legend-swatch"></i> ' + r.lo + (r.hi > r.lo ? '–' + r.hi : '') + ' species</span>';
+      });
+      html += '<span class="legend-note">Counts are species represented in the Snake Menia dataset, not complete natural occurrence.</span>';
+      box.innerHTML = html;
+      colors = [NO_DATA].concat(ranges.map((r) => r.color));
     }
-    const { thresholds, max } = thresholdsFor(state.mode);
-    const ranges = rangesFor(thresholds, max);
-    let html = '<b>' + deps.esc(mode.label) + '</b>';
-    html += '<span class="legend-row"><i class="legend-swatch" style="background:' + NO_DATA + '"></i> 0 — none in dataset</span>';
-    ranges.forEach((r) => {
-      html += '<span class="legend-row"><i class="legend-swatch" style="background:' + r.color + '"></i> ' + r.lo + (r.hi > r.lo ? '–' + r.hi : '') + ' species</span>';
-    });
-    html += '<span class="legend-note">Counts are species represented in the Snake Menia dataset, not complete natural occurrence.</span>';
-    box.innerHTML = html;
+    box.querySelectorAll('.legend-swatch').forEach((sw, i) => { sw.style.background = colors[i]; });
   }
   state.renderLegend = renderLegend;
 

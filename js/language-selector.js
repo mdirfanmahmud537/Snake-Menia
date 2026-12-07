@@ -196,4 +196,13 @@
   } else {
     init();
   }
+
+  // Offline page (offline.html): the "Try again" button retries the failed
+  // navigation. It is wired here — not in a new js/offline.js — because
+  // this file is already loaded by offline.html AND precached by sw.js, so
+  // the button still works on a first offline visit. A new file would not
+  // be in the precache (sw.js is out of scope for the CSP track) and the
+  // button would be dead exactly when it is needed.
+  var retryBtn = document.getElementById('retryBtn');
+  if (retryBtn) retryBtn.addEventListener('click', function () { location.reload(); });
 })();
