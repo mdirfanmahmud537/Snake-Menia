@@ -309,6 +309,9 @@ async function run() {
     const rn = await P.fetchSpeciesPage({ rating: 'non' });
     c.check('rating=non returns only rating 0 (never NULL)',
       rn.ok && rn.total === 2 && rn.rows.every((r) => r.rating === 0), 'total=' + rn.total);
+    const ru = await P.fetchSpeciesPage({ rating: 'unknown' });
+    c.check('rating=unknown returns only NULL-rating checklist species (the unknown is a browsable category, not hidden)',
+      ru.ok && ru.total === 1 && ru.rows.every((r) => r.rating === null) && !ru.rows.some((r) => r.id === 'legacy-old-name'), 'total=' + ru.total);
     void window;
   }
 
@@ -344,8 +347,11 @@ async function run() {
     c.check('fetchRandomSpecies returns one mapped species',
       rand.ok && !!rand.species && typeof rand.species.id === 'string', rand.ok ? rand.species.id : rand.reason);
     const counts = await P.fetchRatingCounts();
-    c.check('fetchRatingCounts: venomous 2 / non 2 / unknown 2 (fixture incl. legacy row, which is unrated)',
-      counts.ok && counts.venomous === 2 && counts.non === 2 && counts.unknown === 2,
+    c.check('fetchRatingCounts: venomous 2 / non 2 / unknown 1 (checklist-scoped; the unrated legacy row is excluded)',
+      counts.ok && counts.venomous === 2 && counts.non === 2 && counts.unknown === 1,
+      JSON.stringify(counts));
+    c.check('fetchRatingCounts scopes all three buckets to checklist taxa (legacy row excluded)',
+      client.calls.filter((x) => x.table === 'species' && x.opts && x.opts.head).every((x) => x.filters.some((f) => f[0] === 'not' && f[1] === 'checklist_version')),
       JSON.stringify(counts));
     const total = await P.getTotalCount();
     c.check('getTotalCount returns the exact count (head query)',

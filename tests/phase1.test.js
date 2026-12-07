@@ -228,13 +228,16 @@ async function run() {
     if (scriptSrc.includes('starLabels')) dead.push('starLabels');
     if (/\bfunction compareCell\b/.test(scriptSrc)) dead.push('compareCell');
     sub.push(['dead code removed (starLabels, compareCell)', dead.length === 0, dead.join(', ') || 'clean']);
-    // (e) data-count attributes match computed values (4,252 total species;
-    // 227 / 99 venom split is the 326 fully profiled set — see the qualifier
-    // note in the stats section of index.html)
+    // (e) data-count attributes match computed values (4,252 checklist
+    // total; 224 / 95 / 3,933 venom split is the checklist-scoped live
+    // split — the 7 legacy rows are rated but not checklist taxa, so the
+    // unscoped 227 / 99 would not add up to 4,252; see the qualifier note
+    // in the stats section of index.html)
     const countsOk = indexHtml.includes('data-count="4252" id="totalStat"')
-      && indexHtml.includes('data-count="227" id="venomStat"')
-      && indexHtml.includes('data-count="99" id="nonStat"');
-    sub.push(['stat data-count attributes synced (4252/227/99)', countsOk, '']);
+      && indexHtml.includes('data-count="224" id="venomStat"')
+      && indexHtml.includes('data-count="95" id="nonStat"')
+      && indexHtml.includes('data-count="3933" id="unknownStat"');
+    sub.push(['stat data-count attributes synced (4252/224/95/3933)', countsOk, '']);
     const failed = sub.filter(([, ok]) => !ok);
     sub.forEach(([name, ok, extra]) => console.log('      · ' + (ok ? 'ok  ' : 'BAD ') + name + (extra ? ' — ' + extra : '')));
     c.check('Phase-1 polish: Antarctica wording, mobile language selector, keyboard nav, dead code, synced counts',
@@ -254,9 +257,11 @@ async function run() {
     sub.push(['loading totals start as "…" (no 326 flash)',
       indexHtml.includes('<span data-total>…</span>') && indexHtml.includes('<span id="allQuick">…</span>'),
       '']);
-    // (c) stats strip carries the honest venom qualifier
-    sub.push(['stats strip labels 227/99 as the 326 profiled set',
-      indexHtml.includes('Venom figures cover the 326 fully profiled species'),
+    // (c) stats strip carries the honest venom qualifier (224 + 95 + 3,933
+    // = 4,252 checklist species; the unknown is its own visible stat)
+    sub.push(['stats strip qualifier states the 224/95/3,933 split adds up to 4,252',
+      indexHtml.includes('224 + 95 + 3,933 = 4,252 checklist species')
+      && indexHtml.includes('id="unknownStat"'),
       '']);
     // (d) closing a species dialog restores the 4,252 title (was hardcoded 326)
     const { window, document } = boot();

@@ -4,7 +4,7 @@
 // not a verified evolutionary phylogeny: the dataset holds no divergence
 // dates and no DNA-based relationship data, so none are drawn or dated here.
 // The header totals are the full October 2026 Reptile Database checklist
-// (4,252 species, 35 families, 551 genera); the interactive tree itself
+// (4,252 species, 33 families, 551 genera); the interactive tree itself
 // draws the 326 profiled species — see the note on the page.
 // CSP-clean: no inline handlers, no inline script/style; DOM built with
 // createElement/textContent only.
@@ -179,11 +179,11 @@
       return;
     }
     // Header totals are the full October 2026 Reptile Database checklist
-    // (verified: 4,252 rows, 551 distinct genera, 35 families in the live
+    // (verified: 4,252 rows, 551 distinct genera, 33 families in the live
     // database). The tree below still draws the 326 fully profiled species
     // from data.js — treeStats(SNAKES) stays the tree's own count and is
     // what the tests assert; the page note explains the difference.
-    var CHECKLIST_TOTALS = { families: 35, genera: 551, species: 4252 };
+    var CHECKLIST_TOTALS = { families: 33, genera: 551, species: 4252 };
     var set = function (id, value) { var n = document.getElementById(id); if (n) n.textContent = String(value); };
     set('statFamilies', CHECKLIST_TOTALS.families);
     set('statGenera', CHECKLIST_TOTALS.genera);

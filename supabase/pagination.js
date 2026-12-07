@@ -421,6 +421,7 @@
     else if (o.rating === 'non') q = q.eq('rating', 0);
     else if (o.rating === 'high') q = q.gte('rating', 4);
     else if (o.rating === 'mild') q = q.gte('rating', 1).lte('rating', 2);
+    else if (o.rating === 'unknown') q = q.is('rating', null);
     if (o.venomType) q = q.contains('venom', [o.venomType]);
     if (o.country) q = q.eq('species_countries.country_code', o.country);
     if (o.sort === 'low') {
@@ -569,13 +570,19 @@
 
   // Hero-stat counts: venomous (rating>0), non-venomous (rating=0) and
   // unknown (rating IS NULL). Three head queries — counts only, no rows.
+  // All three are scoped to checklist taxa (checklist_version NOT NULL) so
+  // they sum to the 4,252 checklist total: live values are 224 / 95 /
+  // 3,933. The 7 legacy rows are rated but are NOT checklist taxa, so they
+  // are excluded here (unscoped, the split would read 227 / 99 / 3,933 and
+  // sum to the 4,259-row total instead — that mismatch is what the user
+  // flagged on 2026-12-07: 227 + 99 does not add up to 4,252).
   async function fetchRatingCounts() {
     var sb = await client();
     if (!sb) return err('not-configured');
     try {
-      var ven = await sb.from('species').select('id', { count: 'exact', head: true }).eq('archived', false).gt('rating', 0);
-      var non = await sb.from('species').select('id', { count: 'exact', head: true }).eq('archived', false).eq('rating', 0);
-      var unk = await sb.from('species').select('id', { count: 'exact', head: true }).eq('archived', false).is('rating', null);
+      var ven = await sb.from('species').select('id', { count: 'exact', head: true }).eq('archived', false).not('checklist_version', 'is', null).gt('rating', 0);
+      var non = await sb.from('species').select('id', { count: 'exact', head: true }).eq('archived', false).not('checklist_version', 'is', null).eq('rating', 0);
+      var unk = await sb.from('species').select('id', { count: 'exact', head: true }).eq('archived', false).not('checklist_version', 'is', null).is('rating', null);
       if (ven.error || non.error || unk.error) return err('fetch-failed: rating counts');
       return { ok: true, venomous: ven.count || 0, non: non.count || 0, unknown: unk.count || 0, source: 'live' };
     } catch (e) { return err('fetch-failed: ' + failMsg(e)); }

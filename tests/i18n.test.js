@@ -119,11 +119,11 @@ async function run() {
       try {
         const j = readLocale(code);
         if (!j._meta || !j.keys || !j.phrases) missing.push(code + ': bad shape');
-        if (Object.keys(j.keys).length !== 511) missing.push(code + ': ' + Object.keys(j.keys).length + ' keys');
+        if (Object.keys(j.keys).length !== 513) missing.push(code + ': ' + Object.keys(j.keys).length + ' keys');
         if (Object.keys(j.phrases).length !== 16) missing.push(code + ': ' + Object.keys(j.phrases).length + ' phrases');
       } catch (e) { missing.push(code + ': ' + e.message); }
     }
-    c.check('all 22 locale files load: valid JSON, 511 keys, 16 phrases',
+    c.check('all 22 locale files load: valid JSON, 513 keys, 16 phrases',
       ALL_CODES.length === 22 && missing.length === 0,
       ALL_CODES.length + ' files; ' + missing.slice(0, 3).join('; '));
   }
@@ -132,12 +132,12 @@ async function run() {
     for (const code of ALL_CODES) {
       const m = readLocale(code)._meta;
       if (code === 'en' || code === 'bn') {
-        if (m.translatedKeys !== 511 || m.completenessPct !== 100) bad.push(code);
+        if (m.translatedKeys !== 513 || m.completenessPct !== 100) bad.push(code);
       } else {
-        if (m.chromeKeys !== 187 || m.translatedKeys !== 187 || m.dynamicTranslated !== '0/301') bad.push(code + ':' + JSON.stringify(m));
+        if (m.chromeKeys !== 189 || m.translatedKeys !== 187 || m.dynamicTranslated !== '0/301') bad.push(code + ':' + JSON.stringify(m));
       }
     }
-    c.check('completeness honest: en+bn 511/511 (100%), other 20 chrome 187/187 with editorial+dynamic falling back',
+    c.check('completeness honest: en+bn 513/513 (100%), other 20 chrome 187/189 with editorial+dynamic falling back',
       bad.length === 0, bad.slice(0, 3).join('; '));
   }
   {
