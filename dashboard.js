@@ -14,7 +14,9 @@
   function storeParse(k, fallback) { try { const v = JSON.parse(storeGet(k) || 'null'); return v === null ? fallback : v; } catch (e) { return fallback; } }
   function $(id) { return document.getElementById(id); }
   function el(tag, cls, text) { const n = document.createElement(tag); if (cls) n.className = cls; if (text !== undefined && text !== null) n.textContent = text; return n; }
-  function esc(s) { return String(s === undefined || s === null ? '' : s); }
+  // esc() really escapes: it feeds textContent in most places today, but
+  // any future innerHTML use must not become a stored-XSS hole.
+  function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
   const SPECIES = (typeof SNAKES !== 'undefined') ? SNAKES : [];
   const byId = {};

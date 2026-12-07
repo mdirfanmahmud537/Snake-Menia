@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://wmoublutvtsfwfudvejl.supabase.co wss://wmoublutvtsfwfudvejl.supabase.co https://api.inaturalist.org https://en.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+  <meta name="theme-color" content="#171310">
+  <meta name="description" content="Serpent Showdown — the Snake Menia battle arena. Pick any two of 326 species, choose an arena, and see a transparent educational simulation scored only from encyclopedia data. Developed by Md Irfan Mahmud.">
+  <title>Serpent Showdown — Snake Battle Arena · Snake Menia Premium</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Serpent Showdown — Snake Battle Arena · Snake Menia Premium">
+  <meta property="og:description" content="Pick any two of 326 species and see a transparent educational simulation scored only from encyclopedia data.">
+  <meta name="author" content="Md Irfan Mahmud">
+  
+</head>
+<body class="page-battle">
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M39 9C26 1 9 10 13 22c2 7 13 8 22 13 9 5 2 15-9 12-5-1-8-4-9-8"/><circle cx="39" cy="9" r="4"/><circle class="eye" cx="40" cy="8" r="1.2"/></svg></span>
+        <span class="brand-text">SNAKE <b>MENIA</b><small>PREMIUM · THE LIVING SNAKE ENCYCLOPEDIA</small></span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="index.html#explore">Explore</a>
+        <a href="index.html#atlas">Atlas</a>
+        <a href="index.html#quiz">Quiz</a>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="community.html">Community</a>
+        <a class="nav-cta" href="index.html#explore">Discover species <span>↗</span></a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="battle-hero container">
+      <div class="section-kicker">SERPENT SHOWDOWN · SNAKE BATTLE ARENA</div>
+      <h1>Pick two snakes.<br><em>See the numbers.</em></h1>
+      <p class="battle-lede">Choose any two of <span id="speciesTotal">326</span> species, pick an arena, and run a transparent educational simulation. Every point comes from the encyclopedia data for that species — venom-severity rating, typical length and habitat — and the full formula is shown below. No snake is ever harmed: this is arithmetic on published data, not a real encounter. Admire. Don’t approach.</p>
+      <p class="sim-label"><span aria-hidden="true">⚠</span><span>Hypothetical educational simulation. Not a reliable prediction of real animal behavior.</span></p>
+    </section>
+
+    <section class="battle-section container" aria-label="How the simulation scores">
+      <div class="section-kicker">HOW THE SIMULATION SCORES</div>
+      <h2>The formula, <em>in the open.</em></h2>
+      <p>Three components, all from <code>data.js</code>. Nothing else is scored, because the dataset records nothing else about fighting ability.</p>
+      <div class="formula-box">
+        <article class="formula-card">
+          <b>Venom potency <span>· max 40</span></b>
+          <p><code>rating (0–5 stars) × 8</code></p>
+          <p>The encyclopedia’s venom-severity rating for the species. Non-venomous species score 0 here and make up ground on size.</p>
+        </article>
+        <article class="formula-card">
+          <b>Size <span>· max 35</span></b>
+          <p><code>length midpoint ÷ 4.5 m × 35</code></p>
+          <p>Midpoint of the species’ typical length range. 4.5 m is the longest midpoint in the data (Reticulated Python, 3.0–6.0 m).</p>
+        </article>
+        <article class="formula-card">
+          <b>Arena fit <span>· max 25</span></b>
+          <p><code>25 / 15 / 5 by habitat match</code></p>
+          <p>25 points when 2+ arena keywords appear in the species’ habitat text, 15 for one, 5 for none. Matched keywords are listed on the result.</p>
+        </article>
+      </div>
+      <p class="formula-note">Total = venom + size + arena fit. Highest total wins; equal totals are a draw. On neutral ground the arena component is 0 for both species, so the maximum total is 75 instead of 100. No win probabilities are shown — a simulation score is not a probability, and real encounters depend on far more than three numbers.</p>
+    </section>
+
+    <section class="battle-section container" aria-label="Battle setup">
+      <div class="section-kicker">01 / SINGLE BATTLE</div>
+      <h2>Choose your <em>matchup.</em></h2>
+      <p>Any two species from the full encyclopedia. The arena changes only the habitat-fit component — venom and size never change.</p>
+      <div class="picker-grid">
+        <label><span>FIRST SPECIES</span><select id="pickerA" aria-label="First species"></select></label>
+        <button class="btn btn-outline" id="swapBtn" type="button" aria-label="Swap species">⇄ Swap</button>
+        <label><span>SECOND SPECIES</span><select id="pickerB" aria-label="Second species"></select></label>
+      </div>
+      <div class="arena-row">
+        <label><span>ARENA</span><select id="arenaSelect" aria-label="Arena">
+          <option value="neutral">Neutral ground (no terrain advantage)</option>
+          <option value="jungle">Jungle</option>
+          <option value="desert">Desert</option>
+          <option value="grassland">Grassland</option>
+          <option value="wetland">Wetland</option>
+        </select></label>
+      </div>
+      <div class="picker-actions">
+        <button class="btn btn-primary" id="runBtn" type="button">⚔ Run battle</button>
+        <button class="btn btn-gold" id="randomBtn" type="button">🎲 Random matchup</button>
+      </div>
+      <p class="picker-msg" id="pickerMsg" role="status"></p>
+      <div class="example-chips" aria-label="Example matchups">
+        <button class="example-chip" type="button" data-example="0">Black Mamba vs King Cobra</button>
+        <button class="example-chip" type="button" data-example="1">Green Anaconda vs Reticulated Python</button>
+        <button class="example-chip" type="button" data-example="2">Inland Taipan vs King Cobra</button>
+        <button class="example-chip" type="button" data-example="3">Gaboon Viper vs Rattlesnake</button>
+        <button class="example-chip" type="button" data-example="4">Burmese Python vs Boa Constrictor</button>
+      </div>
+    </section>
+
+    <section class="battle-section container" id="resultSection" aria-label="Battle result" hidden>
+      <div class="section-kicker">02 / RESULT</div>
+      <h2>The <em>versus</em> screen.</h2>
+      <div class="versus-grid" id="versusGrid"></div>
+      <p class="winner-banner" id="winnerBanner" role="status"></p>
+      <div class="score-table" id="scoreTable" aria-label="Score breakdown"></div>
+      <ol class="rounds-list" id="roundsList" aria-label="Round by round"></ol>
+      <p class="result-note" id="resultNote"></p>
+      <p class="sim-label"><span aria-hidden="true">⚠</span><span>Hypothetical educational simulation. Not a reliable prediction of real animal behavior.</span></p>
+      <div class="share-row">
+        <button class="btn btn-outline mini-btn" id="shareLinkBtn" type="button">🔗 Copy result link</button>
+        <button class="btn btn-outline mini-btn" id="shareTextBtn" type="button">📋 Copy result text</button>
+        <span class="share-status" id="shareStatus" role="status"></span>
+      </div>
+    </section>
+
+    <section class="battle-section container" aria-label="Tournament">
+      <div class="section-kicker">03 / TOURNAMENT</div>
+      <h2>Four snakes. <em>One champion.</em></h2>
+      <p>Single elimination: two semi-finals, then a final. Every pairing uses the same transparent scoring as a single battle. A drawn pairing advances the species that leads on venom, then on length, then alphabetically — the tiebreak is shown in the bracket notes.</p>
+      <div class="tourney-grid">
+        <label><span>SEED 1</span><select id="t1" aria-label="Tournament seed 1"></select></label>
+        <label><span>SEED 2</span><select id="t2" aria-label="Tournament seed 2"></select></label>
+        <label><span>SEED 3</span><select id="t3" aria-label="Tournament seed 3"></select></label>
+        <label><span>SEED 4</span><select id="t4" aria-label="Tournament seed 4"></select></label>
+      </div>
+      <div class="arena-row">
+        <label><span>ARENA</span><select id="tourneyArena" aria-label="Tournament arena">
+          <option value="neutral">Neutral ground (no terrain advantage)</option>
+          <option value="jungle">Jungle</option>
+          <option value="desert">Desert</option>
+          <option value="grassland">Grassland</option>
+          <option value="wetland">Wetland</option>
+        </select></label>
+      </div>
+      <div class="picker-actions">
+        <button class="btn btn-primary" id="tourneyBtn" type="button">🏆 Run tournament</button>
+      </div>
+      <p class="picker-msg" id="tourneyMsg" role="status"></p>
+      <div class="bracket-out" id="bracketOut" aria-live="polite"></div>
+    </section>
+
+    <section class="battle-section container" aria-label="Daily battle">
+      <div class="section-kicker">04 / DAILY BATTLE</div>
+      <h2>Today’s <em>pairing.</em></h2>
+      <p>The daily pair is picked from the calendar date, so everyone sees the same two species all day — and tomorrow brings a new pair.</p>
+      <div class="picker-actions">
+        <button class="btn btn-gold" id="dailyBtn" type="button">📅 Show today’s battle</button>
+      </div>
+      <p class="muted" id="dailyOut" role="status"></p>
+    </section>
+
+    <section class="battle-section container" aria-label="History and achievements">
+      <div class="two-col">
+        <div>
+          <div class="section-kicker">05 / BATTLE HISTORY</div>
+          <h2>Past <em>battles.</em></h2>
+          <p>Your last 10 battles, stored only in this browser — nothing is sent anywhere.</p>
+          <ul class="history-list" id="historyList"></ul>
+          <div class="picker-actions">
+            <button class="btn btn-outline mini-btn" id="clearHistoryBtn" type="button">Clear history</button>
+          </div>
+        </div>
+        <div>
+          <div class="section-kicker">06 / ACHIEVEMENTS</div>
+          <h2>Arena <em>milestones.</em></h2>
+          <p>Milestones are stored only in this browser, alongside your battle history.</p>
+          <ul class="achievements-list" id="achievementsList"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="safety-section" aria-label="Safety">
+      <div class="safety-inner container">
+        <div class="safety-icon" aria-hidden="true">!</div>
+        <div>
+          <div class="section-kicker">SAFETY FIRST</div>
+          <h2>Admire. Don’t approach.</h2>
+          <p>Never provoke, handle or stage encounters between real snakes. The arena is a numbers exercise on encyclopedia data — in the wild, the only winning move is to keep your distance and let the animal be.</p>
+        </div>
+        <a href="index.html#venom-guide">Understand venom ↗</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <a class="brand footer-brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M39 9C26 1 9 10 13 22c2 7 13 8 22 13 9 5 2 15-9 12-5-1-8-4-9-8"/><circle cx="39" cy="9" r="4"/><circle class="eye" cx="40" cy="8" r="1.2"/></svg></span>
+        <span class="brand-text">SNAKE <b>MENIA</b><small>PREMIUM · THE LIVING SNAKE ENCYCLOPEDIA</small></span>
+      </a>
+      <p>Serpent Showdown is an educational simulation. Developed by <b>Md Irfan Mahmud</b>.</p>
+      <a href="index.html">← Back to the encyclopedia</a>
+    </div>
+    <div class="container copyright">Snake Menia Premium — 326 species. Data is curated educational summaries, not a substitute for expert identification.</div>
+  </footer>
+
+  <script defer src="data.js?v=9"></script>
+  <script defer src="js/battle.js?v=1"></script>
+</body>
+</html>

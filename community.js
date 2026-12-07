@@ -312,10 +312,17 @@
         ]);
       } catch (e) {
         if (e && e.message === 'UPLOAD_TIMEOUT') {
+          // A stale timeout must never clobber a newer upload (a reset or
+          // re-pick bumps the token first) or overwrite a Cancel — the
+          // user pressed Cancel, the status stays "cancelled", not
+          // "timed out". Without this guard the 1.5s test timeout could
+          // fire between the Cancel click and the status read and flip
+          // the message, and could even invalidate a re-picked upload.
+          if (token !== state.uploadToken) return;
           state.uploadToken++;
           setUploading(false);
           clearPreview();
-          setStatus('Upload timed out — the photo was not attached. Please try again.', true);
+          if (!state.cancelled) setStatus('Upload timed out — the photo was not attached. Please try again.', true);
           return;
         }
         res = { configured: true, error: (e && e.message) || 'Upload failed.' };

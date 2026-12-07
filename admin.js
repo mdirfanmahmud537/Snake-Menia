@@ -161,7 +161,7 @@
     const body = $('speciesTableBody'); body.replaceChildren();
     const from = speciesPage * SPECIES_PAGE_SIZE;
     let query = sb.from('species').select('id,common_name,scientific_name,family_id,rating,status,archived', { count: 'exact' }).order('common_name').range(from, from + SPECIES_PAGE_SIZE - 1);
-    if (q && q.trim()) query = query.or('common_name.ilike.%' + q.trim() + '%,scientific_name.ilike.%' + q.trim() + '%');
+    if (q && q.trim()) { var qe = q.trim().replace(/\\/g, '\\\\').replace(/%/g, '\\%').replace(/_/g, '\\_'); query = query.or('common_name.ilike.%' + qe + '%,scientific_name.ilike.%' + qe + '%'); }
     const res = await query;
     if (res.error) { fail(body, res.error); return; }
     const total = res.count === null || res.count === undefined ? (res.data || []).length : res.count;

@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://wmoublutvtsfwfudvejl.supabase.co wss://wmoublutvtsfwfudvejl.supabase.co https://api.inaturalist.org https://en.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<title>AI Snake Identification — Coming Soon · Snake Menia Premium</title>
+<meta name="description" content="AI snake identification is coming soon. No validated snake-identification model exists yet, so this page identifies nothing and shows no fake results.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css?v=9">
+
+</head>
+<body class="page-ai-scanner">
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 52 52"><path d="M39 9C26 1 9 10 13 22c2 7 13 8 22 13 9 5 2 15-9 12-5-1-8-4-9-8"/><circle cx="39" cy="9" r="4"/></svg></span><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a>
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html">Encyclopedia</a><a href="ai-scanner.html">AI Scanner</a><a href="anatomy.html">Anatomy</a><a href="leaderboard.html">Leaderboard</a><a href="dashboard.html">Dashboard</a><a href="community.html">Community</a><a href="privacy.html">Privacy</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Menu">☰</button>
+</div></header>
+
+<main class="container doc-wrap">
+  <div class="section-kicker">Phase 6 · AI identification</div>
+  <h1>Identify a snake<br>from a <em>photo.</em></h1>
+  <p>Point the camera at a snake, or upload a photo, and a future identification model will suggest the most likely species. That is the plan — it is not what this page does today.</p>
+
+  <div class="status-banner" role="status"><b>COMING SOON — NO VALIDATED MODEL YET.</b><br>
+  There is no validated snake-identification model in this project: no model file, no training data, no inference endpoint. This page therefore <b>cannot identify any snake</b> and will never show you a species name, a confidence score, or an accuracy claim. Anything that looks like an identification result here would be fake — so there is none.</div>
+
+  <div class="safety-box"><b>Stay safe:</b> never approach, capture or handle a snake you cannot identify with certainty — and never treat an AI guess as a safety verdict, even once this feature exists. Keep your distance, keep pets and children away, and if someone is bitten, call local emergency services immediately and note the snake's appearance from a safe distance.</div>
+
+  <h2>Try it — honestly</h2>
+  <p>The camera and upload inputs below already exist so the flow can be tested end to end. Choosing a photo does <b>not</b> identify it: the photo stays on your device, is not sent anywhere, and pressing Identify explains why no result can be produced yet.</p>
+
+  <form class="ai-form" id="aiForm">
+    <div>
+      <label for="aiPhoto">Upload a photo</label>
+      <input id="aiPhoto" type="file" accept="image/*">
+    </div>
+    <div>
+      <label for="aiCamera">Or take a photo with your camera</label>
+      <input id="aiCamera" type="file" accept="image/*" capture="environment">
+    </div>
+    <p class="ai-hint" id="aiHint"></p>
+    <div><button class="btn btn-primary" id="aiIdentifyBtn" type="submit">Identify this snake</button></div>
+  </form>
+  <div id="aiPreview" aria-live="polite"></div>
+  <div id="aiResult" aria-live="polite">
+    <div class="ai-refusal">
+      <h3>No result yet</h3>
+      <p>Nothing has been identified. A result will only ever appear here once a validated model is integrated — with its top matches, a calibrated confidence score, and a hard “unverified — do not handle the snake” warning.</p>
+    </div>
+  </div>
+
+  <h2>How it will work</h2>
+  <p>The pipeline is designed and documented; only the first step has a working UI. The rest waits for a validated model — a separate project of data collection, validation and expert review.</p>
+  <ol class="pipeline">
+    <li><b>1 · Camera / photo upload</b><span class="stage-status">UI BUILT</span><p>Accept a photo from the camera or the gallery. The photo stays on the device until a model endpoint exists.</p></li>
+    <li><b>2 · Preprocessing</b><span class="stage-status">DESIGNED</span><p>Crop and resize for the model, and strip EXIF/location data before anything leaves the device.</p></li>
+    <li><b>3 · Model endpoint</b><span class="stage-status">BLOCKED</span><p>No validated snake-identification model exists. Blocked until one is trained, validated and expert-reviewed.</p></li>
+    <li><b>4 · Result UI</b><span class="stage-status">DESIGNED</span><p>Top matches with calibrated confidence, a prominent “unverified — do not handle the snake” warning, and a link to the matching species pages.</p></li>
+    <li><b>5 · Human-review queue</b><span class="stage-status">DESIGNED</span><p>Every identification is flagged for expert review. Unknown or low-confidence photos are shown as “unknown species”, never forced into a guess.</p></li>
+  </ol>
+
+  <h2>What a future result will contain</h2>
+  <p>This is the integration contract for the future model — a design document, not a live result. A model plugs in at <code>window.SnakeMeniaAI.MODEL_ENDPOINT</code> (currently <code>null</code>) and must return results in this shape:</p>
+  <div class="schema">{
+  "status": "identified | unknown | unavailable",
+  "matches": [
+    { "speciesSlug": "…", "commonName": "…",
+      "scientificName": "…", "confidence": 0.0–1.0,
+      "calibrated": true, "basis": "visual-match" }
+  ],
+  "warning": "UNVERIFIED — do not approach, capture or handle the snake.",
+  "humanReview": true,
+  "disclaimer": "AI identification is never a safety verdict."
+}</div>
+  <p>Rules the future model must follow: confidence is shown only where it is meaningfully calibrated; an unknown species is reported as unknown; location may filter candidates but never invents a species; every result carries the unverified warning and goes to the human-review queue.</p>
+
+  <h2>What is not here</h2>
+  <ul>
+    <li>No model, no training data, no inference code, no LiteRT / on-device dependency.</li>
+    <li>No identification history — there is nothing to store yet, and no history table exists.</li>
+    <li>No accuracy number. Any accuracy claim today would be invented.</li>
+  </ul>
+  <p><a href="index.html">← Back to the encyclopedia</a></p>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <a class="brand footer-brand" href="index.html"><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a>
+  <p>Developed by <b>Md Irfan Mahmud</b> · 326 species · <a href="privacy.html">Privacy</a> · <a href="guidelines.html">Community guidelines</a></p>
+  <a href="index.html">Back to encyclopedia ↑</a>
+</div></footer>
+
+<script defer src="js/ai-scanner.js"></script>
+</body>
+</html>

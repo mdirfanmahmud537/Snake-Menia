@@ -6,3 +6,7 @@ node_modules/
 dist/
 .bundle/
 .lighthouse/
+*.keystore
+*credentials*
+*.pem
+*.key

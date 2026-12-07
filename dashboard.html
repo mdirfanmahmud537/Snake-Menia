@@ -3,72 +3,15 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.inaturalist.org https://en.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://wmoublutvtsfwfudvejl.supabase.co wss://wmoublutvtsfwfudvejl.supabase.co https://api.inaturalist.org https://en.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <title>Your Dashboard — Snake Menia Premium</title>
 <meta name="description" content="Your Snake Menia dashboard: Snake Passport, saved species, collections, quiz history, badges and wildlife journal.">
 <meta name="robots" content="noindex, nofollow">
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="style.css?v=9">
-<style>
-  .dash-wrap{padding:40px 0 90px}
-  .dash-head h1{font:500 clamp(40px,5vw,62px)/1.05 var(--serif);margin:10px 0 8px}
-  .dash-head h1 em{color:var(--lime)}
-  .dash-head p{color:#aabaae;max-width:640px;line-height:1.8}
-  .sync-banner{margin:26px 0;padding:16px 20px;border:1px solid rgba(242,213,160,.4);border-radius:16px;background:rgba(224,122,74,.1);font-size:13px;line-height:1.7;color:#f2d5a0}
-  .sync-banner.connected{border-color:rgba(168,198,154,.5);background:rgba(120,160,110,.12);color:#cfe6c2}
-  .sync-banner a{color:var(--lime);font-weight:700;border-bottom:1px solid rgba(242,213,160,.4)}
-  .dash-grid{display:grid;grid-template-columns:340px 1fr;gap:20px;align-items:start}
-  .dash-card{padding:24px;border:1px solid var(--line);border-radius:20px;background:linear-gradient(160deg,#2a1e13,#241b15)}
-  .dash-card h2{font:500 24px var(--serif);margin:0 0 6px}
-  .dash-card h3{font:500 19px var(--serif);margin:0 0 12px}
-  .dash-card .sub{color:#aabaae;font-size:12px;line-height:1.7;margin:0 0 14px}
-  .dash-stack{display:grid;gap:20px}
-  .avatar-big{width:84px;height:84px;border-radius:50%;display:grid;place-items:center;font:600 38px var(--serif);color:#171310;background:linear-gradient(145deg,#f2d5a0,#e07a4a);margin-bottom:14px}
-  .profile-name{font:500 26px var(--serif);margin:0}
-  .profile-email{color:#c9b090;font-size:12px;margin:4px 0 12px;word-break:break-all}
-  .profile-bio{color:#d8c3a5;font-size:13px;line-height:1.7}
-  .field{margin-bottom:12px}
-  .field label{display:block;font-size:8px;letter-spacing:.15em;font-weight:800;color:#b89a72;margin-bottom:6px}
-  .field input,.field select,.field textarea{width:100%;padding:11px 12px;background:#201710;border:1px solid var(--line);border-radius:10px;color:#f7ead2;font-size:13px;outline:none;font-family:inherit}
-  .field input:focus,.field select:focus,.field textarea:focus{border-color:var(--lime)}
-  .field textarea{min-height:74px;resize:vertical}
-  .passport-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:6px}
-  .passport-stat{padding:14px;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.02);text-align:center}
-  .passport-stat b{display:block;font:500 30px var(--serif);color:var(--lime)}
-  .passport-stat span{font-size:9px;letter-spacing:.12em;color:#b89a72;font-weight:800}
-  .progress-track{height:10px;border-radius:999px;background:#201710;border:1px solid var(--line);overflow:hidden;margin:8px 0 4px}
-  .progress-fill{height:100%;background:linear-gradient(90deg,#e07a4a,#f2d5a0)}
-  .mini-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-  .mini-card{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#1e1812;text-align:left;padding:0;color:inherit}
-  .mini-card img{width:100%;height:96px;object-fit:cover;display:block}
-  .mini-card span{display:block;padding:9px 11px;font-size:12px;font-weight:700;line-height:1.35}
-  .mini-card small{display:block;padding:0 11px 10px;color:#84988b;font-size:10px;font-style:italic}
-  .chip-row{display:flex;flex-wrap:wrap;gap:8px}
-  .badge-chip{padding:7px 12px;border-radius:999px;border:1px solid var(--line);font-size:11px;font-weight:700;color:#8a7458;background:#241b15;opacity:.55}
-  .badge-chip.earned{opacity:1;color:#f7ead2;border-color:rgba(242,213,160,.5);background:rgba(224,122,74,.18)}
-  .history-table{width:100%;border-collapse:collapse;font-size:12px}
-  .history-table th,.history-table td{padding:9px 8px;border-bottom:1px solid rgba(242,213,160,.08);text-align:left}
-  .history-table th{font-size:8px;letter-spacing:.14em;color:#b89a72}
-  .journal-item{padding:14px;border:1px solid var(--line);border-radius:14px;margin-bottom:10px;background:rgba(255,255,255,.02)}
-  .journal-item b{font-family:var(--serif);font-size:17px}
-  .journal-item .meta{font-size:10px;color:#b89a72;margin:2px 0 8px}
-  .journal-item p{margin:0;font-size:13px;line-height:1.7;color:#d8c3a5;white-space:pre-wrap}
-  .collection-block{border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-  .collection-block h4{font:500 18px var(--serif);margin:0 0 4px}
-  .collection-block .count{font-size:11px;color:#b89a72;margin-bottom:10px}
-  .row-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
-  .btn-small{padding:9px 14px;font-size:11px;gap:8px}
-  .danger{color:#ff9d9d;border-color:rgba(255,120,120,.4)}
-  .danger:hover{background:rgba(255,120,120,.12)}
-  .empty-note{color:#8a7458;font-size:12px;line-height:1.7}
-  .toggle-row{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid rgba(242,213,160,.08);font-size:13px}
-  .toast{position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:24px;z-index:60;background:#2a1e13;border:1px solid rgba(242,213,160,.4);color:#f7ead2;padding:12px 20px;border-radius:999px;font-size:12px;font-weight:700;box-shadow:0 18px 40px rgba(0,0,0,.5);opacity:0;transition:opacity .25s,transform .25s;pointer-events:none}
-  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
-  @media(max-width:900px){.dash-grid{grid-template-columns:1fr}}
-</style>
 </head>
-<body>
+<body class="page-dashboard">
 <header class="site-header"><div class="container nav-wrap">
   <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 52 52"><path d="M39 9C26 1 9 10 13 22c2 7 13 8 22 13 9 5 2 15-9 12-5-1-8-4-9-8"/><circle cx="39" cy="9" r="4"/></svg></span><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a>
   <nav class="main-nav" id="mainNav">
@@ -126,7 +69,7 @@
         <div class="toggle-row"><span>Public profile (visible to the community)</span><input type="checkbox" id="publicToggle" aria-label="Public profile"></div>
         <div class="toggle-row"><span>Show my quiz results on the leaderboard</span><input type="checkbox" id="leaderboardToggle" aria-label="Show quiz results on leaderboard"></div>
         <div class="toggle-row"><span data-i18n="dashboard.language">Language</span><div data-lang-selector></div></div>
-        <p class="sub" style="margin-top:12px">These settings are stored in this browser for now. When an account is connected, they sync to your profile.</p>
+        <p class="sub u-mt12">These settings are stored in this browser for now. When an account is connected, they sync to your profile.</p>
         <div class="row-actions">
           <button class="btn btn-outline btn-small danger" id="clearLocalBtn" type="button">Erase local dashboard data</button>
           <button class="btn btn-outline btn-small danger" id="deleteAccountBtn" type="button">Request account deletion</button>
@@ -141,7 +84,7 @@
       <section class="dash-card" aria-labelledby="progressTitle">
         <h2 id="progressTitle">Learning progress</h2>
         <p class="sub"><span id="progressText">You have explored 0 of 326 species.</span></p>
-        <div class="progress-track" role="progressbar" aria-label="Learning progress: species explored out of 326" aria-valuemin="0" aria-valuemax="326" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+        <div class="progress-track" role="progressbar" aria-label="Learning progress: species explored out of 326" aria-valuemin="0" aria-valuemax="326" aria-valuenow="0" id="progressTrack"><div class="progress-fill" id="progressFill"></div></div>
         <p class="sub" id="progressDetail">Explored = species you opened, favourited, or added to a collection. Keep exploring the <a href="index.html">encyclopedia</a> to fill the bar.</p>
       </section>
 
@@ -155,8 +98,8 @@
       <section class="dash-card" aria-labelledby="collectionsTitle">
         <h2 id="collectionsTitle">Personal collections</h2>
         <p class="sub">Group species your way — e.g. “Cobras to study”, “Bangladesh trip”. Stored in this browser until sync is connected.</p>
-        <form id="collectionForm" class="field" style="display:flex;gap:8px">
-          <input id="collectionName" maxlength="60" placeholder="New collection name…" aria-label="New collection name" style="flex:1">
+        <form id="collectionForm" class="field u-flex-gap8">
+          <input id="collectionName" class="u-flex1" maxlength="60" placeholder="New collection name…" aria-label="New collection name">
           <button class="btn btn-primary btn-small" type="submit">Create</button>
         </form>
         <div id="collectionsList"></div>
@@ -170,8 +113,8 @@
 
       <section class="dash-card" aria-labelledby="quizTitle">
         <h2 id="quizTitle">Quiz history &amp; achievements</h2>
-        <div class="chip-row" id="badgeRow" style="margin-bottom:16px"></div>
-        <div style="overflow-x:auto"><table class="history-table" id="quizTable">
+        <div class="chip-row u-mb16" id="badgeRow"></div>
+        <div class="u-scroll-x"><table class="history-table" id="quizTable">
           <thead><tr><th>DATE</th><th>MODE</th><th>SCORE</th><th>DAILY</th></tr></thead>
           <tbody id="quizHistoryBody"></tbody>
         </table></div>
@@ -189,13 +132,13 @@
           <button class="btn btn-primary btn-small" type="submit">Add journal entry</button>
           <button class="btn btn-outline btn-small" id="exportJournalBtn" type="button">Export journal (JSON)</button>
         </form>
-        <div id="journalList" style="margin-top:16px"></div>
+        <div id="journalList" class="u-mt16"></div>
       </section>
 
       <section class="dash-card" aria-labelledby="statsTitle">
         <h2 id="statsTitle">Personal statistics</h2>
         <div class="passport-stats" id="personalStats"></div>
-        <p class="sub" id="familyBreakdown" style="margin-top:14px"></p>
+        <p class="sub u-mt14" id="familyBreakdown"></p>
       </section>
     </div>
   </div>
@@ -203,7 +146,7 @@
 
 <footer class="site-footer"><div class="container footer-inner">
   <a class="brand footer-brand" href="index.html"><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a>
-  <p>Developed by <b>Md Irfan Mahmud</b> · 326 species · <a href="privacy.html">Privacy</a> · <a href="guidelines.html">Community guidelines</a></p>
+  <p>Developed by <b>Md Irfan Mahmud</b> · 4,252 species · <a href="privacy.html">Privacy</a> · <a href="guidelines.html">Community guidelines</a></p>
   <a href="index.html">Back to encyclopedia ↑</a>
 </div></footer>
 

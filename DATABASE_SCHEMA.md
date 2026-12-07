@@ -324,10 +324,16 @@ target_id)`, `suspensions(user_id, active)`,
   `7eebed439024b485f08bc0dbe33dcc08`) and again for 019 (the
   `is_owner_folder()` copy is now the public helper, byte-identical to
   019 §2 / 020 §2) and again for 020 (the ALTER TABLE line removed;
-  whole-file md5 `9aee5e90f2dd2d376c581676718b543c`);
+  whole-file md5 `9aee5e90f2dd2d376c581676718b543c`) and again for 021
+  (the media-path-prefix fix — `media_is_visible()` now matches the
+  `storage:<bucket>:` prefixed form too; whole-file md5
+  `828324e7463eb02e79d7d36bc1ca0141`);
   apply it after 014, and re-sync it in the same change whenever 014's
   function changes (see SECURITY_REPORT.md, "V7.0 §14–18").
-- **Reproducible migrations:** 003 is idempotent and safe to re-run; seeds
+- **Reproducible migrations:** 003 must NEVER be re-run after 007 (it
+  embeds the old client-score `submit_quiz_result` — re-running it would
+  re-enable it; see rule 10 above). Never edit an applied migration;
+  fix it with a corrective migration instead. Seeds
   are `ON CONFLICT DO NOTHING` (with the `(species_id, url)` arbiter for
   images) and verified to produce identical counts on a second run.
   007–015 are each applied twice by the test runner for idempotency.

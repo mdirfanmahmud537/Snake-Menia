@@ -7,7 +7,7 @@
 ### 1.1 Bundle / file sizes
 | Asset | Size | Note |
 |---|---|---|
-| `data.js` (326 species, photos as URLs, not embedded) | 583 KB (568 KB source) | Parse + eval in Node: **24 ms**; read: 5 ms |
+| `data.js` (326 species, photos as URLs, not embedded) | 683 KB (699,517 B source; 68 KB gzip) | Parse + eval in Node: **24 ms**; read: 5 ms |
 | `script.js` | 95 KB | Single file; `node --check` clean |
 | `style.css` | 52 KB | Minified single line blocks; 4 breakpoints (1050/900/760/420) |
 | `index.html` | 37 KB | |
@@ -66,9 +66,9 @@ The `.ticker-track` marquee (1858 px wide) is intentional animation inside `.tic
 3. Taxonomy grid 4 → 2 columns at ≤420 px, `.taxonomy-card{min-width:0}`, `.taxonomy-card b{overflow-wrap:anywhere}`; also `overflow-wrap:anywhere` on `.scientific` and `.card-region` (long scientific names could clip in narrow cards).
 
 ## 4. Known performance-relevant defects (not fixed — frontend workstream)
-1. **Synchronous external scripts block parsing (partly fixed in V7.0, §6):** Supabase JS still loads synchronously (auth.js must run before `script.js` reads `window.SnakeMeniaAuth`; auth.js already lazy-loads the library if missing, so a `defer` is possible but was not risked here). Translate and Leaflet are now deferred/moved; fonts are non-blocking.
+1. **External scripts deferred (fixed in V7.0, §6–7):** Supabase JS now loads with `defer` on index/dashboard/community/admin/messages (index.html:202; deferred scripts execute in document order, so `auth.js` still runs before `script.js` reads `window.SnakeMeniaAuth`). `auth.html` keeps the Supabase chain synchronous — its inline script reads `window.SnakeMeniaAuth` synchronously. Translate and Leaflet are deferred/moved; fonts are non-blocking.
 2. **First-load self-reload** (§1.3) — one wasted full load per first-time visitor (single reload, not a loop, since V6 Phase D).
-3. **No `fetchpriority` / preload hints** for the hero image — the 583 KB `data.js` is render-blocking for the card grid (it must parse before the first 12 cards render). V7.0 added `<link rel="preload" as="script" href="data.js?v=9">`; hero-image priority is still open.
+3. **No `fetchpriority` / preload hints** for the hero image — the 683 KB `data.js` is render-blocking for the card grid (it must parse before the first 12 cards render). V7.0 added `<link rel="preload" as="script" href="data.js?v=9">`; hero-image priority is still open.
 
 ## 5. How to re-measure
 - `npm run test:e2e` — responsive overflow at 7 widths + PWA/offline + axe (real Chromium). `DIST_DIR=dist npm run test:e2e` runs the same 94 checks against the production build.
@@ -103,7 +103,7 @@ Notes on the numbers:
 ### 6.3 CDP measurements (Playwright, unthrottled localhost, real Chromium)
 | Page | DOMContentLoaded before → after | Long tasks before → after | data.js parse |
 |---|---|---|---|
-| Home `/` | 1,233 ms → **813 ms** | 2 → **0** | ~26 ms (583 KB source) |
+| Home `/` | 1,233 ms → **813 ms** | 2 → **0** | ~26 ms (683 KB source) |
 | Species | — | 0 | — (no data.js; static page, DCL ~19 ms) |
 | Dashboard | — | — | ~83 ms |
 
@@ -122,7 +122,7 @@ Same method as §6: Lighthouse 13.6.0, localhost static server serving `dist/`, 
 
 ### 7.1 What changed (pipeline, not behaviour)
 1. **esbuild 0.28.2, minify-only** (`scripts/bundle.js`, devDependency; no paid service, no API key). No module bundling: the jsdom suites need root `script.js` globals (`buildQuiz`/`startQuiz`/`computeStreak`), and there is nothing to tree-shake across files. Output is staged in gitignored `.bundle/` with a deterministic manifest (`.bundle/manifest.json` — content hash = first 8 hex of sha256 of the *minified* bytes; no timestamps; a second run produces an identical manifest).
-2. **10 files renamed with a content hash** (script, style, community, dashboard, admin, messages, supabase/auth, supabase/sync, supabase/storage, supabase/site_config). **5 files minified under their original name** — `data.js`, `js/i18n.js`, `js/language-selector.js`, `js/atlas.js`, `assets/leaflet/leaflet.css` — because tests address them by name or URL (see §7.4); their cache-busting rides on `CACHE_VERSION` like every other keep-name file. **3 files copied as-is** (leaflet.js and the GeoJSON are already minified; `supabase/config.js` is byte-identical because `build_dist.js` regexes its single-quoted `supabaseAnonKey`). **Total saved: 345,888 bytes across 18 files** (data.js 700,272 → 544,980; sync.js 70,891 → 32,970; script.js 105,317 → 86,119; style.css 66,307 → 59,840).
+2. **10 files renamed with a content hash** (script, style, community, dashboard, admin, messages, supabase/auth, supabase/sync, supabase/storage, supabase/site_config). **5 files minified under their original name** — `data.js`, `js/i18n.js`, `js/language-selector.js`, `js/atlas.js`, `assets/leaflet/leaflet.css` — because tests address them by name or URL (see §7.4); their cache-busting rides on `CACHE_VERSION` like every other keep-name file. **3 files copied as-is** (leaflet.js and the GeoJSON are already minified; `supabase/config.js` is byte-identical because `build_dist.js` regexes its single-quoted `supabaseAnonKey`). **Total saved: 359,818 bytes across 18 files** (data.js 699,517 → 543,517; sync.js 71,106 → 32,970; script.js 111,324 → 88,514; style.css 70,847 → 60,513).
 3. **`scripts/build_dist.js` extended (applyBundle):** fails loudly if `.bundle/manifest.json` is missing; swaps bundled files into `dist/`, deletes the unrenamed originals, rewrites all dist HTML refs (longest-first) and dist `sw.js` `PRECACHE_URLS` only (root `sw.js` untouched, still `?v=9`); verifies no stale refs survive, every precache URL resolves, every manifest file exists. `CACHE_VERSION` untouched (interim `v7.0.1`; parent unifies to 8.0.0 in §20). SW cache prefix `snake-menia-v4-static-` untouched. `package.json`: `"build": "node scripts/bundle.js && node scripts/build_dist.js"`.
 4. **Supabase UMD deferred** on index/dashboard/community/admin/messages (deferred scripts execute in document order, so `auth.js` still runs before `script.js` reads `window.SnakeMeniaAuth`). `auth.html` keeps the Supabase chain synchronous — its inline script reads `window.SnakeMeniaAuth` synchronously — and defers only i18n/selector. `offline.html` defers i18n/selector. The 326 species pages were regenerated with i18n/selector deferred.
 5. **i18n fast path** (`js/i18n.js`): `applyTo()` returns early when the language is English and no translation was ever applied on this page load (`everTranslated` flag); `_i18nOrig` bookkeeping is set lazily on first non-English apply, so switching back to English still restores exact original text.
