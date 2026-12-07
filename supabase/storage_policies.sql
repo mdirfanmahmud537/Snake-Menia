@@ -7,18 +7,20 @@
 -- 42501; 019 had superseded 006, whose storage.is_owner_folder() cannot
 -- be created on hosted Supabase — no CREATE privilege on the storage
 -- schema, error 42501) and
--- supabase/migrations/014_quiz_hardening.sql (the viewer-bound
+-- supabase/migrations/021_media_path_prefix_fix.sql (the viewer-bound
 -- public.media_is_visible() copied below; 009 first defined it, 014
--- added the viewer binding).
+-- added the viewer binding, 021 added prefixed-form reference matching
+-- for 'storage:<bucket>:' refs — the copy below MUST stay byte-identical
+-- to 021, or applying this file would silently revert the fix).
 -- This file contains the exact same buckets and policies in plain,
 -- human-readable SQL for running by hand in the Supabase SQL editor.
 -- If the two disagree, the migrations win — re-run them instead.
 -- Run AFTER supabase/migrations/001_init.sql, 002_rls.sql, 003, 004, 005,
 -- 020_storage_rls_fix.sql (in place of 006 and 019 on hosted Supabase),
--- 007, 008, 009_storage_refs.sql and 014_quiz_hardening.sql (the
--- policies below delegate to public.media_is_visible(), which is defined
--- by 014; the definition is also copied below so this file stays
--- runnable on its own).
+-- 007, 008, 009_storage_refs.sql, 014_quiz_hardening.sql and
+-- 021_media_path_prefix_fix.sql (the policies below delegate to
+-- public.media_is_visible(), which is defined by 021; the definition is
+-- also copied below so this file stays runnable on its own).
 -- Safe to re-run: buckets are upserted, every policy is dropped first.
 --
 -- DESIGN (V6.0 — private buckets, exact-path media references):
@@ -105,12 +107,12 @@ begin
       or exists (
         select 1 from public.post_media pm
         join public.posts pp on pp.id = pm.post_id
-        where pm.bucket = p_bucket and pm.object_path = p_path
+        where pm.bucket = p_bucket and (pm.object_path = p_path or pm.object_path = 'storage:' || p_bucket || ':' || p_path)
           and split_part(p_path, '/', 1) = pp.user_id::text
           and public.can_view_post(p_viewer, pm.post_id))
       or exists (
         select 1 from public.posts p
-        where p.image_url = p_path
+        where (p.image_url = p_path or p.image_url = 'storage:' || p_bucket || ':' || p_path)
           and split_part(p_path, '/', 1) = p.user_id::text
           and public.can_view_post(p_viewer, p.id))
     when p_bucket = 'sighting-photos' then
@@ -118,11 +120,11 @@ begin
       or public.is_moderator_or_admin()
       or exists (
         select 1 from public.sightings s
-        where s.photo_path = p_path and s.status = 'approved'
+        where (s.photo_path = p_path or s.photo_path = 'storage:' || p_bucket || ':' || p_path) and s.status = 'approved'
           and split_part(p_path, '/', 1) = s.user_id::text)
       or exists (
         select 1 from public.sightings s
-        where s.photo_url = p_path and s.status = 'approved'
+        where (s.photo_url = p_path or s.photo_url = 'storage:' || p_bucket || ':' || p_path) and s.status = 'approved'
           and split_part(p_path, '/', 1) = s.user_id::text)
     else false
   end;

@@ -21,11 +21,10 @@
 //     uploading the raw file with its metadata attached.
 //   * Per-user quota: 50 MB per calendar month, tracked in upload_usage
 //     (004_ext_schema.sql). The client checks it before uploading, but the
-//     authoritative enforcement is a server-side trigger on storage.objects
-//     — see SECURITY_REPORT.md for the follow-up DDL (no such trigger
-//     exists yet, so until it is applied the client check is best-effort
-//     and a determined user could bypass it; the RLS policies still cap
-//     file size per file and restrict who can write).
+//     authoritative enforcement is server-side (migration 008:
+//     accrue_upload_usage() AFTER INSERT on storage.objects accrues bytes,
+//     enforce_upload_quota() BEFORE INSERT refuses the upload when the
+//     50 MB/month quota is out and enforces 20 uploads/hour).
 (function () {
   'use strict';
 
