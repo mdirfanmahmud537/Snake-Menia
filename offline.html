@@ -3,34 +3,23 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.inaturalist.org https://en.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://wmoublutvtsfwfudvejl.supabase.co wss://wmoublutvtsfwfudvejl.supabase.co https://api.inaturalist.org https://en.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
 <meta name="theme-color" content="#171310">
+<link rel="stylesheet" href="style.css?v=9">
 <title>You're offline — Snake Menia Premium</title>
-<style>
-  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#171310;color:#f7ead2;font-family:Georgia,serif;text-align:center;padding:24px}
-  main{max-width:520px}
-  h1{font-size:32px;margin:0 0 12px}
-  p{color:#c9b090;line-height:1.7;margin:0 0 10px}
-  ul{text-align:left;color:#c9b090;line-height:1.7;font-size:14px;margin:18px auto;max-width:420px}
-  li{margin-bottom:6px}
-  .actions{margin-top:22px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-  a,button{display:inline-block;padding:12px 22px;border-radius:999px;background:#e07a4a;color:#fff;text-decoration:none;font-weight:700;font-family:Arial,sans-serif;font-size:14px;border:0;cursor:pointer}
-  button{background:transparent;border:1px solid rgba(242,213,160,.5);color:#f2d5a0}
-  .note{font-size:12px;color:#8a7458;margin-top:20px}
-</style>
 </head>
-<body>
+<body class="page-offline">
   <main>
     <h1>You're offline.</h1>
     <p>This page isn't available without an internet connection. Pages and data you already opened while online are saved on this device.</p>
     <ul>
-      <li><b>Works offline:</b> the species library — all 326 species profiles, search, filters, favourites, quiz, collections and taxonomy (the species data file is saved on your device when you first visit).</li>
-      <li><b>Needs internet:</b> species photos (Wikimedia / iNaturalist), the world map data, and anything that needs an account (sync, community, admin). Language switching works offline for languages you have already used.</li>
+      <li><b>Works offline:</b> the species library — all 326 curated species profiles, search, filters, favourites, quiz, collections and taxonomy (the species data file is saved on your device when you first visit). Family offline packs you downloaded work offline too, and the live-database browse (all 4,252 species) works offline for pages and packs already saved.</li>
+      <li><b>Needs internet:</b> species photos (Wikimedia / iNaturalist), the world map data, the live database itself (searching all 4,252 species, opening a species you never opened), and anything that needs an account (sync, community, admin). Language switching works offline for languages you have already used.</li>
       <li><b>Not saved offline:</b> pages you have never opened before, and any page that needs a login.</li>
     </ul>
     <div class="actions">
       <a href="./">Back to Snake Menia</a>
-      <button type="button" onclick="location.reload()">Try again</button>
+      <button type="button" id="retryBtn">Try again</button>
     </div>
     <p class="note">Your favourites, quiz results and journal are stored in this browser and are not affected by being offline.</p>
   </main>

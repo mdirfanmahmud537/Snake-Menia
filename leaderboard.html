@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://wmoublutvtsfwfudvejl.supabase.co wss://wmoublutvtsfwfudvejl.supabase.co https://api.inaturalist.org https://en.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+<title>Leaderboard — Snake Quiz Rankings · Snake Menia Premium</title>
+<meta name="description" content="Snake quiz leaderboard: your own results from this browser, and the shared board of verified server-scored quiz runs. Practice scores never rank.">
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="stylesheet" href="style.css?v=9">
+
+</head>
+<body class="page-leaderboard">
+<header class="site-header"><div class="container nav-wrap">
+  <a class="brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 52 52"><path d="M39 9C26 1 9 10 13 22c2 7 13 8 22 13 9 5 2 15-9 12-5-1-8-4-9-8"/><circle cx="39" cy="9" r="4"/></svg></span><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a>
+  <nav class="main-nav" id="mainNav">
+    <a href="index.html">Encyclopedia</a><a href="ai-scanner.html">AI Scanner</a><a href="anatomy.html">Anatomy</a><a href="leaderboard.html">Leaderboard</a><a href="dashboard.html">Dashboard</a><a href="community.html">Community</a><a href="privacy.html">Privacy</a>
+  </nav>
+  <button class="menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-label="Menu">☰</button>
+</div></header>
+
+<main class="container doc-wrap">
+  <div class="section-kicker">Quiz + gamification</div>
+  <h1>The <em>leaderboard.</em></h1>
+  <p>Quiz rankings, honestly kept. The shared board lists only <b>verified</b> quiz runs — scores calculated by the server in competitive mode. Practice runs, however good, never rank.</p>
+
+  <div class="honesty-note"><b>How ranking works here:</b> your own results live in this browser (<code>snake-menia-quiz-history</code> / <code>snake-menia-quiz-stats</code> — the same store the quiz writes). The shared board reads the verified <code>leaderboard</code> view in the database. Names appear only for public profiles; everyone else shows as “Anonymous player”. If the shared board cannot be reached, it says so instead of showing invented rankings.</div>
+
+  <h2>Your quiz stats</h2>
+  <div id="localStats" aria-live="polite">
+    <p class="lb-empty">Loading your local quiz stats…</p>
+  </div>
+  <p><a class="btn btn-outline" href="index.html#quiz">Play the quiz</a></p>
+
+  <h2>Shared leaderboard — verified runs only</h2>
+  <div class="lb-filters" role="group" aria-label="Filter leaderboard by difficulty">
+    <button class="lb-filter active" type="button" data-diff="all" aria-pressed="true">All difficulties</button>
+    <button class="lb-filter" type="button" data-diff="beginner" aria-pressed="false">Beginner</button>
+    <button class="lb-filter" type="button" data-diff="intermediate" aria-pressed="false">Intermediate</button>
+    <button class="lb-filter" type="button" data-diff="expert" aria-pressed="false">Expert</button>
+    <button class="lb-filter" type="button" data-diff="mixed" aria-pressed="false">Mixed</button>
+  </div>
+  <p class="lb-status" id="sharedStatus" aria-live="polite">Loading the shared leaderboard…</p>
+  <ol class="lb-list" id="sharedList"></ol>
+
+  <h2>About this board</h2>
+  <ul>
+    <li><b>Verified only.</b> A run ranks only when the server scored it (competitive mode). Practice mode is labelled “not a verified result” in the quiz itself and is never sent to the board.</li>
+    <li><b>Ranked by score</b>, then by total questions, then by faster time, then by earlier submission.</li>
+    <li><b>Privacy.</b> Names come from public profiles only. If your profile is private you appear as “Anonymous player” with an anonymised ID fragment.</li>
+    <li><b>Known gap — opt-in not yet enforced.</b> The dashboard has a “show on leaderboard” toggle, but it is stored in your browser only; the database has no matching column yet, so the shared view cannot filter on it. Until a <code>profiles.show_on_leaderboard</code> column and a view filter are added, treat this board as verified-results-only, not as opt-in-only — and do not advertise it as opt-in.</li>
+    <li><b>No XP or levels yet.</b> The quiz stores scores, badges and streaks, but no XP system or user levels exist — so none are shown or ranked here.</li>
+  </ul>
+  <p><a href="index.html">← Back to the encyclopedia</a></p>
+</main>
+
+<footer class="site-footer"><div class="container footer-inner">
+  <a class="brand footer-brand" href="index.html"><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a>
+  <p>Developed by <b>Md Irfan Mahmud</b> · 326 species · <a href="privacy.html">Privacy</a> · <a href="guidelines.html">Community guidelines</a></p>
+  <a href="index.html">Back to encyclopedia ↑</a>
+</div></footer>
+
+<script defer src="supabase/config.js"></script>
+<script defer src="js/leaderboard.js"></script>
+</body>
+</html>

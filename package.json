@@ -2,6 +2,7 @@
   "description": "Snake Menia Premium — The Living Snake Encyclopedia. 326 species, quiz, atlas, PWA, Supabase backend prep.",
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
+    "@capacitor/cli": "^8.6.3",
     "esbuild": "0.28.2",
     "jsdom": "31.0.1",
     "lighthouse": "13.6.0",
@@ -15,7 +16,8 @@
   "scripts": {
     "build": "node scripts/bundle.js && node scripts/build_dist.js",
     "bundle": "node scripts/bundle.js",
-    "check": "node --check script.js && node --check data.js && node --check js/i18n.js && node --check js/language-selector.js && node --check supabase/auth.js && node --check supabase/sync.js && node --check supabase/storage.js && node --check dashboard.js && node --check community.js && node --check messages.js && node --check admin.js && node --check scripts/bundle.js && node --check scripts/build_dist.js && node --check scripts/lighthouse_local.js && node --check tests/bundle.test.js",
+"check": "node --check script.js && node --check data.js && node --check js/i18n.js && node --check js/language-selector.js && node --check js/capacitor.src.mjs && node --check supabase/auth.js && node --check supabase/sync.js && node --check supabase/pagination.js && node --check supabase/storage.js && node --check supabase/supabase.js && node --check dashboard.js && node --check community.js && node --check messages.js && node --check admin.js && node --check scripts/bundle.js && node --check scripts/build_dist.js && node --check scripts/generate_offline_packs.js && node --check scripts/generate_species_pages.js && node --check scripts/lighthouse_local.js && node --check tests/bundle.test.js && node --check tests/capacitor.test.js && node --check js/font-loader.js && node --check js/auth-check.js && node --check js/auth-page.js && node --check js/nav-toggle.js && node --check js/install-page.js && node --check js/404.js && node --check js/species-page.js && node --check js/battle.js && node --check js/venom-lab.js && node --check js/evolution.js && node --check js/time-machine.js && node --check js/museum.js && node --check js/ecosystem.js && node --check js/myths.js && node --check js/passport.js && node --check js/ai-scanner.js && node --check js/anatomy.js && node --check js/leaderboard.js && node --check tests/battle.test.js && node --check tests/venom-lab.test.js && node --check tests/evolution.test.js && node --check tests/time-machine.test.js && node --check tests/museum.test.js && node --check tests/ecosystem.test.js && node --check tests/myths.test.js && node --check tests/passport.test.js && node --check tests/ai-scanner.test.js && node --check tests/anatomy.test.js && node --check tests/leaderboard.test.js && node --check tests/pagination.test.js",
+
     "lighthouse": "node scripts/lighthouse_local.js",
     "test": "node tests/run-all.js",
     "test:auth": "node tests/auth.test.js",
@@ -31,5 +33,13 @@
     "test:community": "node tests/community.test.js",
     "test:e2e": "node tests/e2e/run.js"
   },
-  "version": "8.0.0"
+  "version": "8.0.0",
+  "dependencies": {
+    "@capacitor/android": "^8.6.3",
+    "@capacitor/app": "^8.1.2",
+    "@capacitor/core": "^8.6.3",
+    "@capacitor/splash-screen": "^8.0.2",
+    "@capacitor/status-bar": "^8.0.4",
+    "@supabase/supabase-js": "^2.120.0"
+  }
 }
