@@ -47,7 +47,7 @@ if (!BASE) {
   throw new Error('generate_species_pages: SITE_BASE_URL must start with http:// or https:// — got: ' + BASE);
 }
 const LASTMOD = '2026-12-01';
-const VERSION = '10'; // asset cache-busting ?v= — must match index.html + sw.js
+const VERSION = '11'; // asset cache-busting ?v= — must match index.html + sw.js
 
 // --- Load data.js (same approach as the jsdom test suites) -----------------
 const ctx = {};
