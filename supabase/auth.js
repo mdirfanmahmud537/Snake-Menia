@@ -1,5 +1,6 @@
 // Snake Menia Premium — Supabase Auth client (Phase 3, extended Phase C / V4.0)
-// Loads the Supabase JS client from CDN only when configured (see config.js).
+// Loads the Supabase JS client (bundled locally, supabase/supabase.js)
+// only when configured (see config.js).
 // All functions are no-ops returning { configured: false } until then —
 // the site never pretends a user is logged in.
 //
@@ -22,8 +23,11 @@
 (function () {
   'use strict';
   var cfg = (window.SNAKE_MENIA_CONFIG || {});
-  // Pinned exact version (verified 2026-12-01: HTTP 200 from jsdelivr).
-  var SUPABASE_JS_URL = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+  // Bundled locally (Phase 2): supabase/supabase.js is the vendored
+  // @supabase/supabase-js 2.120.0 UMD — no CDN fetch, works offline-pinned.
+  // Every page that loads auth.js lives at the site root, so this relative
+  // path resolves from all of them (index/admin/community/dashboard/auth/messages).
+  var SUPABASE_JS_URL = 'supabase/supabase.js';
   var client = null;
   var clientPromise = null;
   var initError = null;
@@ -84,7 +88,7 @@
         else fail(new Error('Supabase library loaded but createClient is missing.'));
       }, function () {
         if (!initRetried) {
-          // One retry after 2s (e.g. a transient CDN hiccup), then give up honestly.
+          // One retry after 2s (e.g. a transient load failure), then give up honestly.
           initRetried = true;
           setTimeout(function () {
             loadScript(function () {
