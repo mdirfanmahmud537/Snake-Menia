@@ -111,9 +111,12 @@ test('tree renders: 18 families, 107 genera, 326 species links', () => {
   const links = document.querySelectorAll('#treeRoot .tree-species a');
   assert.equal(links.length, 326);
   assert.match(links[0].getAttribute('href'), /^species\/[a-z0-9-]+\.html$/);
-  assert.equal(document.getElementById('statFamilies').textContent, '18');
-  assert.equal(document.getElementById('statGenera').textContent, '107');
-  assert.equal(document.getElementById('statSpecies').textContent, '326');
+  // Header stats are the full October 2026 checklist totals (35 families,
+  // 551 genera, 4,252 species); the tree itself still draws the 326 fully
+  // profiled species (link/family/genus counts above).
+  assert.equal(document.getElementById('statFamilies').textContent, '35');
+  assert.equal(document.getElementById('statGenera').textContent, '551');
+  assert.equal(document.getElementById('statSpecies').textContent, '4,252');
   assert.deepEqual(errors, []);
   window.close();
 });

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://wmoublutvtsfwfudvejl.supabase.co wss://wmoublutvtsfwfudvejl.supabase.co https://api.inaturalist.org https://en.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
   <meta name="theme-color" content="#171310">
-  <meta name="description" content="Evolution Tree — explore Snake Menia's 326 species as a taxonomic family tree: 18 families, 107 genera, every species linked to its profile. Developed by Md Irfan Mahmud.">
+  <meta name="description" content="Evolution Tree — explore Snake Menia's 4,252 species as a taxonomic family tree: 35 families, 551 genera, every profiled species linked to its page. Developed by Md Irfan Mahmud.">
   <title>Evolution Tree — Snake Menia Premium</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
   <link rel="stylesheet" href="style.css?v=10">
@@ -13,7 +13,7 @@
   <link rel="manifest" href="manifest.webmanifest">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Evolution Tree — Snake Menia Premium">
-  <meta property="og:description" content="326 species as one family tree: 18 families, 107 genera. Taxonomy, not a verified phylogeny.">
+  <meta property="og:description" content="4,252 species as one family tree: 35 families, 551 genera. Taxonomy, not a verified phylogeny.">
   <meta property="og:image" content="https://mdirfanmahmud537.github.io/Snake-Menia/og-image.png">
   <meta name="author" content="Md Irfan Mahmud">
 </head>
@@ -33,19 +33,19 @@
     <section class="intro-section container reveal">
       <div class="section-kicker">SIGNATURE · EVOLUTION TREE</div>
       <div class="intro-layout">
-        <div><h2>One family tree.<br><em>326 living branches.</em></h2></div>
+        <div><h2>One family tree.<br><em>4,252 living branches.</em></h2></div>
         <div class="intro-text">
           <p>Every species in the encyclopedia, grouped family → genus → species. Expand a family to see its genera, expand a genus to see its species, tap any species to open its profile.</p>
           <p class="small-note"><b>Read this tree honestly:</b> it is a <b>taxonomic</b> grouping — who is classified with whom — not a verified evolutionary phylogeny. The dataset contains no divergence dates and no DNA-based relationship data, so this page draws no branches between families and dates no splits. For deep time, see the <a class="underlined-link" href="time-machine.html">Snake Time Machine</a>.</p>
         </div>
       </div>
       <div class="stats-section" aria-label="Tree statistics">
-        <div class="stat-item"><strong id="statFamilies">18</strong><span>Families</span></div>
-        <div class="stat-item"><strong id="statGenera">107</strong><span>Genera</span></div>
-        <div class="stat-item"><strong id="statSpecies">326</strong><span>Species</span></div>
+        <div class="stat-item"><strong id="statFamilies">35</strong><span>Families</span></div>
+        <div class="stat-item"><strong id="statGenera">551</strong><span>Genera</span></div>
+        <div class="stat-item"><strong id="statSpecies">4,252</strong><span>Species</span></div>
         <div class="stat-note"><span class="stat-leaf">✳</span><p>Family → genus → species.<br><b>Taxonomy, not phylogeny.</b></p></div>
       </div>
-      <p class="small-note" id="treeDataNote">Counts are computed from the live dataset when this page loads.</p>
+      <p class="small-note" id="treeDataNote">The interactive tree below draws the 326 fully profiled species. The full October 2026 Reptile Database checklist spans 4,252 species across 35 families and 551 genera.</p>
     </section>
 
     <section class="tree-section container reveal" id="tree">
@@ -58,31 +58,31 @@
           <button class="btn btn-outline" id="collapseAll" type="button">Collapse all</button>
         </div>
       </div>
-      <p class="small-note" id="treeCount" role="status" aria-live="polite">326 species in 18 families.</p>
+      <p class="small-note" id="treeCount" role="status" aria-live="polite">326 fully profiled species in 18 families.</p>
       <div class="tree-root" id="treeRoot"><p class="small-note">Loading the tree…</p></div>
     </section>
 
     <section class="taxonomy-section container reveal" id="families">
       <div class="section-kicker">FAMILY CLASSIFICATIONS</div>
-      <div class="intro-layout"><div><h2>Families &amp;<br><em>genera.</em></h2></div><div class="intro-text"><p>326 species across 18 families and 107 genera. Tap a family card to jump to its branch in the tree above.</p></div></div>
+      <div class="intro-layout"><div><h2>Families &amp;<br><em>genera.</em></h2></div><div class="intro-text"><p>4,252 species across 35 families and 551 genera. The cards below cover the 18 families with fully profiled species — tap a card to jump to its branch in the tree above.</p></div></div>
       <div class="taxonomy-grid" id="familyGrid"><p class="small-note">Loading families…</p></div>
       <p class="small-note">Family descriptions live on the home page's family cards and in each species profile. Per-species scientific references are linked from the species profiles; the tree itself adds no new claims beyond the classification.</p>
     </section>
 
     <section class="intro-section container reveal" id="about-tree">
       <div class="section-kicker">ABOUT THIS TREE</div>
-      <div class="intro-layout"><div><h2>What the tree<br><em>does not show.</em></h2></div><div class="intro-text"><p>Evolutionary branches between families, divergence dates and a historical timeline are not in the dataset, so they are not drawn here. A timeline of prehistoric snakes — the giants that came before the living 326 — is on the <a class="underlined-link" href="time-machine.html">Time Machine</a> page, where every fact is cited and estimates are labelled as estimates.</p></div></div>
+      <div class="intro-layout"><div><h2>What the tree<br><em>does not show.</em></h2></div><div class="intro-text"><p>Evolutionary branches between families, divergence dates and a historical timeline are not in the dataset, so they are not drawn here. A timeline of prehistoric snakes — the giants that came before the living 4,252 — is on the <a class="underlined-link" href="time-machine.html">Time Machine</a> page, where every fact is cited and estimates are labelled as estimates.</p></div></div>
       <div class="snakebite-grid">
         <article><b>Taxonomy ≠ phylogeny</b><p>Sharing a family means sharing a classification, not a proven recent common ancestor. True evolutionary trees need genetic and fossil evidence this dataset does not hold.</p></article>
         <article><b>No divergence dates</b><p>No split in this tree is dated. Any date you see attached to a snake group elsewhere on this site comes from the cited fossil record on the Time Machine page.</p></article>
         <article><b>Genera from science names</b><p>A genus here is the first word of the species' scientific name (for example <i>Naja</i> in <i>Naja naja</i>) — the same rule the home page's taxonomy tree uses.</p></article>
-        <article><b>18 families, not all snakes</b><p>This is a curated 326 of the roughly 3,900 known snake species. Families with no species in the collection do not appear.</p></article>
+        <article><b>35 families in the checklist</b><p>The interactive tree draws the 326 fully profiled species across 18 families. The full October 2026 checklist covers 4,252 species in 35 families; families with no fully profiled species do not appear as branches yet.</p></article>
       </div>
       <div class="source-list"><a href="https://reptile-database.reptarium.cz/" target="_blank" rel="noopener">The Reptile Database ↗</a><a href="index.html#taxonomy-tree">Taxonomy tree on the home page ↗</a><a href="time-machine.html">Snake Time Machine ↗</a></div>
     </section>
   </main>
 
-  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 52 52"><path d="M39 9C26 1 9 10 13 22c2 7 13 8 22 13 9 5 2 15-9 12-5-1-8-4-9-8"/><circle cx="39" cy="9" r="4"/></svg></span><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a><p>Made for curious minds. Built with respect for wildlife.<br><small>Developed by <b>Md Irfan Mahmud</b> · 326 species · 18 families · Photos via iNaturalist &amp; Wikimedia</small><br><span class="sync-badge" role="status">○ Offline encyclopedia — static data</span></p><a href="#top"><span>Back to top</span> ↑</a></div></footer>
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 52 52"><path d="M39 9C26 1 9 10 13 22c2 7 13 8 22 13 9 5 2 15-9 12-5-1-8-4-9-8"/><circle cx="39" cy="9" r="4"/></svg></span><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a><p>Made for curious minds. Built with respect for wildlife.<br><small>Developed by <b>Md Irfan Mahmud</b> · 4,252 species · 35 families · Photos via iNaturalist &amp; Wikimedia</small><br><span class="sync-badge" role="status">○ Offline encyclopedia — static data</span></p><a href="#top"><span>Back to top</span> ↑</a></div></footer>
 
   <script defer src="data.js?v=10"></script>
   <script defer src="js/evolution.js?v=1"></script>

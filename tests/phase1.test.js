@@ -228,14 +228,51 @@ async function run() {
     if (scriptSrc.includes('starLabels')) dead.push('starLabels');
     if (/\bfunction compareCell\b/.test(scriptSrc)) dead.push('compareCell');
     sub.push(['dead code removed (starLabels, compareCell)', dead.length === 0, dead.join(', ') || 'clean']);
-    // (e) data-count attributes match computed values (326 / 227 / 99)
-    const countsOk = indexHtml.includes('data-count="326" id="totalStat"')
+    // (e) data-count attributes match computed values (4,252 total species;
+    // 227 / 99 venom split is the 326 fully profiled set — see the qualifier
+    // note in the stats section of index.html)
+    const countsOk = indexHtml.includes('data-count="4252" id="totalStat"')
       && indexHtml.includes('data-count="227" id="venomStat"')
       && indexHtml.includes('data-count="99" id="nonStat"');
-    sub.push(['stat data-count attributes synced (326/227/99)', countsOk, '']);
+    sub.push(['stat data-count attributes synced (4252/227/99)', countsOk, '']);
     const failed = sub.filter(([, ok]) => !ok);
     sub.forEach(([name, ok, extra]) => console.log('      · ' + (ok ? 'ok  ' : 'BAD ') + name + (extra ? ' — ' + extra : '')));
     c.check('Phase-1 polish: Antarctica wording, mobile language selector, keyboard nav, dead code, synced counts',
+      failed.length === 0, failed.map(([n]) => n).join('; '));
+  }
+
+  // 20. Leftover-326 fix (2026-12-07): after the 326 → 4,252 merge the static
+  //    title, the dialog-close title, the stats strip and the loading totals
+  //    must all say 4,252 — the 326 appears only as the fully profiled set.
+  {
+    const sub = [];
+    // (a) static <title> is the 4,252 title
+    sub.push(['static <title> is the 4,252 title',
+      indexHtml.includes('<title>Snake Menia Premium — 4,252 Snakes From Around the World</title>'),
+      '']);
+    // (b) loading-state placeholders: data-total spans + allQuick start as "…"
+    sub.push(['loading totals start as "…" (no 326 flash)',
+      indexHtml.includes('<span data-total>…</span>') && indexHtml.includes('<span id="allQuick">…</span>'),
+      '']);
+    // (c) stats strip carries the honest venom qualifier
+    sub.push(['stats strip labels 227/99 as the 326 profiled set',
+      indexHtml.includes('Venom figures cover the 326 fully profiled species'),
+      '']);
+    // (d) closing a species dialog restores the 4,252 title (was hardcoded 326)
+    const { window, document } = boot();
+    await sleep(50);
+    window.eval(`openDetail(SNAKES.find(x=>x.slug==='king-cobra'))`);
+    const openTitle = window.document.title;
+    window.eval(`closeDialogEl('detailDialog')`);
+    await sleep(30);
+    const closedTitle = window.document.title;
+    sub.push(['dialog open sets species title, close restores 4,252 title',
+      openTitle.indexOf('King Cobra') === 0 && closedTitle === 'Snake Menia Premium — 4,252 Snakes From Around the World',
+      `open="${openTitle}" closed="${closedTitle}"`]);
+    window.close();
+    const failed = sub.filter(([, ok]) => !ok);
+    sub.forEach(([name, ok, extra]) => console.log('      · ' + (ok ? 'ok  ' : 'BAD ') + name + (extra ? ' — ' + extra : '')));
+    c.check('leftover-326 fix: static title, loading totals, stats qualifier, dialog-close title',
       failed.length === 0, failed.map(([n]) => n).join('; '));
   }
 

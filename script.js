@@ -20,11 +20,15 @@ const Sync=(typeof window!=='undefined'&&window.SnakeMeniaSync)||null;
 let syncUserId=null;
 function LKEY(k){return Sync?Sync.localKey(k,syncUserId):k;}
 // --- Live published content (V5.0 Phase 2) ---
-// First paint is ALWAYS the static data.js render (never blocked on the
-// network). When Supabase is configured, the published set replaces the
-// static array in place (SNAKES is const, so splice — never reassign) and
-// every SNAKES-dependent view is rebuilt. A live set is only trusted when
-// it has 300-500 valid species; anything else keeps the static data.
+// First paint shows a loading state while the live database is checked —
+// it must NOT paint the static 326-species render first (that flashes wrong
+// numbers, then gets replaced once the 4,252-species DB loads). When
+// Supabase is configured, the published set replaces the static array in
+// place (SNAKES is const, so splice — never reassign) and every
+// SNAKES-dependent view is rebuilt; the static render is the offline
+// fallback, used only when the live database is genuinely unavailable.
+// A live set is only trusted when it has 300-500 valid species; anything
+// else keeps the static data.
 // Track C: the upper bound is deliberate — a live set above 500 rows is
 // the 4,252-species set, which must NEVER be spliced into the in-memory
 // array (9 MB, and most rows have no common name / venom data the
@@ -52,7 +56,7 @@ function applyLiveSpecies(list){
   rebuildBuiltLazySections();renderRecent();
   ['familyFilter','regionFilter','countryFilter','categoryFilter'].forEach(id=>{const sel=$(id);if(!sel)return;sel.querySelectorAll('option:not([value="all"])').forEach(o=>o.remove());});
   fillSelect('familyFilter',SNAKES.map(s=>s.family));fillSelect('regionFilter',SNAKES.map(s=>s.region));fillSelect('categoryFilter',SNAKES.map(s=>s.category));fillSelect('countryFilter',SNAKES.flatMap(s=>s.countries||[]));buildCountryDropdown();
-  document.querySelectorAll('[data-total]').forEach(x=>x.textContent=SNAKES.length+'+');
+  setTotals(SNAKES.length);
   animateStats();render();
   return true;
 }
@@ -95,6 +99,11 @@ async function initLiveContent(){
 // ?browse=local forces the curated set; ?browse=db forces a DB attempt.
 // Every DB failure falls back to the local render — the grid never goes blank.
 let dbBrowse=false,dbTotal=0,dbPage=1,dbRatingCounts=null,dbFiltersKey='';
+// Total-species counters ([data-total] spans + the "All species" quick
+// filter). null = still loading: the spans show "…" until the live DB total
+// or the offline fallback resolves, so the page never claims 326 while the
+// 4,252-species database may still load.
+function setTotals(n){const t=(n===null||n===undefined)?'…':(n+'+');document.querySelectorAll('[data-total]').forEach(x=>x.textContent=t);const q=$('allQuick');if(q)q.textContent=(n===null||n===undefined)?'…':String(n);}
 const DB_PAGE_SIZE=24;
 function dbPagination(){return window.SnakeMeniaPagination||null;}
 function dbOpts(){const f=state.filter;const type=$('typeFilter').value;return{page:dbPage,pageSize:DB_PAGE_SIZE,search:$('search').value.trim(),family:($('familyFilter').value==='all'?'':$('familyFilter').value),category:($('categoryFilter').value==='all'?'':$('categoryFilter').value),rating:f==='venomous'?'venomous':f==='non'?'non':f==='high'?'high':f==='mild'?'mild':'',country:($('countryFilter').value==='all'?'':$('countryFilter').value),venomType:(type==='all'||type==='None')?'':type,sort:$('sort').value};}
@@ -142,17 +151,26 @@ async function initDbBrowse(){
   const total=await P.getTotalCount();
   if(!total.ok)return false;
   dbTotal=total.total;dbBrowse=true;dbPage=1;dbFiltersKey='';
-  document.querySelectorAll('[data-total]').forEach(x=>x.textContent=dbTotal+'+');
+  setTotals(dbTotal);
+  // Facets and rating counts are independent enhancements: a failure in one
+  // (e.g. the offline-pack manifest fetch rejecting) must not block the
+  // other — that is how the stats strip got stuck on the 326 fallback on
+  // one host while the other showed 4,252.
   try{
     const facets=await P.fetchFacets();
     if(facets.ok&&facets.families&&facets.families.length){
       const sel=$('familyFilter');if(sel){sel.querySelectorAll('option:not([value="all"])').forEach(o=>o.remove());fillSelect('familyFilter',facets.families.map(f=>f.name));}
     }
+  }catch(e){/* facets are enhancement; the grid still works */}
+  try{
     dbRatingCounts=await P.fetchRatingCounts();
-    if(dbRatingCounts.ok)animateStats();
-  }catch(e){/* facets/stats are enhancement; the grid still works */}
+  }catch(e){dbRatingCounts=null;/* stats are enhancement; the grid still works */}
+  // Re-animate the stats strip with the live values (or the fallback if the
+  // rating counts failed): the boot-time call may already have animated the
+  // 326 fallback while the DB was still loading.
+  animateStats();
   setSyncBadge('live','Live database connected — browsing all '+dbTotal+' species.');
-  renderDb(false);
+  await renderDb(false);
   return true;
 }
 function randomSnake(){return SNAKES[Math.floor(Math.random()*SNAKES.length)];}
@@ -360,7 +378,13 @@ function openDetail(s,fromHash=false){const root=$('detailContent');root.replace
 // still the open one.
 if(!inLocal&&s.family&&window.SnakeMeniaPagination){const _sid=s.id;window.SnakeMeniaPagination.fetchSpeciesPage({family:s.family,pageSize:5,sort:'az'}).then(res=>{if(!res.ok||currentDetailId!==_sid)return;const rows=(res.rows||[]).filter(x=>x.id!==_sid).slice(0,4);if(!rows.length)return;const relBox=el('div','related-box');relBox.append(el('h4','','RELATED SPECIES'));const relRow=el('div','related-row');rows.forEach(r=>{const b=el('button','related-item',r.name);b.type='button';b.addEventListener('click',()=>openDetail(r));relRow.append(b);});relBox.append(relRow);info.append(relBox);}).catch(()=>{});}const warning=el('p','detail-warning','Educational summary only. Venom composition and clinical effects vary. Do not identify or handle a snake based on this profile.');info.append(warning,external(el('a','gallery-detail','View more photographs ↗'),photoGallery(s)));layout.append(info);root.append(layout);currentDetailId=s.id;if(!fromHash&&location.hash!=='#species/'+s.slug)location.hash='species/'+s.slug;document.title=s.name+' ('+s.scientific+') — Snake Menia Premium';recordRecent(s.id);showDialog('detailDialog');announce(s.name+' profile opened.');}
 function setupReveal(){if(!('IntersectionObserver'in window)){document.querySelectorAll('.reveal').forEach(x=>x.classList.add('visible'));return;}const ob=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ob.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(x=>ob.observe(x));}
-function animateStats(){const els=[$('totalStat'),$('venomStat'),$('nonStat')];const vals=(dbBrowse&&dbRatingCounts&&dbRatingCounts.ok)?[dbTotal,dbRatingCounts.venomous,dbRatingCounts.non]:[SNAKES.length,SNAKES.filter(s=>s.rating>0).length,SNAKES.filter(s=>s.rating===0).length];$('allQuick').textContent=vals[0];if(!('IntersectionObserver'in window)){els.forEach((e,i)=>e.textContent=vals[i]);return;}const obs=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){els.forEach((e,i)=>{const target=vals[i],start=performance.now(),duration=950;function step(now){const p=Math.min(1,(now-start)/duration);e.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);});obs.disconnect();}},{threshold:.5});obs.observe($('totalStat'));}
+// Stats-strip animation. Re-runnable: each call bumps the animation token,
+// so a later call (live DB values arriving after the 326 fallback animated)
+// cancels the stale animation and re-animates to the new values instead of
+// leaving the fallback on screen. The "All species" total is driven by
+// setTotals(), not by this function, so it never flashes 326 either.
+let _statsAnimToken=0;
+function animateStats(){const els=[$('totalStat'),$('venomStat'),$('nonStat')];const vals=(dbBrowse&&dbRatingCounts&&dbRatingCounts.ok)?[dbTotal,dbRatingCounts.venomous,dbRatingCounts.non]:[SNAKES.length,SNAKES.filter(s=>s.rating>0).length,SNAKES.filter(s=>s.rating===0).length];const token=++_statsAnimToken;if(!('IntersectionObserver'in window)){els.forEach((e,i)=>e.textContent=vals[i]);return;}const obs=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){els.forEach((e,i)=>{const target=vals[i],start=performance.now(),duration=950;function step(now){if(token!==_statsAnimToken)return;const p=Math.min(1,(now-start)/duration);e.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);});obs.disconnect();}},{threshold:.5});obs.observe($('totalStat'));}
 
 // --- Compare any two snakes ---
 const compareList=[];
@@ -786,11 +810,12 @@ function buildHabitats(){const g=$('habitatGrid');if(!g)return;g.replaceChildren
 function buildTaxonomyTree(){const root=$('treeRoot');if(!root)return;root.replaceChildren();const fams=[...new Set(SNAKES.map(s=>s.family))].sort();fams.forEach(f=>{const famList=SNAKES.filter(s=>s.family===f);const det=document.createElement('details');det.className='tree-family';const sum=document.createElement('summary');sum.innerHTML=`<b>${esc(f)}</b><span>${famList.length} species · ${[...new Set(famList.map(s=>s.scientific.split(' ')[0]))].length} genera</span>`;det.append(sum);const genera={};famList.forEach(s=>{const g=s.scientific.split(' ')[0];(genera[g]=genera[g]||[]).push(s);});Object.entries(genera).sort((a,b)=>b[1].length-a[1].length).forEach(([g,list])=>{const gdet=document.createElement('details');gdet.className='tree-genus';const gsum=document.createElement('summary');gsum.innerHTML=`<i>${esc(g)}</i><span>${list.length} species</span>`;gdet.append(gsum);const ul=document.createElement('ul');ul.className='tree-species';list.sort((a,b)=>a.name.localeCompare(b.name)).forEach(sp=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';b.className='tree-species-btn';b.textContent=sp.name;b.addEventListener('click',()=>openDetail(sp));li.append(b);ul.append(li);});gdet.append(ul);det.append(gdet);});root.append(det);});}
 // --- Hash routing for species pages ---
 window.addEventListener('hashchange',()=>{if(location.hash.includes('access_token=')){location.replace('auth.html'+location.hash);return;}const m=location.hash.match(/^#species\/([a-z0-9-]+)$/);if(m){const s=SNAKES.find(x=>x.slug===m[1]);if(s&&currentDetailId!==s.id)openDetail(s,true);else if(!s&&window.SnakeMeniaPagination)window.SnakeMeniaPagination.fetchSpeciesById(m[1]).then(r=>{if(r.ok&&currentDetailId!==r.species.id)openDetail(r.species,true);}).catch(()=>{});}else if(currentDetailId){closeDialogEl('detailDialog');}});
-$('closeDialog').addEventListener('click',()=>closeDialogEl('detailDialog'));$('detailDialog').addEventListener('close',()=>{if(location.hash.startsWith('#species/'))history.replaceState(null,'',location.pathname+location.search+'#explore');document.title='Snake Menia Premium — 326 Snakes From Around the World';currentDetailId=null;announce('Species profile closed.');});const _cc=$('collectionChip');if(_cc)_cc.addEventListener('click',clearCollection);const _cds=$('countryDirSearch');if(_cds)_cds.addEventListener('input',()=>renderCountryDir(_cds.value));const _gs=$('genusSearch');if(_gs)_gs.addEventListener('input',()=>renderGenus(_gs.value));const _bb=$('bangladeshBtn');if(_bb)_bb.addEventListener('click',()=>{atlasFocus('Bangladesh');selectCountry('Bangladesh');});$('detailDialog').addEventListener('click',e=>{if(e.target===$('detailDialog'))closeDialogEl('detailDialog');});
+const DEFAULT_TITLE='Snake Menia Premium — 4,252 Snakes From Around the World';
+$('closeDialog').addEventListener('click',()=>closeDialogEl('detailDialog'));$('detailDialog').addEventListener('close',()=>{if(location.hash.startsWith('#species/'))history.replaceState(null,'',location.pathname+location.search+'#explore');document.title=DEFAULT_TITLE;currentDetailId=null;announce('Species profile closed.');});const _cc=$('collectionChip');if(_cc)_cc.addEventListener('click',clearCollection);const _cds=$('countryDirSearch');if(_cds)_cds.addEventListener('input',()=>renderCountryDir(_cds.value));const _gs=$('genusSearch');if(_gs)_gs.addEventListener('input',()=>renderGenus(_gs.value));const _bb=$('bangladeshBtn');if(_bb)_bb.addEventListener('click',()=>{atlasFocus('Bangladesh');selectCountry('Bangladesh');});$('detailDialog').addEventListener('click',e=>{if(e.target===$('detailDialog'))closeDialogEl('detailDialog');});
 let searchTimer=null,renderTimer=null;$('search').addEventListener('input',()=>{clearTimeout(renderTimer);renderTimer=setTimeout(()=>{state.limit=12;renderList();},250);clearTimeout(searchTimer);searchTimer=setTimeout(()=>renderSuggest($('search').value),150);});$('search').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();const first=$('searchSuggest')?.querySelector('.suggest-item');if(first)first.focus();}else if(e.key==='Escape'){closeSuggest();}});document.addEventListener('click',e=>{if(!e.target.closest('.collection-toolbar'))closeSuggest();});['familyFilter','regionFilter','countryFilter','categoryFilter','typeFilter','sort'].forEach(id=>$(id).addEventListener('change',()=>{state.limit=12;renderList();}));document.querySelectorAll('.quick-filter').forEach(b=>b.addEventListener('click',()=>{if(!b.dataset.filter)return;setQuickFilter(b.dataset.filter);}));$('reset').addEventListener('click',()=>{$('search').value='';['familyFilter','regionFilter','countryFilter','categoryFilter','typeFilter'].forEach(id=>$(id).value='all');$('sort').value='high';$('countryFilter').dispatchEvent(new Event('change'));clearContinent();setQuickFilter('all');});const _chip=$('continentChip');if(_chip)_chip.addEventListener('click',clearContinent);$('more').addEventListener('click',()=>{renderList(true);});
 $('menuToggle').addEventListener('click',()=>{const nav=$('mainNav'),open=nav.classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(open));$('menuToggle').textContent=open?'×':'☰';});document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>{$('mainNav').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');$('menuToggle').textContent='☰';}));
 window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-window.innerHeight;const p=max>0?window.scrollY/max*100:0;$('scrollProgress').style.width=p+'%';},{passive:true});
-document.querySelectorAll('[data-total]').forEach(x=>x.textContent=SNAKES.length+'+');
+setTotals(null);
 function doRandom(){const s=randomSnake();showSpotlight(s);openDetail(s);}
 // Quiz mode toggle (V6.0, trusted sessions): Practice (local, always) vs
 // Competitive (verified, server session). Injected here so index.html stays
@@ -1068,9 +1093,22 @@ function initLazySections(){
 // Apply a fresh cached live set synchronously (before first paint) when one
 // exists — no network wait. initLiveContent() revalidates it in background.
 if(Sync&&Sync.isConfigured()){try{const cached=Sync.getCachedSpecies();if(cached&&cached.length>=300&&cached.every(s=>s&&s.id&&s.name&&s.scientific)){SNAKES.splice(0,SNAKES.length,...cached);liveSpeciesOn=true;}}catch(e){}}
-initLiveContent();
+const _liveReady=initLiveContent();
 initLazySections();buildAtlas();renderRecent();document.querySelectorAll('.atlas-filter').forEach(b=>b.addEventListener('click',()=>{atlasVenom=b.dataset.venom;document.querySelectorAll('.atlas-filter').forEach(x=>x.classList.toggle('active',x===b));applyAtlasVenom();}));
-fillSelect('familyFilter',SNAKES.map(s=>s.family));fillSelect('regionFilter',SNAKES.map(s=>s.region));fillSelect('categoryFilter',SNAKES.map(s=>s.category));fillSelect('countryFilter',SNAKES.flatMap(s=>s.countries||[]));buildCountryDropdown();animateStats();setupReveal();renderInitial();initAuth();
+fillSelect('familyFilter',SNAKES.map(s=>s.family));fillSelect('regionFilter',SNAKES.map(s=>s.region));fillSelect('categoryFilter',SNAKES.map(s=>s.category));fillSelect('countryFilter',SNAKES.flatMap(s=>s.countries||[]));buildCountryDropdown();animateStats();setupReveal();
+if(Sync&&Sync.isConfigured()){
+  // The live database may still load: keep the "Loading species…" count and
+  // the "…" totals instead of painting the 326 fallback first (it flashes
+  // wrong numbers, then gets replaced). initLiveContent renders the DB grid
+  // or the live whole-set; only if both fail do we paint the local set as a
+  // genuine offline fallback.
+  setTotals(null);
+  const _renderIfEmpty=()=>{if(!$('grid')||!$('grid').children.length){setTotals(SNAKES.length);renderInitial();}};
+  Promise.resolve(_liveReady).then(_renderIfEmpty,_renderIfEmpty);
+}else{
+  setTotals(SNAKES.length);renderInitial();
+}
+initAuth();
 // Auth links (password recovery / email verification) carry tokens in the hash.
 // They must reach auth.html BEFORE the species router ever sees the hash.
 if(location.hash.includes('access_token=')){location.replace('auth.html'+location.hash);}else{const _hm=location.hash.match(/^#species\/([a-z0-9-]+)$/);if(_hm){const _s=SNAKES.find(x=>x.slug===_hm[1]);if(_s)openDetail(_s,true);else if(window.SnakeMeniaPagination)window.SnakeMeniaPagination.fetchSpeciesById(_hm[1]).then(r=>{if(r.ok)openDetail(r.species,true);}).catch(()=>{});}}

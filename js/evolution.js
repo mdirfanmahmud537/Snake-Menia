@@ -1,8 +1,11 @@
 // Evolution Tree — Snake Menia Premium.
 // Builds a family → genus → species tree from the encyclopedia dataset
-// (data.js, 326 species). This is a TAXONOMIC grouping, not a verified
-// evolutionary phylogeny: the dataset holds no divergence dates and no
-// DNA-based relationship data, so none are drawn or dated here.
+// (data.js — the 326 fully profiled species). This is a TAXONOMIC grouping,
+// not a verified evolutionary phylogeny: the dataset holds no divergence
+// dates and no DNA-based relationship data, so none are drawn or dated here.
+// The header totals are the full October 2026 Reptile Database checklist
+// (4,252 species, 35 families, 551 genera); the interactive tree itself
+// draws the 326 profiled species — see the note on the page.
 // CSP-clean: no inline handlers, no inline script/style; DOM built with
 // createElement/textContent only.
 'use strict';
@@ -142,7 +145,7 @@
       if (count) {
         count.textContent = q
           ? visibleSpecies + ' matching species in ' + visibleFamilies + ' families for "' + input.value.trim() + '".'
-          : '326 species in 18 families.';
+          : '326 fully profiled species in 18 families.';
       }
     });
   }
@@ -175,11 +178,16 @@
       if (note) note.textContent = 'Species data could not be loaded, so the tree is unavailable on this visit.';
       return;
     }
-    var st = treeStats(SNAKES);
+    // Header totals are the full October 2026 Reptile Database checklist
+    // (verified: 4,252 rows, 551 distinct genera, 35 families in the live
+    // database). The tree below still draws the 326 fully profiled species
+    // from data.js — treeStats(SNAKES) stays the tree's own count and is
+    // what the tests assert; the page note explains the difference.
+    var CHECKLIST_TOTALS = { families: 35, genera: 551, species: 4252 };
     var set = function (id, value) { var n = document.getElementById(id); if (n) n.textContent = String(value); };
-    set('statFamilies', st.families);
-    set('statGenera', st.genera);
-    set('statSpecies', st.species);
+    set('statFamilies', CHECKLIST_TOTALS.families);
+    set('statGenera', CHECKLIST_TOTALS.genera);
+    set('statSpecies', CHECKLIST_TOTALS.species.toLocaleString('en-US'));
     var data = treeData(SNAKES);
     renderTree(data);
     renderFamilyCards(data);
