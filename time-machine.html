@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://wmoublutvtsfwfudvejl.supabase.co wss://wmoublutvtsfwfudvejl.supabase.co https://api.inaturalist.org https://en.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+  <meta name="theme-color" content="#171310">
+  <meta name="description" content="Snake Time Machine — meet five verified prehistoric snakes, from 13-metre Titanoboa to Wonambi of Ice Age Australia, with cited sources and estimates labelled as estimates. Developed by Md Irfan Mahmud.">
+  <title>Snake Time Machine — Snake Menia Premium</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Snake Time Machine — Snake Menia Premium">
+  <meta property="og:description" content="Five verified prehistoric snakes across 60 million years — every fact cited, every estimate labelled.">
+  <meta property="og:image" content="https://mdirfanmahmud537.github.io/Snake-Menia/og-image.png">
+  <meta name="author" content="Md Irfan Mahmud">
+</head>
+<body class="page-time-machine">
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M39 9C26 1 9 10 13 22c2 7 13 8 22 13 9 5 2 15-9 12-5-1-8-4-9-8"/><circle cx="39" cy="9" r="4"/><circle class="eye" cx="40" cy="8" r="1.2"/></svg></span>
+        <span class="brand-text">SNAKE <b>MENIA</b><small>PREMIUM · THE LIVING SNAKE ENCYCLOPEDIA</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="mainNav"><a href="index.html">Home</a><a href="index.html#explore">Explore</a><a href="venom-lab.html">Venom Lab</a><a href="evolution.html">Evolution Tree</a><a href="time-machine.html" aria-current="page">Time Machine</a><a class="nav-cta" href="index.html#explore"><span>Discover species</span> <span>↗</span></a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro-section container reveal">
+      <div class="section-kicker">SIGNATURE · SNAKE TIME MACHINE</div>
+      <div class="intro-layout">
+        <div><h2>Travel back.<br><em>Meet the giants.</em></h2></div>
+        <div class="intro-text">
+          <p>The encyclopedia's 326 species are all alive today. This page is separate on purpose: five prehistoric snakes, each verified against published sources, spanning about 60 million years — from Titanoboa, the largest snake ever found, to Wonambi, which may have met the first people in Australia.</p>
+          <p class="small-note"><b>Every length here is an estimate</b> from fossil vertebrae, never a measurement of a whole animal — no complete prehistoric snake skeleton exists. Each card separates what the fossils <b>confirm</b> from what scientists <b>estimate</b>, and names its sources.</p>
+        </div>
+      </div>
+      <div class="stats-section" aria-label="Time Machine statistics">
+        <div class="stat-item"><strong>5</strong><span>Prehistoric species</span></div>
+        <div class="stat-item"><strong>3</strong><span>Geological periods</span></div>
+        <div class="stat-item"><strong>~60M</strong><span>Years of history</span></div>
+        <div class="stat-note"><span class="stat-leaf">✳</span><p>Oldest first: Titanoboa,<br><b>about 60 million years ago.</b></p></div>
+      </div>
+    </section>
+
+    <section class="intro-section container reveal" id="periods">
+      <div class="section-kicker">01 / GEOLOGICAL PERIODS</div>
+      <div class="intro-layout"><div><h2>Three chapters<br><em>of deep time.</em></h2></div><div class="intro-text"><p>Filter the timeline by period, or scroll the whole journey from the Paleocene — just after the dinosaurs — to the Ice Age.</p></div></div>
+      <div class="snakebite-grid">
+        <article><b>Paleocene · 66–56 million years ago</b><p>The world just after the dinosaur extinction. Warm, wet rainforests — and Titanoboa, the largest snake ever known.</p></article>
+        <article><b>Eocene · 56–34 million years ago</b><p>A long warm age. Giant constrictors in Argentina, India and Egypt — Madtsoia, Vasuki and Gigantophis.</p></article>
+        <article><b>Pleistocene · 2.6 million–11,700 years ago</b><p>The Ice Age. In Australia, Wonambi — the last of the ancient madtsoiid snakes — hunts at waterholes until about 50,000 years ago.</p></article>
+      </div>
+      <div class="quick-filters" role="group" aria-label="Filter timeline by geological period" id="periodFilters">
+        <button class="quick-filter active" type="button" data-period="all" aria-pressed="true">All periods</button>
+        <button class="quick-filter" type="button" data-period="Paleocene" aria-pressed="false">Paleocene</button>
+        <button class="quick-filter" type="button" data-period="Eocene" aria-pressed="false">Eocene</button>
+        <button class="quick-filter" type="button" data-period="Pleistocene" aria-pressed="false">Pleistocene</button>
+      </div>
+      <p class="small-note" id="tmCount" role="status" aria-live="polite">Showing 5 prehistoric snakes.</p>
+    </section>
+
+    <section class="intro-section container reveal" id="timeline">
+      <div class="section-kicker">02 / THE TIMELINE — OLDEST FIRST</div>
+      <div class="snakebite-grid" id="tmGrid"><article><b>Loading the timeline…</b><p>Prehistoric species are built from the verified fossil record when the page loads.</p></article></div>
+      <p class="small-note">No photographs exist of any prehistoric snake, and this page shows no artist's reconstructions — a drawing would present a guess as a fact. What you see is what the fossils support, in words.</p>
+    </section>
+
+    <section class="intro-section container reveal" id="sizes">
+      <div class="section-kicker">03 / SIZE COMPARISON</div>
+      <div class="intro-layout"><div><h2>How big were they,<br><em>really?</em></h2></div><div class="intro-text"><p>Estimated lengths beside the longest living snake in the encyclopedia. Bars show the middle of each published estimate range — the full range is written next to each bar.</p></div></div>
+      <div id="sizeBars"><p class="small-note">Loading size comparison…</p></div>
+      <p class="small-note" id="modernNote">The longest living snake in this collection is the Reticulated Python (3.0–6.0 m). No living snake has ever been found with a verified length over 9.6 m.</p>
+    </section>
+
+    <section class="intro-section container reveal" id="evidence">
+      <div class="section-kicker">04 / CONFIRMED VS ESTIMATED</div>
+      <div class="intro-layout"><div><h2>How do we know<br><em>any of this?</em></h2></div><div class="intro-text"><p>Snake fossils are almost always just vertebrae and ribs — soft bodies do not fossilize. Everything else is careful inference, and it changes as new fossils are found.</p></div></div>
+      <div class="snakebite-grid">
+        <article><b>What fossils preserve</b><p>Mostly vertebrae, sometimes ribs, rarely skull parts. Titanoboa is known from 186 fossils of about 30 individuals; Gigantophis from only a small number of vertebrae.</p></article>
+        <article><b>How lengths are estimated</b><p>Scientists compare fossil vertebrae with those of living snakes and use regression equations to estimate total length. Different equations give different answers — that is normal, and this page shows the range.</p></article>
+        <article><b>Why estimates change</b><p>Gigantophis was first estimated at 9.3–10.7 m; a 2017 re-study using tail vertebrae revised it to 6.9 ± 0.3 m. Vasuki's range (10.9–15.2 m) likewise comes from two different methods. Old numbers are not hidden — they are the story.</p></article>
+        <article><b>What is not known</b><p>Colour, pattern, exact diet, behaviour and venom (if any) cannot be read from vertebrae. Where a card says "likely" or "thought to have been", that is an inference, not a fossil fact.</p></article>
+      </div>
+    </section>
+
+    <section class="about-section container reveal" id="references">
+      <div class="about-copy">
+        <div class="section-kicker">SOURCES</div>
+        <h2>Read the evidence<br><em>yourself.</em></h2>
+        <p>Every species card links its sources. The core references are the original descriptions and the review literature — not social media, not unsourced lists.</p>
+        <div class="source-list">
+          <a href="https://en.wikipedia.org/wiki/Titanoboa" target="_blank" rel="noopener">Titanoboa — Wikipedia ↗</a>
+          <a href="https://www.britannica.com/animal/Titanoboa" target="_blank" rel="noopener">Titanoboa — Britannica ↗</a>
+          <a href="https://www.si.edu/newsdesk/releases/world-s-largest-snake-discovered-fossilized-rainforest" target="_blank" rel="noopener">Smithsonian — World's largest snake discovered ↗</a>
+          <a href="https://en.wikipedia.org/wiki/Vasuki_indicus" target="_blank" rel="noopener">Vasuki indicus — Wikipedia ↗</a>
+          <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC11549349/" target="_blank" rel="noopener">Datta &amp; Bajpai 2024 — Scientific Reports (open access) ↗</a>
+          <a href="https://en.wikipedia.org/wiki/Gigantophis" target="_blank" rel="noopener">Gigantophis — Wikipedia ↗</a>
+          <a href="https://discovery.ucl.ac.uk/id/eprint/10068314/" target="_blank" rel="noopener">Rio &amp; Mannion 2017 — Gigantophis osteology ↗</a>
+          <a href="https://en.wikipedia.org/wiki/Wonambi" target="_blank" rel="noopener">Wonambi — Wikipedia ↗</a>
+          <a href="https://en.wikipedia.org/wiki/Madtsoia" target="_blank" rel="noopener">Madtsoia — Wikipedia ↗</a>
+        </div>
+        <p class="small-note">Prehistoric species are not part of the 326-species encyclopedia and do not appear in the species library, the Evolution Tree or the Venom Lab. Modern comparisons on this page use the live dataset.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 52 52"><path d="M39 9C26 1 9 10 13 22c2 7 13 8 22 13 9 5 2 15-9 12-5-1-8-4-9-8"/><circle cx="39" cy="9" r="4"/></svg></span><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a><p>Made for curious minds. Built with respect for wildlife.<br><small>Developed by <b>Md Irfan Mahmud</b> · 326 species · 18 families · Photos via iNaturalist &amp; Wikimedia</small><br><span class="sync-badge" role="status">○ Offline encyclopedia — static data</span></p><a href="#top"><span>Back to top</span> ↑</a></div></footer>
+
+  <script defer src="data.js?v=9"></script>
+  <script defer src="js/time-machine.js?v=1"></script>
+</body>
+</html>

@@ -408,6 +408,16 @@ run_v8_chain() { # run_v8_chain <db> — shared by both paths
   echo "--- security audit tests, V8.0 post-020 (grant sweeps + step-function role guards)"
   run_sql "$db" "$TESTS/security_audit_v8_tests.sql"
   check_v8_upgrade "$db"
+  echo "--- migration 021 (media path prefix fix: storage: refs) + prefix tests"
+  run_sql "$db" "$MIG/021_media_path_prefix_fix.sql"
+  echo "--- applying 021 a second time (idempotency)"
+  run_sql "$db" "$MIG/021_media_path_prefix_fix.sql"
+  run_sql "$db" "$TESTS/media_prefix_tests.sql"
+  echo "--- migration 022 (performance indexes for 4,252 species) + index tests"
+  run_sql "$db" "$MIG/022_performance_indexes.sql"
+  echo "--- applying 022 a second time (idempotency)"
+  run_sql "$db" "$MIG/022_performance_indexes.sql"
+  run_sql "$db" "$TESTS/performance_index_tests.sql"
 }
 
 run_fresh() {

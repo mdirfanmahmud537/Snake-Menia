@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' https: data: blob:; font-src https://fonts.gstatic.com; connect-src 'self' https://wmoublutvtsfwfudvejl.supabase.co wss://wmoublutvtsfwfudvejl.supabase.co https://api.inaturalist.org https://en.wikipedia.org https://*.wikimedia.org; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'">
+  <meta name="theme-color" content="#171310">
+  <meta name="description" content="Venom Lab — explore the venom data behind Snake Menia's 326 species: venom types, fang classifications, a venom comparison tool, learning cards and WHO snakebite first aid. Developed by Md Irfan Mahmud.">
+  <title>Venom Lab — Snake Menia Premium</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap">
+  <link rel="stylesheet" href="style.css?v=9">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Venom Lab — Snake Menia Premium">
+  <meta property="og:description" content="Explore venom types, fang classifications and a venom comparison tool built on 326 real species.">
+  <meta property="og:image" content="https://mdirfanmahmud537.github.io/Snake-Menia/og-image.png">
+  <meta name="author" content="Md Irfan Mahmud">
+</head>
+<body class="page-venom-lab">
+  <header class="site-header" id="top">
+    <div class="container nav-wrap">
+      <a class="brand" href="index.html">
+        <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 52 52"><path d="M39 9C26 1 9 10 13 22c2 7 13 8 22 13 9 5 2 15-9 12-5-1-8-4-9-8"/><circle cx="39" cy="9" r="4"/><circle class="eye" cx="40" cy="8" r="1.2"/></svg></span>
+        <span class="brand-text">SNAKE <b>MENIA</b><small>PREMIUM · THE LIVING SNAKE ENCYCLOPEDIA</small></span>
+      </a>
+      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+      <nav class="main-nav" id="mainNav"><a href="index.html">Home</a><a href="index.html#explore">Explore</a><a href="venom-lab.html" aria-current="page">Venom Lab</a><a href="evolution.html">Evolution Tree</a><a href="time-machine.html">Time Machine</a><a class="nav-cta" href="index.html#explore"><span>Discover species</span> <span>↗</span></a></nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="intro-section container reveal">
+      <div class="section-kicker">SIGNATURE · VENOM LAB</div>
+      <div class="intro-layout">
+        <div><h2>Inside the<br><em>venom lab.</em></h2></div>
+        <div class="intro-text">
+          <p>Every number on this page comes from the encyclopedia's own dataset of 326 species — venom types, severity ratings and family counts, computed live from the data. Nothing here is a venom "power ranking": the stars are an educational guide to potential medical severity, not a measured potency score.</p>
+          <p class="small-note">What the dataset does <b>not</b> contain: LD50 values, venom yield per bite, weight, lifespan or reproduction data. This page says so plainly instead of inventing numbers — see <a class="underlined-link" href="#not-included">what is not included</a>.</p>
+        </div>
+      </div>
+      <div class="stats-section" aria-label="Venom statistics">
+        <div class="stat-item"><strong id="statVenomous">189</strong><span>Venomous species</span></div>
+        <div class="stat-item"><strong id="statMild">38</strong><span>Mildly venomous species</span></div>
+        <div class="stat-item"><strong id="statNon">99</strong><span>Non-venomous species</span></div>
+        <div class="stat-note"><span class="stat-leaf">✳</span><p><b id="statVenomousTotal">227</b> of 326 species<br>are venomous or mildly venomous.</p></div>
+      </div>
+      <p class="small-note" id="venomDataNote">Counts are computed from the live dataset when this page loads. If the numbers above ever disagree with the species library, the library is right — please report it.</p>
+    </section>
+
+    <section class="venom-section container reveal" id="venom-types">
+      <div class="section-kicker">01 / VENOM TYPES</div>
+      <div class="venom-heading"><h2>One word.<br><em>Many effects.</em></h2><p>Snake venom is a complex mixture of proteins, enzymes and other molecules. A single species may have several toxin types, and effects can vary by bite and individual. Counts show how many of the 326 species list each type — one species can appear under several types.</p></div>
+      <div class="venom-types" id="venomTypeGrid">
+        <article data-venom-type="Neurotoxic"><span class="venom-symbol">⌁</span><h3>Neurotoxic</h3><p>Affects nerve signalling and can cause weakness or paralysis.</p><small>NERVOUS SYSTEM</small><p><b class="venom-type-count" id="count-neurotoxic">— species</b></p><button class="btn btn-outline" type="button" data-examples="Neurotoxic">Show example species</button><div class="venom-examples" id="examples-neurotoxic" hidden></div></article>
+        <article data-venom-type="Hemotoxic"><span class="venom-symbol">◉</span><h3>Hemotoxic</h3><p>Can affect blood, blood vessels and the body's clotting system.</p><small>BLOOD &amp; VESSELS</small><p><b class="venom-type-count" id="count-hemotoxic">— species</b></p><button class="btn btn-outline" type="button" data-examples="Hemotoxic">Show example species</button><div class="venom-examples" id="examples-hemotoxic" hidden></div></article>
+        <article data-venom-type="Cytotoxic"><span class="venom-symbol">✳</span><h3>Cytotoxic</h3><p>Damages cells and may cause pain, swelling or local tissue injury.</p><small>CELLS &amp; TISSUE</small><p><b class="venom-type-count" id="count-cytotoxic">— species</b></p><button class="btn btn-outline" type="button" data-examples="Cytotoxic">Show example species</button><div class="venom-examples" id="examples-cytotoxic" hidden></div></article>
+        <article data-venom-type="Myotoxic"><span class="venom-symbol">≈</span><h3>Myotoxic</h3><p>Damages muscle cells and may lead to muscle breakdown.</p><small>MUSCLE TISSUE</small><p><b class="venom-type-count" id="count-myotoxic">— species</b></p><button class="btn btn-outline" type="button" data-examples="Myotoxic">Show example species</button><div class="venom-examples" id="examples-myotoxic" hidden></div></article>
+        <article data-venom-type="Procoagulant"><span class="venom-symbol">⊕</span><h3>Procoagulant</h3><p>Disrupts normal clotting, sometimes causing clotting-factor depletion.</p><small>CLOTTING PATHWAYS</small><p><b class="venom-type-count" id="count-procoagulant">— species</b></p><button class="btn btn-outline" type="button" data-examples="Procoagulant">Show example species</button><div class="venom-examples" id="examples-procoagulant" hidden></div></article>
+        <article data-venom-type="Anticoagulant"><span class="venom-symbol">⊖</span><h3>Anticoagulant</h3><p>Interferes with normal blood clot formation.</p><small>CLOTTING PATHWAYS</small><p><b class="venom-type-count" id="count-anticoagulant">— species</b></p><button class="btn btn-outline" type="button" data-examples="Anticoagulant">Show example species</button><div class="venom-examples" id="examples-anticoagulant" hidden></div></article>
+      </div>
+      <p class="small-note"><b id="count-other">—</b> venomous or mildly venomous species do not fit one of the six types above: their venom is described in the dataset as mild (for example "Mild venom (Duvernoy's gland)") or as "effects not well characterized in humans". They are counted here, not hidden — but no effect is claimed for them beyond what the data says.</p>
+      <div class="rating-explainer"><div><span class="section-kicker">HOW TO READ THE STARS</span><h3>Potential medical severity<br><em>not a venom power score.</em></h3><p>Stars are an educational editorial guide to potential severity in humans. They are not an official scientific scale, a measured venom-potency ranking or a prediction of what will happen after a bite.</p></div><div class="rating-scale"><div><span>★★★★★</span><b>5 · Very high potential severity</b></div><div><span>★★★★☆</span><b>4 · High potential severity</b></div><div><span>★★★☆☆</span><b>3 · Medically significant potential</b></div><div><span>★★☆☆☆</span><b>2 · Usually limited effects</b></div><div><span>★☆☆☆☆</span><b>1 · Low / poorly characterized effects</b></div><div><span>☆☆☆☆☆</span><b>0 · Non-venomous</b></div></div></div>
+    </section>
+
+    <section class="intro-section container reveal" id="fangs">
+      <div class="section-kicker">02 / VENOM DELIVERY</div>
+      <div class="intro-layout"><div><h2>How venom<br><em>is delivered.</em></h2></div><div class="intro-text"><p>Fang type is a family-level trait described in the encyclopedia's family cards. Only the families below are classified here — for the rest, the honest answer is that the dataset does not classify fangs, so this page does not guess. Venom delivery anatomy diagrams do not exist in the project yet; this table is the text-based version.</p></div></div>
+      <table class="compare-table" id="fangTable">
+        <thead><tr><th>Family</th><th>Species</th><th>Venomous</th><th>Mildly venomous</th><th>Non-venomous</th><th>Typical fangs</th></tr></thead>
+        <tbody id="fangTableBody"><tr><td colspan="6">Loading family data…</td></tr></tbody>
+      </table>
+      <p class="small-note">Fang descriptions for Elapidae, Viperidae, Colubridae, Pythonidae and Boidae come from the family cards on the home page. "Typical" means the usual pattern for the family — individual species can differ, and the species profiles are the authority.</p>
+    </section>
+
+    <section class="intro-section container reveal" id="compare">
+      <div class="section-kicker">03 / VENOM COMPARISON</div>
+      <div class="intro-layout"><div><h2>Compare two<br><em>snakes' venom.</em></h2></div><div class="intro-text"><p>Pick any two species and compare what the dataset actually records: severity rating, venom types, status, family, typical length and native range. A higher star rating means higher potential medical severity — never a "better" snake, and never a prediction of a bite outcome.</p></div></div>
+      <div class="collection-toolbar reveal">
+        <div class="toolbar-selects">
+          <label><span>SNAKE A</span><select id="compareA" aria-label="First snake to compare"></select></label>
+          <label><span>SNAKE B</span><select id="compareB" aria-label="Second snake to compare"></select></label>
+        </div>
+        <div class="quiz-setup">
+          <button class="btn btn-primary" id="compareBtn" type="button">⚖ Compare venom</button>
+          <button class="btn btn-outline" id="compareSwap" type="button">⇄ Swap</button>
+        </div>
+      </div>
+      <div id="compareResult" aria-live="polite"><p class="small-note">Choose two snakes and press "Compare venom".</p></div>
+    </section>
+
+    <section class="intro-section container reveal" id="learn">
+      <div class="section-kicker">04 / LEARN THE TYPES</div>
+      <div class="intro-layout"><div><h2>Test yourself.<br><em>Venom flashcards.</em></h2></div><div class="intro-text"><p>Six cards, one per venom type. Read the question, try to answer, then reveal the effect — each card names the highest-rated species in the collection with that venom type, so you can open its profile and read more.</p><div class="quiz-setup"><button class="btn btn-outline" id="revealAllCards" type="button">Reveal all answers</button><button class="btn btn-outline" id="hideAllCards" type="button">Hide all answers</button></div></div></div>
+      <div class="snakebite-grid" id="flashcards"><article><b>Loading cards…</b><p>Venom learning cards are built from the dataset when the page loads.</p></article></div>
+      <p class="small-note">Want a scored quiz? The <a class="underlined-link" href="index.html#quiz">Snake Quiz on the home page</a> includes venom questions with explanations.</p>
+    </section>
+
+    <section class="snakebite-section container reveal" id="snakebite">
+      <div class="section-kicker">SNAKEBITE AWARENESS</div>
+      <div class="intro-layout"><div><h2>Respect, don't fear.<br><em>Know what to do.</em></h2></div><div class="intro-text"><p>Most snakes avoid people. A bite is a medical emergency — but panic and wrong first aid make it worse. These steps follow World Health Organization guidance.</p></div></div>
+      <div class="snakebite-grid"><article><b>1 · Stay calm, move away</b><p>Move away from the snake. Keep the bitten limb still and below heart level. Do not try to catch or kill the snake — a photo from a safe distance is enough for identification.</p></article><article><b>2 · Call for help fast</b><p>Go to the nearest hospital immediately. Note the time of the bite and any symptoms. In Bangladesh call 999 for emergency help.</p></article><article><b>3 · Do NOT do this</b><p>No tourniquets, no cutting, no sucking the wound, no ice, no herbal remedies, no alcohol. These cause harm and delay real treatment.</p></article><article><b>4 · Antivenom works</b><p>Antivenom is the only proven treatment for serious envenoming and is given in hospitals. Never buy or inject antivenom yourself.</p></article></div>
+      <p class="snakebite-note">Sources: <a href="https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming" target="_blank" rel="noopener">WHO — Snakebite envenoming ↗</a> · <a href="https://www.who.int/publications/i/item/9789241514693" target="_blank" rel="noopener">WHO — Guidelines for the management of snakebites ↗</a>. Venom ratings on this site are an educational guide, never a guarantee of safety.</p>
+    </section>
+
+    <section class="intro-section container reveal" id="not-included">
+      <div class="section-kicker">05 / WHAT IS NOT INCLUDED</div>
+      <div class="intro-layout"><div><h2>Honest gaps.<br><em>Not hidden gaps.</em></h2></div><div class="intro-text"><p>These are the venom numbers visitors most often ask for. The dataset does not contain them, so this lab does not show them:</p></div></div>
+      <div class="snakebite-grid">
+        <article><b>LD50 values</b><p>Lethal-dose figures are not in the dataset. No LD50 number appears anywhere on this site, and none is estimated here.</p></article>
+        <article><b>Venom yield per bite</b><p>How much venom a snake delivers in a bite is not recorded in the dataset and varies by bite — it is not shown.</p></article>
+        <article><b>Weight · lifespan · reproduction</b><p>The dataset has no weight, lifespan or reproduction fields. Length is the only size field, given as a range (for example "1.8–2.5 m").</p></article>
+        <article><b>Venom extraction</b><p>Instructions for extracting venom or experimenting with it are never published here. Handling any venomous snake is dangerous and forbidden in the safety guidance below.</p></article>
+      </div>
+    </section>
+
+    <section class="safety-section"><div class="container safety-inner"><div class="safety-icon">!</div><div><span class="section-kicker">A NOTE ON SAFETY</span><h2>Admire. Don't approach.</h2><p>Never handle an unknown snake or use this website to identify a snake in an emergency. Keep a safe distance. Any suspected venomous bite requires urgent medical care. Non-venomous snakes can also bite and cause injury.</p></div><a href="https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming" target="_blank" rel="noopener">WHO safety information ↗</a></div></section>
+
+    <section class="about-section container reveal" id="references">
+      <div class="about-copy">
+        <div class="section-kicker">REFERENCES</div>
+        <h2>Where the venom<br><em>information comes from.</em></h2>
+        <p>Venom types and severity ratings are the encyclopedia's own curated summaries for each of the 326 species; every species profile links its own scientific references. First aid follows WHO guidance.</p>
+        <div class="source-list"><a href="https://www.who.int/news-room/fact-sheets/detail/snakebite-envenoming" target="_blank" rel="noopener">World Health Organization — Snakebite envenoming ↗</a><a href="https://www.who.int/publications/i/item/9789241514693" target="_blank" rel="noopener">WHO — Guidelines for the management of snakebites ↗</a><a href="https://reptile-database.reptarium.cz/" target="_blank" rel="noopener">The Reptile Database ↗</a><a href="index.html#venom-guide">Venom guide on the home page ↗</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer"><div class="container footer-inner"><a class="brand footer-brand" href="index.html"><span class="brand-mark"><svg viewBox="0 0 52 52"><path d="M39 9C26 1 9 10 13 22c2 7 13 8 22 13 9 5 2 15-9 12-5-1-8-4-9-8"/><circle cx="39" cy="9" r="4"/></svg></span><span class="brand-text">SNAKE <b>MENIA</b><small>THE LIVING SNAKE ENCYCLOPEDIA</small></span></a><p>Made for curious minds. Built with respect for wildlife.<br><small>Developed by <b>Md Irfan Mahmud</b> · 326 species · 18 families · Photos via iNaturalist &amp; Wikimedia</small><br><span class="sync-badge" role="status">○ Offline encyclopedia — static data</span></p><a href="#top"><span>Back to top</span> ↑</a></div></footer>
+
+  <script defer src="data.js?v=9"></script>
+  <script defer src="js/venom-lab.js?v=1"></script>
+</body>
+</html>

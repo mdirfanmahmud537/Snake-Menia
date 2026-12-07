@@ -10,7 +10,9 @@
 //   ONLY caches with the snake-menia- prefix. Other apps' caches are untouched.
 // - Navigation requests are network-first and fall back to the precached
 //   offline.html (never index.html, never HTML for a non-HTML request).
-// - Runtime cache is capped at 100 entries (oldest evicted first).
+// - Runtime cache is capped at 300 entries (oldest evicted first).
+//   Track C raised it from 100: at 4,252 species the photo cache would
+//   churn constantly at 100 (every card photo evicting another).
 // - All cache.put operations are tracked inside event.waitUntil — no floating
 //   promises.
 //
@@ -18,6 +20,17 @@
 // asset. Also bump the ?v= query strings in index.html to match.
 // (V8.0 final pass: unified to v8.0.0. The value must
 // stay plain semver vX.Y.Z: tests/pwa.test.js asserts that shape.)
+// v8.0.3 (2026-12-06, Phase 2): Supabase JS is now bundled locally
+// (supabase/supabase.js, vendored 2.120.0) and the Capacitor bridge
+// (js/capacitor.js) is precached, so both load offline.
+// v8.0.4 (2026-12-07, Track C): the paginated loader (supabase/pagination.js),
+// the dynamic species template (species/index.html) and the offline-pack
+// manifest (packs/manifest.json) are precached so DB-first browsing works
+// offline; the runtime cache cap rises 100 -> 300 entries (photos for the
+// 4,252 set would evict constantly at 100 — ~15-45 MB worst case, well
+// inside normal browser storage).
+// v8.0.2 (2026-12-06, Phase 1): the country-dropdown fix (3b5f548) and the
+// media-prefix fix (021) changed precached files, so the version bumps.
 // v8.0.1 (2026-12-03): the Google-sign-in hiding fix (afb8c2a) changed
 // precached files (script.js, auth.html, index.html) but did NOT bump this
 // version, so browsers kept the old service worker and its v8.0.0 cache and
@@ -25,11 +38,11 @@
 // Apple/Amazon buttons) long after the fix was pushed. The worker only
 // updates when sw.js itself changes, so EVERY release that touches a
 // precached asset must bump this — no exceptions.
-const CACHE_VERSION = 'v8.0.1';
+const CACHE_VERSION = 'v8.0.4';
 const CACHE_PREFIX = 'snake-menia-';
 const STATIC_CACHE = 'snake-menia-v4-static-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'snake-menia-v4-runtime-' + CACHE_VERSION;
-const RUNTIME_MAX_ENTRIES = 100;
+const RUNTIME_MAX_ENTRIES = 300;
 const MAX_CACHEABLE_BYTES = 5 * 1024 * 1024; // 5 MB — never cache anything larger
 
 // Revision-aware precache. The ?v=9 strings MUST match the HTML pages exactly.
@@ -63,6 +76,18 @@ const PRECACHE_URLS = [
   './install.html',
   './supabase/config.js',
   './supabase/auth.js',
+  // Phase 2: the vendored Supabase UMD + the Capacitor bridge are same-origin
+  // public assets — precache them so auth + native wiring work offline.
+  './supabase/supabase.js',
+  './js/capacitor.js',
+  // Track C: the DB-first paginated loader + the dynamic species template
+  // + the offline-pack manifest, so paginated browsing and per-family
+  // offline packs work without a network round-trip. The 404 redirect
+  // (js/404.js) sends missing species URLs to the dynamic template.
+  './supabase/pagination.js?v=9',
+  './species/index.html',
+  './js/404.js',
+  './packs/manifest.json',
   // Self-hosted atlas (V8.0): local Leaflet + atlas module + Natural Earth
   // GeoJSON. No tile server, no API key — these are same-origin public
   // assets, safe to precache for offline map use.
@@ -84,6 +109,41 @@ const PRECACHE_URLS = [
   './js/language-selector.js?v=9',
   './locales/en.json',
   './locales/bn.json',
+  // Round 2 Universe pages (Phases 5-7) and the Phase 3 page scripts that
+  // replaced inline script blocks: precache them so the pages work
+  // offline on first visit. Script URLs match the src attributes in the
+  // pages exactly (the ?v=1 and unversioned strings are per-page, by design).
+  './battle.html',
+  './js/battle.js?v=1',
+  './venom-lab.html',
+  './js/venom-lab.js?v=1',
+  './evolution.html',
+  './js/evolution.js?v=1',
+  './time-machine.html',
+  './js/time-machine.js?v=1',
+  './museum.html',
+  './js/museum.js',
+  './ecosystem.html',
+  './js/ecosystem.js',
+  './myths.html',
+  './js/myths.js',
+  './passport.html',
+  './js/passport.js',
+  './ai-scanner.html',
+  './js/ai-scanner.js',
+  './anatomy.html',
+  './js/anatomy.js',
+  './leaderboard.html',
+  './js/leaderboard.js',
+  './js/font-loader.js',
+  './js/auth-check.js',
+  './js/auth-page.js',
+  './js/nav-toggle.js',
+  './js/install-page.js',
+  // Passport and dashboard offline auth: the Supabase sync module and the
+  // site config the passport page loads (config.js and auth.js are above).
+  './supabase/sync.js?v=9',
+  './supabase/site_config.js',
 ];
 
 const OFFLINE_URL = new URL('./offline.html', self.location.href).href;

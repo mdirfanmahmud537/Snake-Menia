@@ -61,8 +61,9 @@ async function run() {
   c.check('script.js requests no 400/800/1200px thumbs', !NON_STANDARD.test(scriptSrc), (scriptSrc.match(/\/\d+px-/g) || []).slice(0, 5).join(', '));
 
   // 17. Generated species pages use standard widths only.
+  // (Track C: species/index.html is the dynamic template, not a species page.)
   {
-    const pages = fs.readdirSync(path.join(DIR, 'species')).filter((f) => f.endsWith('.html'));
+    const pages = fs.readdirSync(path.join(DIR, 'species')).filter((f) => f.endsWith('.html') && f !== 'index.html');
     const bad = [];
     for (const f of pages) {
       const text = fs.readFileSync(path.join(DIR, 'species', f), 'utf8');

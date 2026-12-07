@@ -21,8 +21,11 @@ async function run() {
   const slugs = SNAKES.map((s) => s.slug);
 
   // 1. File counts + slug/file bijection
-  const files = fs.readdirSync(path.join(DIR, 'species')).filter((f) => f.endsWith('.html'));
+  // (Track C: species/index.html is the dynamic template for the 4,252
+  // species — it is NOT a static species page and is excluded here.)
+  const files = fs.readdirSync(path.join(DIR, 'species')).filter((f) => f.endsWith('.html') && f !== 'index.html');
   c.check('exactly 326 species pages', files.length === 326, String(files.length));
+  c.check('species/index.html (dynamic template) exists', fs.existsSync(path.join(DIR, 'species', 'index.html')));
   const fileSlugs = new Set(files.map((f) => f.replace(/\.html$/, '')));
   c.check('every slug has a page', slugs.every((s) => fileSlugs.has(s)));
   c.check('no orphan pages (every file maps to a slug)', files.every((f) => slugs.includes(f.replace(/\.html$/, ''))));

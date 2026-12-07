@@ -633,6 +633,44 @@ async function run() {
       nf.ok === false && /functions-unavailable/.test(nf.error || ''), JSON.stringify(nf));
   }
 
+  // ---- Track C: writeCache refuses a set too large to persist ----
+  // At 326 species the serialized set is ~700 KB and persists. At 4,252
+  // it is ~9 MB — past the ~5 MB localStorage quota — so storeSet() would
+  // silently fall back to the in-memory shim (lost on reload) and every
+  // load would refetch the whole table. writeCache must return false and
+  // leave the previous cache untouched instead.
+  {
+    const { window, Sync } = bootSync(mockAuth(false, null));
+    const I = Sync._internals;
+    const makeRow = (i, noteLen) => ({
+      id: 'species-' + i, slug: 'species-' + i, name: 'Species ' + i,
+      scientific: 'Genus species' + i, rating: 3, ratingLabel: 'Medically significant',
+      venom: ['Neurotoxic'], note: 'n'.repeat(noteLen), family: 'Elapidae',
+      category: 'Land snake', region: 'Asia', habitat: 'Forest', diet: 'Rodents',
+      behavior: 'Nocturnal', status: 'Venomous', length: '1-2 m', activity: 'Nocturnal',
+      conservation: 'Least Concern', countries: ['India'], continents: ['Asia'],
+      image: null, references: [], altNames: [], bangla: null,
+      lastReviewed: '2026-12-01', verification: 'editorial',
+    });
+    const small = Array.from({ length: 326 }, (_, i) => makeRow(i, 120));
+    const smallBytes = JSON.stringify(small).length;
+    c.check('326-row set serializes under the writeCache cap (' + I.WRITE_CACHE_MAX_BYTES + ' B)',
+      smallBytes < I.WRITE_CACHE_MAX_BYTES, smallBytes + ' bytes');
+    c.check('writeCache persists the 326-row set (returns true)',
+      I.writeCache(small, 7) === true && window.localStorage.getItem(I.CACHE_KEY) !== null);
+    const cachedSmall = I.readCache();
+    c.check('readCache returns the persisted 326-row set',
+      cachedSmall && cachedSmall.species.length === 326 && cachedSmall.version === 7);
+    const big = Array.from({ length: 4252 }, (_, i) => makeRow(i, 300));
+    const bigBytes = JSON.stringify(big).length;
+    c.check('4,252-row set serializes OVER the writeCache cap (the Track C breaking point)',
+      bigBytes > I.WRITE_CACHE_MAX_BYTES, bigBytes + ' bytes');
+    c.check('writeCache refuses the 4,252-row set (returns false) and leaves the 326 cache untouched',
+      I.writeCache(big, 8) === false &&
+      JSON.parse(window.localStorage.getItem(I.CACHE_KEY)).species.length === 326 &&
+      JSON.parse(window.localStorage.getItem(I.CACHE_KEY)).version === 7);
+  }
+
   console.log(`\nSync suite: ${c.pass} passed, ${c.fail} failed`);
   return { pass: c.pass, fail: c.fail };
 }

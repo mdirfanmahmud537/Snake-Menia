@@ -78,7 +78,9 @@ async function run() {
   check('inline 503 fallback if offline.html itself is missing from cache', sw.includes('status: 503'));
   check('404 navigation serves cached 404.html', sw.includes("status === 404") && sw.includes('./404.html'));
   check('failed non-HTML requests get a typed empty 404, never HTML', sw.includes('errorResponseFor') && sw.includes("Content-Type': types[request.destination]"));
-  check('runtime cache capped at 100 entries with oldest-first eviction', sw.includes('RUNTIME_MAX_ENTRIES = 100') && sw.includes('keys.slice(0, keys.length - RUNTIME_MAX_ENTRIES)'));
+  // (Track C: raised 100 -> 300 — at 4,252 species the photo cache would
+  // churn constantly at 100 entries; ~15-45 MB worst case.)
+  check('runtime cache capped at 300 entries with oldest-first eviction', sw.includes('RUNTIME_MAX_ENTRIES = 300') && sw.includes('keys.slice(0, keys.length - RUNTIME_MAX_ENTRIES)'));
   check('5 MB size cap on cached responses', sw.includes('MAX_CACHEABLE_BYTES = 5 * 1024 * 1024'));
   check('never caches set-cookie / cookie|authorization vary responses', sw.includes("vary.includes('cookie')") && sw.includes("vary.includes('authorization')") && sw.includes("headers.get('set-cookie')"));
   check('strict cross-origin allowlist (wikimedia/inat/google fonts only — no unpkg since V8.0 self-hosted Leaflet)', sw.includes('wikimedia') && sw.includes('inaturalist') && !sw.includes('unpkg') && sw.includes('fonts\\.googleapis') && sw.includes('fonts\\.gstatic') && sw.includes('CROSS_ORIGIN_ALLOWLIST'));
@@ -104,7 +106,13 @@ async function run() {
   const off = read('offline.html');
   const externalRefs = [...off.matchAll(/(?:src|href)\s*=\s*"https?:[^"]*"/g)].map((x) => x[0]);
   check('offline.html references no external (non-precached) assets', externalRefs.length === 0, externalRefs.join(', '));
-  check('offline.html has Back link + Try again (location.reload)', off.includes('href="./"') && off.includes('location.reload()'));
+  // Phase 3 (CSP): the Try-again handler moved out of the inline onclick
+  // into js/language-selector.js (which offline.html loads AND sw.js
+  // precaches, so the button works on a first offline visit).
+  const langSel = read('js/language-selector.js');
+  check('offline.html has Back link + Try again (retryBtn wired in language-selector.js)',
+    off.includes('href="./"') && off.includes('id="retryBtn"')
+    && langSel.includes("getElementById('retryBtn')") && langSel.includes('location.reload()'));
   check('offline.html honestly states what works offline (data.js cached)', /species data file is saved|data\.js/i.test(off) && off.includes('Works offline'));
 
   // 7. Page wiring (script.js + index.html + install.html)
@@ -115,7 +123,11 @@ async function run() {
   check('script.js online/offline indicator wired (updateNet + events)', script.includes('function updateNet()') && script.includes("addEventListener('online'") && script.includes("addEventListener('offline'") && script.includes('updateNet();'));
   check('index.html has install button + net status + manifest link', indexHtml.includes('id="installBtn"') && indexHtml.includes('id="netStatus"') && indexHtml.includes('manifest.webmanifest'));
   const installHtml = read('install.html');
-  check('install.html wires beforeinstallprompt + standalone + appinstalled', installHtml.includes('beforeinstallprompt') && installHtml.includes('display-mode: standalone') && installHtml.includes('appinstalled'));
+  // Phase 3 (CSP): the install wiring moved from an inline <script> into
+  // js/install-page.js, which install.html loads.
+  const installJs = read('js/install-page.js');
+  check('install.html wires beforeinstallprompt + standalone + appinstalled (via js/install-page.js)',
+    installHtml.includes('js/install-page.js') && installJs.includes('beforeinstallprompt') && installJs.includes('display-mode: standalone') && installJs.includes('appinstalled'));
 
   // 8. Live HTTP checks against a local static server
   const server = spawn('python3', ['-m', 'http.server', String(PORT), '--directory', DIR], { stdio: 'ignore' });

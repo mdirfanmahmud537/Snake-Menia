@@ -13,9 +13,11 @@
 //   * species_images: id, species_id, url, credit, license, source_url,
 //     is_primary, sort_order, UNIQUE(species_id, url).
 //   * species_references: id, species_id, title, url, source, verified_at.
-//     NOTE: the seed file inserts ZERO references (2026-12-01), so the live
-//     fetch enriches references from static data.js until an admin adds
-//     real ones. Same for fields the schema has no column for at all:
+//     NOTE: the 002_species.sql seed inserts ZERO references (2026-12-01);
+//     references come from scripts/generated_references.sql (978 refs,
+//     applied after the base seeds). Where the DB has no references for a
+//     species, the live fetch enriches them from static data.js. Same for
+//     fields the schema has no column for at all:
 //     altNames, bangla, mediaType. Those come from data.js by slug.
 //   * species_countries (species_id, country_code) + countries
 //     (code, name, continent) — continents are DERIVED from the DB links.
@@ -51,6 +53,15 @@
   var CACHE_KEY = 'snake-menia-published-cache';
   var CACHE_TTL_MS = 24 * 60 * 60 * 1000; // 24h
   var PAGE_SIZE = 1000; // PostgREST default max-rows; species fit in one page today
+  // Track C (2026-12-07): the whole-set cache has a hard size ceiling.
+  // At 326 species the serialized set is ~700 KB and persists fine. At
+  // 4,252 species it serializes to ~9 MB — past the ~5 MB localStorage
+  // quota — so storeSet() would silently fall back to the in-memory shim
+  // (lost on reload) and every load would refetch the whole table. A set
+  // that cannot persist is never written: the caller (supabase/pagination.js
+  // primePageCache) stores page 1 instead, and the paginated loader serves
+  // the rest. WRITE_CACHE_MAX_BYTES stays well under the quota.
+  var WRITE_CACHE_MAX_BYTES = 1500000; // 1.5 MB
   // V6.0: there is NO minimum-count gate any more. The old MIN_LIVE_SPECIES
   // (300) rejected a legitimately archived-down dataset. Integrity is now
   // versioned — see validatePublishedSet() below.
@@ -266,8 +277,15 @@
   function isFreshCache(c) {
     return !!c && typeof c.fetchedAt === 'number' && (Date.now() - c.fetchedAt) < CACHE_TTL_MS;
   }
+  // Returns true when the set was persisted, false when it was too large
+  // to persist (Track C: the 4,252-row set is ~9 MB — see
+  // WRITE_CACHE_MAX_BYTES). Callers must not treat false as an error:
+  // the live set itself is still valid; only the offline copy is skipped.
   function writeCache(species, version) {
-    storeSet(CACHE_KEY, JSON.stringify({ version: version === undefined ? null : version, fetchedAt: Date.now(), species: species }));
+    var payload = JSON.stringify({ version: version === undefined ? null : version, fetchedAt: Date.now(), species: species });
+    if (payload.length > WRITE_CACHE_MAX_BYTES) return false;
+    storeSet(CACHE_KEY, payload);
+    return true;
   }
   function invalidateCache() { storeRemove(CACHE_KEY); return true; }
 
@@ -354,7 +372,12 @@
         .filter(validSpecies);
       var check = validatePublishedSet(publishedRows, species, versionRes);
       if (!check.ok) return err(check.reason);
-      writeCache(species, version);
+      // Track C: a set too large to persist (4,252 rows) is NOT written to
+      // the whole-set cache — instead page 1 is primed in the paginated
+      // loader's bounded page cache, so the offline story still works.
+      if (!writeCache(species, version) && typeof window !== 'undefined' && window.SnakeMeniaPagination) {
+        try { window.SnakeMeniaPagination.primePageCache(species, species.length); } catch (e) { /* priming is best-effort */ }
+      }
       return { ok: true, species: species, version: version, source: 'live', dropped: check.dropped };
     } catch (e) {
       return err('fetch-failed: ' + failMsg(e));
@@ -1357,7 +1380,7 @@
     markNotificationsRead: markNotificationsRead,
     // Test-only internals (pure functions; no network, no DOM beyond storage).
     _internals: {
-      CACHE_KEY: CACHE_KEY, CACHE_TTL_MS: CACHE_TTL_MS,
+      CACHE_KEY: CACHE_KEY, CACHE_TTL_MS: CACHE_TTL_MS, WRITE_CACHE_MAX_BYTES: WRITE_CACHE_MAX_BYTES,
       validatePublishedSet: validatePublishedSet,
       mapSpeciesRow: mapSpeciesRow, validSpecies: validSpecies,
       mergeIdLists: mergeIdLists, mergeCollections: mergeCollections,

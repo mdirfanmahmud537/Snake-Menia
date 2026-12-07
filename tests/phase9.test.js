@@ -70,6 +70,37 @@ async function run() {
   // 6. No inline onerror handlers (CSP-safe)
   c.check('no inline onerror handlers in index.html', !/onerror=/.test(indexHtml));
 
+  // 6b. CSP has no 'unsafe-inline' anywhere it is served (Phase 3).
+  // The policy is tightened in the meta tag of every root page, in
+  // _headers, in the species-page generator, and therefore in every
+  // generated species page — and the index meta CSP must stay
+  // byte-identical to the _headers CSP.
+  {
+    const cspFiles = ['index.html', 'auth.html', '404.html', 'admin.html', 'community.html', 'dashboard.html', 'guidelines.html', 'install.html', 'messages.html', 'offline.html', 'privacy.html', '_headers', 'scripts/generate_species_pages.js'];
+    const bad = cspFiles.filter((f) => fs.readFileSync(path.join(DIR, f), 'utf8').includes("'unsafe-inline'"));
+    c.check("no 'unsafe-inline' in any root page, _headers or the species generator", bad.length === 0, bad.join(', '));
+    const speciesSample = fs.readFileSync(path.join(DIR, 'species', 'king-cobra.html'), 'utf8');
+    c.check("no 'unsafe-inline' in a sample species page", !speciesSample.includes("'unsafe-inline'"));
+    const metaCsp = (indexHtml.match(/Content-Security-Policy" content="([^"]*)"/) || [])[1];
+    const headersSrc = fs.readFileSync(path.join(DIR, '_headers'), 'utf8');
+    const headerCsp = (headersSrc.match(/Content-Security-Policy: (.*)/) || [])[1];
+    c.check('index.html meta CSP is byte-identical to the _headers CSP',
+      !!metaCsp && !!headerCsp && metaCsp === headerCsp.trim(),
+      'meta=' + metaCsp + ' header=' + headerCsp);
+    // No inline <script>, <style>, style="..." or on*= handler attributes
+    // in any served root page (the JSON-LD <script type=> in species pages
+    // is not an executable inline script and is out of scope here).
+    const dirty = ['index.html', 'auth.html', '404.html', 'admin.html', 'community.html', 'dashboard.html', 'guidelines.html', 'install.html', 'messages.html', 'offline.html', 'privacy.html'].filter((f) => {
+      const s = fs.readFileSync(path.join(DIR, f), 'utf8');
+      return /<script>/.test(s) || /<style>/.test(s) || / style="/.test(s) || /\son\w+="[^"]*"/.test(s);
+    });
+    c.check('no inline <script>, <style>, style="..." or on*= handlers in root pages', dirty.length === 0, dirty.join(', '));
+    // No inline style="..." built by JS template strings either.
+    const atlasSrc = fs.readFileSync(path.join(DIR, 'js/atlas.js'), 'utf8');
+    c.check('no inline style="..." built by JS (script.js / js/atlas.js)',
+      !/style="/.test(scriptSrc) && !/style="/.test(atlasSrc));
+  }
+
   // 7. Search debounce: no instant render, renders after ~250ms
   {
     const { window, document } = boot();

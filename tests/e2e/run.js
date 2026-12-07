@@ -708,12 +708,12 @@ async function run() {
     check('csp: blob: image loads under the page CSP (no violation)', blobOk.loaded && blobOk.naturalWidth === 1 && blobOk.isBlob && cspHits.length === 0,
       JSON.stringify(blobOk) + ' violations=' + cspHits.join(';'));
     // (c) Community upload widget, CONFIGURED, against a MOCKED Supabase
-    // client. The sandbox browser cannot load the supabase-js CDN (it fails
-    // there), so the full select → preview → upload → remove flow is
-    // verified with a test double installed before any page script runs
-    // (addInitScript) and the real CDN URL routed away, so the mock can
-    // never be replaced by the live library. No live upload happens and
-    // none is claimed: the mock records every upload call for assertion.
+    // client. The full select → preview → upload → remove flow is verified
+    // with a test double installed before any page script runs
+    // (addInitScript) and the real Supabase library (local bundle) routed
+    // away, so the mock can never be replaced by the live library. No live
+    // upload happens and none is claimed: the mock records every upload
+    // call for assertion.
     // The unconfigured "needs a connected account" path is covered by the
     // jsdom auth + community suites; this flow covers the configured widget
     // code (preview, quota check, EXIF strip via the real canvas, uuid
@@ -727,11 +727,11 @@ async function run() {
       const upCtx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
       const upErrors = [];
       upCtx.on('pageerror', (e) => upErrors.push(String(e)));
-      // Never let the real CDN library load in this context: the mock below
+      // Never let the real Supabase library load in this context: the mock below
       // must be the only `window.supabase` the page ever sees.
       await upCtx.route('**/*', (route) => {
         const u = route.request().url();
-        if (/cdn\.jsdelivr\.net/.test(u)) return route.abort();
+        if (/(cdn\.jsdelivr\.net|supabase\/supabase\.js)/.test(u)) return route.abort();
         return route.continue();
       });
       await upCtx.addInitScript(() => {
@@ -845,7 +845,7 @@ async function run() {
       feedCtx.on('pageerror', (e) => feedErrors.push(String(e)));
       await feedCtx.route('**/*', (route) => {
         const u = route.request().url();
-        if (/cdn\.jsdelivr\.net/.test(u)) return route.abort();
+        if (/(cdn\.jsdelivr\.net|supabase\/supabase\.js)/.test(u)) return route.abort();
         return route.continue();
       });
       await feedCtx.addInitScript(() => {
@@ -931,7 +931,7 @@ async function run() {
       hangCtx.on('pageerror', (e) => hangErrors.push(String(e)));
       await hangCtx.route('**/*', (route) => {
         const u = route.request().url();
-        if (/cdn\.jsdelivr\.net/.test(u)) return route.abort();
+        if (/(cdn\.jsdelivr\.net|supabase\/supabase\.js)/.test(u)) return route.abort();
         return route.continue();
       });
       await hangCtx.addInitScript(() => {
@@ -1044,7 +1044,7 @@ async function run() {
       dashCtx.on('pageerror', (e) => dashErrors.push(String(e)));
       await dashCtx.route('**/*', (route) => {
         const u = route.request().url();
-        if (/cdn\.jsdelivr\.net/.test(u)) return route.abort();
+        if (/(cdn\.jsdelivr\.net|supabase\/supabase\.js)/.test(u)) return route.abort();
         return route.continue();
       });
       await dashCtx.addInitScript(() => {
@@ -1181,10 +1181,12 @@ async function run() {
         // feature with its own suites; this section tests the service
         // worker lifecycle, so the copy runs unconfigured — exactly as
         // the site behaves with no backend. The 19d assertion is
-        // UNCHANGED. (Locally the sync never runs anyway: the sandbox
-        // blocks the jsdelivr client library, which is why this only
-        // ever failed on the runner, where the sync completes in <2s
-        // and the warm localStorage cache makes the splice synchronous.)
+        // UNCHANGED. (The copy is unconfigured, so the sync never runs here
+        // at all — the local library loads fine but auth.js no-ops without
+        // a URL/key. Before Phase 2 the sandbox blocked the jsDelivr CDN
+        // library, which is why this only ever failed on the runner, where
+        // the sync completes in <2s and the warm localStorage cache makes
+        // the splice synchronous.)
         fs.writeFileSync(path.join(tmpRoot, 'supabase', 'config.js'),
           '// e2e PWA copy: Supabase deliberately unconfigured — see run.js §19.\n' +
           'window.SNAKE_MENIA_CONFIG = {\n' +
