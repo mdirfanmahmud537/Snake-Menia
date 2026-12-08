@@ -10,7 +10,7 @@
 <title>Species — Snake Menia Premium</title>
 <link id="spCanonical" rel="canonical" href="./index.html">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg">
-<link rel="stylesheet" href="../style.css?v=13">
+<link rel="stylesheet" href="../style.css?v=14">
 <script id="spJsonLd" type="application/ld+json">{}</script>
 <style>
 .sp-page{padding:34px 0 70px}
@@ -19,7 +19,12 @@
 .sp-crumb a:hover{text-decoration:underline}
 .sp-layout{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:28px;align-items:start}
 .sp-photo{margin:0}
-.sp-photo img{width:100%;max-width:420px;height:auto;border-radius:18px;display:block;background:#2b2118}
+.sp-photo img{width:100%;max-width:420px;height:auto;border-radius:18px;display:block;background:#2b2118;opacity:0;transition:opacity .5s}
+.sp-photo img.ready{opacity:1}
+.sp-photo img.failed{visibility:hidden}
+.sp-photo-wrap{position:relative;max-width:420px}
+.sp-photo-status{position:absolute;bottom:12px;left:13px;z-index:1;color:#e8d5b5;font-size:11px;letter-spacing:.06em}
+.sp-photo-retry{position:absolute;z-index:3;bottom:34px;left:50%;transform:translateX(-50%);padding:7px 14px;border-radius:999px;border:1px solid rgba(242,213,160,.45);background:rgba(23,19,16,.88);color:#f2d5a0;font-size:11px;font-weight:800;cursor:pointer}
 .sp-photo figcaption{font-size:11px;color:#a68d68;margin-top:8px;line-height:1.5}
 .sp-photo figcaption a{color:#f2d5a0;text-decoration:underline}
 .sp-media-note{margin:10px 0 0;padding:10px 12px;background:rgba(242,213,160,.1);border:1px solid rgba(242,213,160,.3);border-radius:10px;font-size:12px;color:#f2d5a0}
@@ -71,9 +76,9 @@
 <script defer src="../supabase/site_config.js"></script>
 <script defer src="../supabase/config.js"></script>
 <script defer src="../supabase/auth.js"></script>
-<script defer src="../supabase/pagination.js?v=13"></script>
-<script defer src="../js/species-page.js?v=13"></script>
-<script defer src="../js/i18n.js?v=13"></script>
-<script defer src="../js/language-selector.js?v=13"></script>
+<script defer src="../supabase/pagination.js?v=14"></script>
+<script defer src="../js/species-page.js?v=14"></script>
+<script defer src="../js/i18n.js?v=14"></script>
+<script defer src="../js/language-selector.js?v=14"></script>
 </body>
 </html>
