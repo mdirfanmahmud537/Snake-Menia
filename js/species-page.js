@@ -96,12 +96,41 @@
     var left = el('div');
     var figure = el('figure', 'sp-photo');
     if (photo) {
+      // Loading state mirrors the homepage makePhoto(): while the photo
+      // downloads the figure shows "Loading photo…" instead of a blank
+      // dark box; a failed download offers a retry. The "No verified
+      // photograph available" placeholder below only renders when the
+      // database has no image at all (s.image null).
+      var wrap = el('div', 'sp-photo-wrap');
+      var photoStatus = el('div', 'sp-photo-status', 'Loading photo…');
       var img = el('img');
-      img.src = photo;
       img.alt = 'Photograph of ' + s.name + ' (' + s.scientific + ')';
       img.loading = 'lazy';
       img.decoding = 'async';
-      figure.append(img);
+      var retry = el('button', 'sp-photo-retry', '↻ Retry photo');
+      retry.type = 'button';
+      retry.hidden = true;
+      retry.addEventListener('click', function () {
+        retry.hidden = true;
+        photoStatus.hidden = false;
+        photoStatus.textContent = 'Loading photo…';
+        img.classList.remove('failed', 'ready');
+        img.removeAttribute('src');
+        img.src = photo;
+      });
+      img.addEventListener('load', function () {
+        if (img.naturalWidth > 0) { img.classList.add('ready'); photoStatus.hidden = true; }
+      });
+      img.addEventListener('error', function () {
+        img.classList.add('failed');
+        photoStatus.textContent = 'Verified photograph unavailable';
+        photoStatus.hidden = false;
+        retry.hidden = false;
+      });
+      img.src = photo;
+      if (img.complete && img.naturalWidth > 0) { img.classList.add('ready'); photoStatus.hidden = true; }
+      wrap.append(photoStatus, img, retry);
+      figure.append(wrap);
     } else {
       var ph = el('div', 'photo-placeholder');
       ph.style.cssText = 'width:100%;max-width:420px;aspect-ratio:4/3;display:grid;place-items:center;border-radius:18px;background:#2b2118;color:#8a7458;font-size:13px';
