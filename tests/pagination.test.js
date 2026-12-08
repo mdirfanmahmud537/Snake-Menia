@@ -380,6 +380,23 @@ async function run() {
     I.clearMemoryCaches();
     c.check('stale page (past TTL) is a cache miss',
       P.getCachedPage({ page: 1, sort: 'az' }) === null);
+    // getCachedRowById must respect the same TTL (photo-visibility bug,
+    // 2026-12-08): a row cached before the photo seed (image null) was
+    // served forever because the row lookup never checked savedAt, while
+    // getCachedPage expired the same entry after 10 min.
+    P.invalidatePageCache();
+    const staleRow = { id: 'acanthophis-hawkei', name: 'Acanthophis hawkei', image: null };
+    I.setCachedPage({ page: 1, pageSize: 24, rating: 'unknown', sort: 'az' },
+      { ok: true, rows: [staleRow], total: 3933, page: 1, pageSize: 24, source: 'live' });
+    c.check('getCachedRowById finds a FRESH cached row',
+      !!(P.getCachedRowById('acanthophis-hawkei') && P.getCachedRowById('acanthophis-hawkei').id === 'acanthophis-hawkei'));
+    const stored3 = JSON.parse(window.localStorage.getItem(I.PAGE_CACHE_KEY));
+    const key3 = Object.keys(stored3.entries)[0];
+    stored3.entries[key3].savedAt = Date.now() - I.PAGE_CACHE_TTL_MS - 1000;
+    window.localStorage.setItem(I.PAGE_CACHE_KEY, JSON.stringify(stored3));
+    I.clearMemoryCaches();
+    c.check('getCachedRowById ignores a row whose page is past the TTL',
+      P.getCachedRowById('acanthophis-hawkei') === null);
     // Entry cap: 12 distinct pages -> at most 10 stored.
     P.invalidatePageCache();
     for (let i = 1; i <= 12; i++) I.setCachedPage({ page: i, sort: 'az' }, sample);
@@ -395,6 +412,33 @@ async function run() {
       P.getCachedPage({ page: 1, pageSize: 24, sort: 'az' }).total === 4252);
     c.check('primePageCache refuses an empty set',
       P.primePageCache([], 0) === false);
+  }
+
+  // ---- 5b. Stale cached row + live DB with a photo (2026-12-08 bug) ----
+  // The GitHub Pages origin cached a "Venom unknown" page 1 before the
+  // photo seed (rows with image null); the species page then served the
+  // stale row and never queried the live DB. With the TTL fix the stale
+  // row is ignored and the live photo is returned.
+  {
+    const client = makeClient(fixtureStub());
+    const { window, P } = bootPagination(mockAuth(client));
+    const I = P._internals;
+    P.invalidatePageCache();
+    const staleKing = I.mapSpeciesRow(FIXTURE_SPECIES[0], { familiesById: { 1: 'Elapidae' }, imagesBySpecies: {} });
+    c.check('stale-row fixture really has no image (pre-seed cache state)',
+      staleKing.image === null);
+    I.setCachedPage({ page: 1, pageSize: 24, sort: 'az' },
+      { ok: true, rows: [staleKing], total: 5, page: 1, pageSize: 24, source: 'live' });
+    const storedB = JSON.parse(window.localStorage.getItem(I.PAGE_CACHE_KEY));
+    const keyB = Object.keys(storedB.entries)[0];
+    storedB.entries[keyB].savedAt = Date.now() - I.PAGE_CACHE_TTL_MS - 1000;
+    window.localStorage.setItem(I.PAGE_CACHE_KEY, JSON.stringify(storedB));
+    I.clearMemoryCaches();
+    const callsBefore = client.calls.length;
+    const res = await P.fetchSpeciesById('king-cobra');
+    c.check('fetchSpeciesById ignores a stale cached row and returns the live photo',
+      res.ok && res.source === 'live' && res.species.image === 'https://example.com/kc.jpg' && client.calls.length > callsBefore,
+      JSON.stringify({ source: res.source, image: res.species && res.species.image }));
   }
 
   // ---- 6. Offline packs on disk: exact, valid, honest ----
