@@ -317,17 +317,31 @@
       { ok: true, rows: page, total: total, page: 1, pageSize: DEFAULT_PAGE_SIZE, source: 'live' });
     return true;
   }
+  // A cached row is only usable while its page is fresh (same 10-min TTL
+  // as getCachedPage). Without this check a row cached before a database
+  // change (e.g. the photo seed) was served forever: fetchSpeciesById
+  // returned the stale photo-less row and never queried the live DB, so a
+  // species page showed "No verified photograph available" on one origin
+  // (whose localStorage held the stale page) while another origin showed
+  // the photo (photo-visibility bug, 2026-12-08).
+  function rowEntryIsFresh(entry) {
+    return !!entry && typeof entry.savedAt === 'number' &&
+      (Date.now() - entry.savedAt) < PAGE_CACHE_TTL_MS;
+  }
   function getCachedRowById(id) {
     var found = null;
     _pageMem.forEach(function (entry) {
       if (found) return;
+      if (!rowEntryIsFresh(entry)) return;
       (entry.result.rows || []).forEach(function (r) { if (r && r.id === id) found = r; });
     });
     if (found) return found;
     var store = readPageStore();
     Object.keys(store.entries).forEach(function (k) {
       if (found) return;
-      ((store.entries[k].result || {}).rows || []).forEach(function (r) { if (r && r.id === id) found = r; });
+      var entry = store.entries[k];
+      if (!rowEntryIsFresh(entry)) return;
+      ((entry.result || {}).rows || []).forEach(function (r) { if (r && r.id === id) found = r; });
     });
     return found;
   }
