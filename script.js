@@ -776,7 +776,7 @@ function renderGenus(q){const list=$('genusList');if(!list)return;const query=(q
 const COUNTRY_GEO={'Afghanistan':[33,65],'Algeria':[28,3],'Angola':[-12,18],'Argentina':[-34,-64],'Armenia':[40,45],'Australia':[-25,133],'Bahamas':[24,-78],'Bangladesh':[24,90],'Belize':[17,-89],'Bhutan':[27,90],'Bolivia':[-17,-64],'Botswana':[-22,24],'Brazil':[-10,-55],'Brunei':[4,115],'Cambodia':[13,105],'Cameroon':[6,12],'Canada':[56,-106],'Chile':[-33,-71],'China':[35,105],'Colombia':[4,-74],'Costa Rica':[10,-84],'Cuba':[21,-79],'DR Congo':[-2,23],'Dominican Republic':[19,-71],'Ecuador':[-1,-78],'Egypt':[26,30],'Ethiopia':[9,39],'France':[46,2],'French Guiana':[4,-53],'Georgia':[42,44],'Germany':[51,10],'Ghana':[8,-1],'Greece':[39,22],'Guatemala':[15,-90],'Guyana':[5,-59],'Honduras':[15,-87],'India':[21,78],'Indonesia':[-2,118],'Iran':[32,54],'Israel':[31,35],'Italy':[43,12],'Jamaica':[18,-77],'Japan':[36,138],'Jordan':[31,36],'Kazakhstan':[48,68],'Kenya':[0,38],'Kyrgyzstan':[41,75],'Laos':[18,104],'Libya':[25,17],'Madagascar':[-19,47],'Malaysia':[4,102],'Mexico':[23,-102],'Mongolia':[46,105],'Morocco':[32,-6],'Mozambique':[-19,35],'Myanmar':[22,96],'Namibia':[-22,17],'Nepal':[28,84],'New Caledonia':[-22,166],'New Zealand':[-41,174],'Nicaragua':[13,-85],'Nigeria':[10,8],'Oman':[21,57],'Pakistan':[30,70],'Palestine':[32,35],'Panama':[9,-80],'Papua New Guinea':[-6,147],'Paraguay':[-23,-58],'Peru':[-10,-76],'Philippines':[13,122],'Portugal':[39,-8],'Puerto Rico':[18,-66],'Russia':[60,100],'Saudi Arabia':[24,45],'Singapore':[1,104],'South Africa':[-29,25],'South Korea':[36,128],'Spain':[40,-4],'Sri Lanka':[7,81],'Suriname':[4,-56],'Taiwan':[24,121],'Tajikistan':[39,71],'Tanzania':[-6,35],'Thailand':[16,101],'Timor-Leste':[-9,126],'Tunisia':[34,9],'Turkey':[39,35],'Turkmenistan':[39,59],'Uganda':[1,32],'United Arab Emirates':[24,54],'United Kingdom':[54,-2],'United States':[39,-98],'Uruguay':[-33,-56],'Uzbekistan':[41,64],'Venezuela':[7,-66],'Vietnam':[14,108],'Yemen':[15,48],'Zambia':[-14,28],'Zimbabwe':[-19,30]};
 let atlasApi=null;let atlasLoadPromise=null;let atlasVenom='all';let atlasContinent='all';let _ccCache=null;
 function countryContinents(name){if(!_ccCache){_ccCache={};SNAKES.forEach(s=>{(s.countries||[]).forEach(c=>{const set=_ccCache[c]||(_ccCache[c]=new Set());(s.continents||[]).forEach(k=>set.add(k));});});}return _ccCache[name]||new Set();}
-function loadAtlas(){if(atlasApi)return Promise.resolve(atlasApi);if(!atlasLoadPromise){const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error('Atlas load timed out')),12000));atlasLoadPromise=Promise.race([import('./js/atlas.js?v=11').then(m=>m.initAtlas({$,esc,announce,flagImg,countryStats,selectCountry,COUNTRY_GEO,COUNTRY_CODES,SNAKES,venom:atlasVenom,continent:atlasContinent,onContinentChange:(c)=>{atlasContinent=c;renderCountryDir(($('countryDirSearch')||{}).value||'');}})).then(a=>{atlasApi=a;return a;}),timeout]).catch(e=>{atlasLoadPromise=null;throw e;});}return atlasLoadPromise;}
+function loadAtlas(){if(atlasApi)return Promise.resolve(atlasApi);if(!atlasLoadPromise){const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error('Atlas load timed out')),12000));atlasLoadPromise=Promise.race([import('./js/atlas.js?v=12').then(m=>m.initAtlas({$,esc,announce,flagImg,countryStats,selectCountry,COUNTRY_GEO,COUNTRY_CODES,SNAKES,venom:atlasVenom,continent:atlasContinent,onContinentChange:(c)=>{atlasContinent=c;renderCountryDir(($('countryDirSearch')||{}).value||'');}})).then(a=>{atlasApi=a;return a;}),timeout]).catch(e=>{atlasLoadPromise=null;throw e;});}return atlasLoadPromise;}
 function atlasFocus(name){loadAtlas().then(a=>a.focusCountry(name)).catch(()=>{});}
 function applyAtlasVenom(){if(atlasApi)atlasApi.setVenom(atlasVenom);}
 function countryStats(name){const list=SNAKES.filter(s=>(s.countries||[]).includes(name));const isEnd=s=>['Critically Endangered','Endangered','Vulnerable'].includes(s.conservation);return{total:list.length,ven:list.filter(s=>s.rating>=3).length,mild:list.filter(s=>s.rating>=1&&s.rating<=2).length,non:list.filter(s=>s.rating===0).length,end:list.filter(isEnd).length};}
@@ -963,7 +963,19 @@ function resetLocalSessionData(){
   // the guest browser keys, so the next user never sees this account's data.
   syncUserId=null;
   reloadFavsFromStorage();
-  render();renderRecent();renderQuizMeta();
+  // Defer the grid re-render until the live outcome is known: supabase-js
+  // fires INITIAL_SESSION(null) on subscribe, which runs this while
+  // initLiveContent()'s DB probe is still in flight — a bare render() here
+  // flashed the curated 326 before renderDb settled on 4,252 (2026-12-07,
+  // proven in a real-browser repro with a stack trace; the jsdom suite
+  // mocked onAuthChange as a no-op, so it never saw this path). renderList()
+  // is DB-aware: it re-renders the DB page when DB mode won, the curated
+  // set when the fallback won — never the curated set while the DB is still
+  // loading. _liveReady is the boot's initLiveContent() promise; if it
+  // already settled (e.g. a real sign-out click) this fires on the next
+  // microtask. Same deferral as migrateGuestData (round 2).
+  Promise.resolve(_liveReady).then(()=>renderList(),()=>renderList());
+  renderRecent();renderQuizMeta();
 }
 async function initAuth(){
   const area=$('authArea');if(!area)return;
@@ -1119,7 +1131,17 @@ if(Sync&&Sync.isConfigured()){
   // genuine offline fallback.
   setTotals(null);
   const _renderIfEmpty=()=>{if(!$('grid')||!$('grid').children.length){setTotals(SNAKES.length);renderInitial();}};
-  Promise.resolve(_liveReady).then(_renderIfEmpty,_renderIfEmpty);
+  // Bound the wait: on a hung/unreachable database the probe can take ~30 s
+  // to fail (a proxy holding the connection), and the page must not sit on
+  // an empty grid that long — that also broke the e2e suite's 30 s card
+  // waits once the early bare render() was removed. After 8 s with no live
+  // outcome, paint the genuine offline fallback; if the probe later
+  // succeeds, renderDb still replaces it (its token bump cancels the
+  // fallback's pending chunks). On a working connection the probe resolves
+  // in ~1 s, so this never fires and the loading state is never replaced
+  // by the 326 fallback.
+  const _liveTimeout=new Promise((resolve)=>setTimeout(resolve,8000));
+  Promise.race([Promise.resolve(_liveReady),_liveTimeout]).then(_renderIfEmpty,_renderIfEmpty);
 }else{
   setTotals(SNAKES.length);renderInitial();
 }
