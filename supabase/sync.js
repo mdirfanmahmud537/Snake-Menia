@@ -151,6 +151,9 @@
       scientific: row.scientific_name,
       rating: row.rating,
       ratingLabel: row.rating_label,
+      // Venom seed 006: keep the inference basis in the offline/live cache so
+      // an inferred rating is labelled as inferred, never as verified.
+      venomBasis: row.venom_basis || null,
       venom: Array.isArray(row.venom) ? row.venom.slice() : [],
       note: row.note || '',
       family: famById[row.family_id] || s.family || '',
@@ -346,7 +349,7 @@
         invalidateCache();
       }
       var results = await Promise.all([
-        fetchAll(sb, 'species', 'id,common_name,scientific_name,family_id,category,status,rating,rating_label,venom,note,region,habitat,diet,behavior,length,activity,conservation,verification,last_reviewed,archived,updated_at', 'common_name', [['archived', false]]),
+        fetchAll(sb, 'species', 'id,common_name,scientific_name,family_id,category,status,rating,rating_label,venom_basis,venom,note,region,habitat,diet,behavior,length,activity,conservation,verification,last_reviewed,archived,updated_at', 'common_name', [['archived', false]]),
         fetchAll(sb, 'families', 'id,name', 'name'),
         fetchAll(sb, 'species_images', 'species_id,url,credit,license,source_url,is_primary,sort_order', 'species_id'),
         fetchAll(sb, 'species_references', 'species_id,title,url,source,verified_at', 'species_id'),
