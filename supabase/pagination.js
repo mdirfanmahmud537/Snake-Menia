@@ -58,7 +58,7 @@
   // The columns the loader selects. Deliberately explicit (never select *):
   // the 4,252-row table carries rd_* provenance columns the UI does not
   // need, and an explicit list keeps the payload small.
-  var SPECIES_COLUMNS = 'id,common_name,scientific_name,family_id,category,status,rating,rating_label,venom,note,region,habitat,diet,behavior,length,activity,conservation,verification,last_reviewed,genus,checklist_version,rd_sp_id';
+  var SPECIES_COLUMNS = 'id,common_name,scientific_name,family_id,category,status,rating,rating_label,venom_basis,venom,note,region,habitat,diet,behavior,length,activity,conservation,verification,last_reviewed,genus,checklist_version,rd_sp_id';
   var IMAGE_COLUMNS = 'species_id,url,credit,license,source_url,is_primary,sort_order';
   var REF_COLUMNS = 'species_id,title,url,source,verified_at';
 
@@ -142,6 +142,11 @@
       scientific: row.scientific_name,
       rating: ratingUnknown ? null : row.rating,
       ratingLabel: row.rating_label || (ratingUnknown ? 'Venom status unknown' : ''),
+      // Venom seed 006 (2026-12-08): 'family_inferred' / 'genus_inferred' from
+      // species.venom_basis (migration 024). NULL for the 326 profiled species
+      // and for species still unknown — an inferred rating must never read as
+      // species-verified in the UI (see ratingMarkup / venomBanner).
+      venomBasis: row.venom_basis || null,
       venomUnknown: ratingUnknown,
       venom: Array.isArray(row.venom) ? row.venom.slice() : [],
       note: row.note || '',
