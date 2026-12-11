@@ -46,7 +46,10 @@
     if (s.rating === null || s.rating === undefined) {
       return '<div class="venom-banner venom-unknown"><div class="venom-banner-top"><span class="venom-label">VENOM LEVEL</span><strong class="venom-score">?</strong></div><div class="rating-caption">Venom status unknown — not yet verified</div></div>';
     }
-    return '<div class="venom-banner venom-' + s.rating + '"><div class="venom-banner-top"><span class="venom-label">VENOM LEVEL</span><strong class="venom-score">' + s.rating + '/5</strong></div><div class="venom-stars" aria-label="Venom level ' + s.rating + ' out of 5">' + stars(s.rating) + '</div><div class="venom-meter"><i style="width:' + (s.rating * 20) + '%"></i></div><div class="rating-caption">' + esc(s.ratingLabel || '') + '</div></div>';
+    // Venom seed 006 (2026-12-08): inferred ratings (venom_basis) must read
+    // as inferred, never as species-verified.
+    var inferred = s.venomBasis === 'family_inferred' ? ' · inferred from family' : s.venomBasis === 'genus_inferred' ? ' · inferred from genus' : '';
+    return '<div class="venom-banner venom-' + s.rating + '"><div class="venom-banner-top"><span class="venom-label">VENOM LEVEL</span><strong class="venom-score">' + s.rating + '/5</strong></div><div class="venom-stars" aria-label="Venom level ' + s.rating + ' out of 5">' + stars(s.rating) + '</div><div class="venom-meter"><i style="width:' + (s.rating * 20) + '%"></i></div><div class="rating-caption">' + esc(s.ratingLabel || '') + esc(inferred) + '</div></div>';
   }
 
   function field(label, value) {
@@ -63,7 +66,10 @@
     var credit = s.imagePhotographer
       ? 'Photo: ' + s.imagePhotographer + (s.imageLicense ? ' · Licence: ' + s.imageLicense : '')
       : (s.imageCredit || 'Photo');
-    var venomTags = s.venomUnknown ? ['Venom status unknown — not yet verified'] : (s.venom.length ? s.venom : ['No venom']);
+    // Venom seed 006: seed 006 sets rating/status but deliberately leaves
+    // venom (type) NULL, so an inferred-venomous species has no venom types
+    // yet — it must say "type not yet verified", never "No venom".
+    var venomTags = s.venomUnknown ? ['Venom status unknown — not yet verified'] : (s.venom.length ? s.venom : (s.rating > 0 ? ['Venom type not yet verified'] : ['No venom']));
     var countries = (s.countries || []).length
       ? s.countries.map(esc).join(', ')
       : 'Distribution not yet verified — see the Reptile Database link below.';
