@@ -21,9 +21,9 @@
 //   to 8.0.0 in the §20 pass).
 // - Files that keep their exact names (see KEEP_NAME_MINIFY / COPY_AS_IS)
 //   do so because a test addresses them by URL or name: the e2e
-//   offline-atlas check fetches ./js/atlas.js?v=14,
-//   ./assets/leaflet/leaflet.js?v=14, ./assets/leaflet/leaflet.css?v=14 and
-//   ./data/countries-110m.geojson?v=14 from the page under test; the
+//   offline-atlas check fetches ./js/atlas.js?v=15,
+//   ./assets/leaflet/leaflet.js?v=15, ./assets/leaflet/leaflet.css?v=15 and
+//   ./data/countries-110m.geojson?v=15 from the page under test; the
 //   pwa-deep SWR check + atlas popup counts read <tree>/data.js by name in
 //   both the root and the dist runs; tests/i18n.test.js asserts
 //   dist/js/i18n.js and dist/js/language-selector.js exist by name.
@@ -150,7 +150,7 @@ for (const rel of COPY_AS_IS) {
 // Capacitor native bridge (Phase 2): bundle js/capacitor.src.mjs (ES module
 // importing @capacitor/*) into js/capacitor.js — a self-contained classic
 // IIFE script, minified, keep-name so index.html can reference it with
-// ?v=14 like the other keep-name scripts. The output is written to
+// ?v=15 like the other keep-name scripts. The output is written to
 // .bundle/ AND to the repo root: the root copy is GENERATED (never edit it
 // by hand), committed so the root e2e run and plain static serving work
 // without a build step. manifest.files['js/capacitor.js'] maps to itself.
@@ -192,7 +192,7 @@ for (const rel of COPY_AS_IS) {
     'startQuiz',
     'computeStreak',
     'quizStart',
-    "import('./js/atlas.js?v=14')",
+    "import('./js/atlas.js?v=15')",
     'SNAKES',
   ];
   // esbuild normalises string quotes to double quotes when minifying, so

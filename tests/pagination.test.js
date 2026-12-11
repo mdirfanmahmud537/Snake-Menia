@@ -190,6 +190,16 @@ async function run() {
       'rating=' + fresh.rating + ' label=' + fresh.ratingLabel);
     c.check('mapSpeciesRow: NULL venom becomes [] (openDetail shows the unknown label, not "No venom")',
       Array.isArray(fresh.venom) && fresh.venom.length === 0);
+    // Venom seed 006 (2026-12-08): an inferred rating must carry its basis
+    // so the UI can label it "inferred from family/genus", never verified.
+    const inferred = I.mapSpeciesRow({ id: 'test-viper', common_name: null, scientific_name: 'Testus viperus', family_id: 1, category: null, status: 'Venomous', rating: 3, rating_label: 'Medically significant potential', venom: null, venom_basis: 'family_inferred', note: null, region: null, habitat: null, diet: null, behavior: null, length: null, activity: null, conservation: null, verification: 'editorial', last_reviewed: null, genus: 'Testus', checklist_version: 'Reptile Database checklist 1 Oct 2026', rd_sp_id: 99999 }, { familiesById: { 1: 'Viperidae' } });
+    c.check('mapSpeciesRow: venom_basis passes through so inferred ratings can be labelled as inferred',
+      inferred.venomBasis === 'family_inferred' && inferred.rating === 3 && inferred.venomUnknown === false,
+      'venomBasis=' + inferred.venomBasis);
+    c.check('mapSpeciesRow: SPECIES_COLUMNS selects venom_basis',
+      I.SPECIES_COLUMNS.split(',').indexOf('venom_basis') !== -1, I.SPECIES_COLUMNS);
+    c.check('mapSpeciesRow: no venom_basis means NULL basis (326 profiled species keep no inferred label)',
+      full.venomBasis === null, 'venomBasis=' + full.venomBasis);
     c.check('validPaginatedRow: NULL common_name is valid; missing scientific is not',
       I.validPaginatedRow(FIXTURE_SPECIES[2]) === true &&
       I.validPaginatedRow({ id: 'x', common_name: 'X' }) === false &&
