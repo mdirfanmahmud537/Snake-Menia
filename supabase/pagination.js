@@ -590,11 +590,12 @@
   // Hero-stat counts: venomous (rating>0), non-venomous (rating=0) and
   // unknown (rating IS NULL). Three head queries — counts only, no rows.
   // All three are scoped to checklist taxa (checklist_version NOT NULL) so
-  // they sum to the 4,252 checklist total: live values are 224 / 95 /
-  // 3,933. The 7 legacy rows are rated but are NOT checklist taxa, so they
-  // are excluded here (unscoped, the split would read 227 / 99 / 3,933 and
-  // sum to the 4,259-row total instead — that mismatch is what the user
-  // flagged on 2026-12-07: 227 + 99 does not add up to 4,252).
+  // they sum to the 4,252 checklist total: live values are 876 / 850 /
+  // 2,526 (after the 2026-12-11 venom enrichment: 319 verified + 1,407
+  // inferred). The 7 legacy rows are rated but are NOT checklist taxa, so
+  // they are excluded here (unscoped, the split would read 879 / 854 /
+  // 2,526 and sum to the 4,259-row total instead — that mismatch is what
+  // the user flagged on 2026-12-07: 879 + 854 does not add up to 4,252).
   async function fetchRatingCounts() {
     var sb = await client();
     if (!sb) return err('not-configured');

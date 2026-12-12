@@ -229,15 +229,16 @@ async function run() {
     if (/\bfunction compareCell\b/.test(scriptSrc)) dead.push('compareCell');
     sub.push(['dead code removed (starLabels, compareCell)', dead.length === 0, dead.join(', ') || 'clean']);
     // (e) data-count attributes match computed values (4,252 checklist
-    // total; 224 / 95 / 3,933 venom split is the checklist-scoped live
-    // split — the 7 legacy rows are rated but not checklist taxa, so the
-    // unscoped 227 / 99 would not add up to 4,252; see the qualifier note
-    // in the stats section of index.html)
+    // total; 876 / 850 / 2,526 venom split is the checklist-scoped live
+    // split after the 2026-12-11 venom enrichment (319 verified + 1,407
+    // inferred) — the 7 legacy rows are rated but not checklist taxa, so
+    // the unscoped 879 / 854 would not add up to 4,252; see the qualifier
+    // note in the stats section of index.html)
     const countsOk = indexHtml.includes('data-count="4252" id="totalStat"')
-      && indexHtml.includes('data-count="224" id="venomStat"')
-      && indexHtml.includes('data-count="95" id="nonStat"')
-      && indexHtml.includes('data-count="3933" id="unknownStat"');
-    sub.push(['stat data-count attributes synced (4252/224/95/3933)', countsOk, '']);
+      && indexHtml.includes('data-count="876" id="venomStat"')
+      && indexHtml.includes('data-count="850" id="nonStat"')
+      && indexHtml.includes('data-count="2526" id="unknownStat"');
+    sub.push(['stat data-count attributes synced (4252/876/850/2526)', countsOk, '']);
     const failed = sub.filter(([, ok]) => !ok);
     sub.forEach(([name, ok, extra]) => console.log('      · ' + (ok ? 'ok  ' : 'BAD ') + name + (extra ? ' — ' + extra : '')));
     c.check('Phase-1 polish: Antarctica wording, mobile language selector, keyboard nav, dead code, synced counts',
@@ -257,10 +258,13 @@ async function run() {
     sub.push(['loading totals start as "…" (no 326 flash)',
       indexHtml.includes('<span data-total>…</span>') && indexHtml.includes('<span id="allQuick">…</span>'),
       '']);
-    // (c) stats strip carries the honest venom qualifier (224 + 95 + 3,933
-    // = 4,252 checklist species; the unknown is its own visible stat)
-    sub.push(['stats strip qualifier states the 224/95/3,933 split adds up to 4,252',
-      indexHtml.includes('224 + 95 + 3,933 = 4,252 checklist species')
+    // (c) stats strip carries the honest venom qualifier (876 + 850 + 2,526
+    // = 4,252 checklist species; 319 verified + 1,407 inferred from family
+    // or genus; the unknown is its own visible stat)
+    sub.push(['stats strip qualifier states the 876/850/2,526 split adds up to 4,252',
+      indexHtml.includes('876 + 850 + 2,526 = 4,252 checklist species')
+      && indexHtml.includes('inferred from family or genus for 1,407 more')
+      && indexHtml.includes('the other 2,526 are not yet verified')
       && indexHtml.includes('id="unknownStat"'),
       '']);
     // (d) closing a species dialog restores the 4,252 title (was hardcoded 326)
