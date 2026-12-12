@@ -1,6 +1,6 @@
 # Snake Menia Premium — The Living Snake Encyclopedia
 
-**Developed by Md Irfan Mahmud · Version 8.0.0** (service-worker cache `v8.0.1`)
+**Developed by Md Irfan Mahmud · Version 8.0.13** (service-worker cache `v8.0.13`)
 
 ![Snake Menia](og-image.png)
 
@@ -23,7 +23,7 @@ A responsive, animated snake encyclopedia: **4,252 recognised living snake speci
 - **Native i18n** — whole site in 22 languages (including Bangla) from the header, with RTL support, switching offline, zero Google Translate requests.
 - **Desert Sand theme** — dark brown `#171310`, terracotta `#e07a4a`, sand gold `#f2d5a0`. Responsive from 320 px up; no horizontal overflow at 320/375/390/768/1024/1440/1920 (verified in a real browser).
 - **PWA** — installable (`manifest.webmanifest`, icons incl. maskable), service worker with revision-aware precache, offline page, install button, online/offline indicator. Never caches auth/API traffic.
-- **Backend (Supabase, live)** — sign up / sign in / Google OAuth / password reset, dashboard (favourites, collections, journal, learning progress, notifications), community (posts, saved posts, follow requests, reactions, moderation, followers-only visibility, nested replies, verified contributors), 1:1 messaging with read receipts, admin dashboard (atomic species publish flow with optimistic locking, roles via `user_roles`, suspension, audit logs, account-deletion queue), private storage buckets with signed URLs + EXIF stripping, server-side rate limits, trusted quiz sessions (server-picked questions, server-calculated scores). Migrations 001–023 applied to the hosted project; the live database holds 4,252 species (4,259 rows incl. 7 legacy name rows) / 324 images / 95 countries / 33 families. See [Honest status](#honest-status-of-live-features) for the live-test results and the known open issues.
+- **Backend (Supabase, live)** — sign up / sign in / Google OAuth / password reset, dashboard (favourites, collections, journal, learning progress, notifications), community (posts, saved posts, follow requests, reactions, moderation, followers-only visibility, nested replies, verified contributors), 1:1 messaging with read receipts, admin dashboard (atomic species publish flow with optimistic locking, roles via `user_roles`, suspension, audit logs, account-deletion queue), private storage buckets with signed URLs + EXIF stripping, server-side rate limits, trusted quiz sessions (server-picked questions, server-calculated scores). Migrations 001–024 applied to the hosted project; the live database holds 4,252 species (4,259 rows incl. 7 legacy name rows) / 3,198 images / 95 countries / 33 families. See [Honest status](#honest-status-of-live-features) for the live-test results and the known open issues.
 
 ## Tech stack
 
@@ -95,7 +95,7 @@ Every one of the 324 in-site images carries a licence field (324/324): **322 are
 
 ## Honest status of live features
 
-- **Live now:** the whole encyclopedia (library, profiles, compare, quiz practice, atlas, taxonomy, collections, PWA offline) at https://mdirfanmahmud537.github.io/Snake-Menia/, plus the Supabase backend — sign-up / sign-in, Google sign-in, dashboard sync, community, messaging, admin, private storage. Migrations 001–023 and the seed are applied to the hosted project; the live database holds 4,252 species / 324 images / 95 countries / 33 families (4,252 verified 2026-12-07, 14 checks passed; the 326-set distribution was verified 2026-12-03, including the corrected country distribution: 1,660 country links, Bangladesh 33). The footer badge reads "● Live database connected" when the live set is served and "○ Offline encyclopedia — static data" when it is not (a fresh cached live set also shows as Live while it is re-checked in the background — stale-while-revalidate, see `supabase/sync.js`).
+- **Live now:** the whole encyclopedia (library, profiles, compare, quiz practice, atlas, taxonomy, collections, PWA offline) at https://mdirfanmahmud537.github.io/Snake-Menia/, plus the Supabase backend — sign-up / sign-in, Google sign-in, dashboard sync, community, messaging, admin, private storage. Migrations 001–024 and the seed are applied to the hosted project; the live database holds 4,252 species / 3,198 images / 95 countries / 33 families (4,252 verified 2026-12-07, 14 checks passed; the 326-set distribution was verified 2026-12-03, including the corrected country distribution: 1,660 country links, Bangladesh 33). The footer badge reads "● Live database connected" when the live set is served and "○ Offline encyclopedia — static data" when it is not (a fresh cached live set also shows as Live while it is re-checked in the background — stale-while-revalidate, see `supabase/sync.js`).
 - **Google sign-in is enabled but in Testing mode:** the OAuth app is unpublished, so only the test user (mdirfanmahmud537@gmail.com) can sign in with Google until the app is published (publishing needs a homepage + privacy-policy URL). The site owner is an admin on the site.
 - **Account deletion is deployed:** the `delete-account` Edge Function is live on the Supabase project; deletion runs through the confirmed-request state machine (purge → storage cleanup → auth deletion → `completed`, written only after the Auth account is actually gone).
 - **Live-site bugs fixed 2026-12-03 (commit `84885213`, verified live):** the community-feed embed error, the composer photo preview stuck on "Uploading…", the service-worker stale cache (bumped to `v8.0.1`), the dashboard Sign-out button not ending the session, and the stacked sign-in / create-account / forgot-password forms.
@@ -114,7 +114,7 @@ Every one of the 324 in-site images carries a licence field (324/324): **322 are
 - `data/verification.json` — claim-level verification evidence (326 entries)
 - `species/` — 326 generated static pages (`scripts/generate_species_pages.js`)
 - `dashboard.html` / `community.html` / `admin.html` / `auth.html` / `messages.html` — backend pages
-- `supabase/` — `migrations/` 001–023, `seed/`, `auth.js`, `sync.js`, `storage.js`, `config.js` (configured with the live project URL + anon key; the anon key is safe to ship — never commit a service-role key), `storage_policies.sql` (Storage mirror, re-synced to 014 + 020), `functions/delete-account/` (Edge Function, deployed)
+- `supabase/` — `migrations/` 001–024, `seed/`, `auth.js`, `sync.js`, `storage.js`, `config.js` (configured with the live project URL + anon key; the anon key is safe to ship — never commit a service-role key), `storage_policies.sql` (Storage mirror, re-synced to 014 + 020), `functions/delete-account/` (Edge Function, deployed)
 - `sw.js`, `manifest.webmanifest`, `offline.html`, `install.html` — PWA
 - `tests/` — jsdom suites + `e2e/` (Playwright) + `db/` (PostgreSQL suites); `tests/README.md` explains how to run and extend them
 - `dist/` — production build output (public files only; what the deploy workflows publish)
