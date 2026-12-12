@@ -184,7 +184,7 @@ async function run() {
   }
   {
     c.check('sw.js precaches i18n core + selector + en/bn dictionaries (CACHE_VERSION semver)',
-      swSrc.includes("'./js/i18n.js?v=16'") && swSrc.includes("'./js/language-selector.js?v=16'")
+      swSrc.includes("'./js/i18n.js?v=17'") && swSrc.includes("'./js/language-selector.js?v=17'")
       && swSrc.includes("'./locales/en.json'") && swSrc.includes("'./locales/bn.json'")
       && /const CACHE_VERSION = 'v\d+\.\d+\.\d+'/.test(swSrc));
     c.check('build_dist.js allowlists i18n scripts + locales dir',

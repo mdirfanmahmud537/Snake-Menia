@@ -285,6 +285,40 @@ async function run() {
       failed.length === 0, failed.map(([n]) => n).join('; '));
   }
 
+  // 21. Stale scoped-number guard (2026-12-12): family footers must use the
+  //     33 checklist families with species (not the 35-row families table),
+  //     and the Venom Lab note must reflect the 1,407 inferred / 2,526
+  //     unknown split after the venom enrichment.
+  {
+    const htmlFiles = [];
+    const walk = (dir) => {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        if (entry.name === 'dist' || entry.name === 'node_modules') continue;
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walk(full);
+        else if (entry.isFile() && entry.name.endsWith('.html')) htmlFiles.push(full);
+      }
+    };
+    walk(DIR);
+    const staleFamilyPages = htmlFiles
+      .filter((file) => fs.readFileSync(file, 'utf8').includes('35 families'))
+      .map((file) => path.relative(DIR, file));
+    const venomLabHtml = fs.readFileSync(path.join(DIR, 'venom-lab.html'), 'utf8');
+    const noteStart = venomLabHtml.indexOf('id="venomDataNote"');
+    const noteEnd = noteStart === -1 ? -1 : venomLabHtml.indexOf('</p>', noteStart);
+    const venomNote = noteStart === -1 || noteEnd === -1 ? '' : venomLabHtml.slice(noteStart, noteEnd);
+    const noteOk = venomNote.includes('1,407') && venomNote.includes('2,526');
+    const generatorSrc = fs.readFileSync(path.join(DIR, 'scripts/generate_species_pages.js'), 'utf8');
+    const speciesPages = htmlFiles.filter((file) => path.dirname(file) === path.join(DIR, 'species') && path.basename(file) !== 'index.html');
+    const staleSpeciesAssets = speciesPages
+      .filter((file) => !fs.readFileSync(file, 'utf8').includes('../style.css?v=17'))
+      .map((file) => path.relative(DIR, file));
+    const speciesAssetOk = generatorSrc.includes("const VERSION = '17';") && staleSpeciesAssets.length === 0;
+    c.check('stale scoped numbers: no HTML says 35 families; Venom Lab note states 1,407 inferred / 2,526 unknown; species assets use ?v=17',
+      staleFamilyPages.length === 0 && noteOk && speciesAssetOk,
+      staleFamilyPages.join(', ') || staleSpeciesAssets.join(', ') || (noteOk ? '' : 'venomDataNote missing 1,407/2,526'));
+  }
+
   console.log(`\nPhase 1: ${c.pass} passed, ${c.fail} failed`);
   return { pass: c.pass, fail: c.fail };
 }
