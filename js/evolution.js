@@ -1,4 +1,4 @@
-// Evolution Tree — Snake Menia Premium.
+// Evolution Tree — Snake Mania Premium.
 // Builds a family → genus → species tree from the encyclopedia dataset
 // (data.js — the 326 fully profiled species). This is a TAXONOMIC grouping,
 // not a verified evolutionary phylogeny: the dataset holds no divergence

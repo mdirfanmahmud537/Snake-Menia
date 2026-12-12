@@ -1,4 +1,4 @@
-// Serpent Showdown — Snake Battle Arena (Snake Menia Android Universe, Round 2).
+// Serpent Showdown — Snake Battle Arena (Snake Mania Android Universe, Round 2).
 // Transparent educational simulation. Every number shown on battle.html traces
 // to a real data.js field (rating, length, habitat) or is labelled as a
 // simulation score with the formula visible on the page.

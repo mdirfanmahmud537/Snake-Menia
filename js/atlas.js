@@ -1,4 +1,4 @@
-// Snake Menia Premium — Interactive World Atlas (self-hosted, V8.0)
+// Snake Mania Premium — Interactive World Atlas (self-hosted, V8.0)
 // No tile server, no API key, no mandatory CDN: Leaflet 1.9.4 + Natural Earth
 // 110m country boundaries, both stored locally (assets/leaflet/,
 // data/countries-110m.geojson). Loaded lazily by script.js via dynamic
@@ -8,7 +8,7 @@
 // Design: Desert Sand theme — dark brown ocean, charcoal land, terracotta
 // borders, golden highlights. Choropleth colours come from live dataset
 // counts (data.js via the countryStats dep); every count shown is labelled
-// as "species represented in the Snake Menia dataset", never as complete
+// as "species represented in the Snake Mania dataset", never as complete
 // natural occurrence, and boundaries are approximate — never verified
 // per-species ranges.
 //
@@ -21,9 +21,9 @@
 // COUNTRY_GEO) — the documented fallback for small countries/islands.
 'use strict';
 
-const GEOJSON_URL = new URL('../data/countries-110m.geojson?v=20', import.meta.url).href;
-const LEAFLET_JS = new URL('../assets/leaflet/leaflet.js?v=20', import.meta.url).href;
-const LEAFLET_CSS = new URL('../assets/leaflet/leaflet.css?v=20', import.meta.url).href;
+const GEOJSON_URL = new URL('../data/countries-110m.geojson?v=21', import.meta.url).href;
+const LEAFLET_JS = new URL('../assets/leaflet/leaflet.js?v=21', import.meta.url).href;
+const LEAFLET_CSS = new URL('../assets/leaflet/leaflet.css?v=21', import.meta.url).href;
 
 const MODES = {
   total: { label: 'Total snake species', value: (st) => st.total },
@@ -211,7 +211,7 @@ function buildMap(map, geo, deps, boundariesFailed) {
       ' <b>' + deps.esc(name) + '</b></div>' +
       '<p>' + st.total + ' species in the dataset · ' + st.ven + ' venomous · ' +
       st.mild + ' mildly venomous · ' + st.non + ' non-venomous · ' + st.end + ' endangered</p>' +
-      '<p class="atlas-popup-note">Counts are species represented in the Snake Menia ' +
+      '<p class="atlas-popup-note">Counts are species represented in the Snake Mania ' +
       'dataset, not complete natural occurrence.</p>' +
       '<button class="map-view-btn" data-country="' + deps.esc(name) + '">View snakes →</button></div>';
   }
@@ -306,7 +306,7 @@ function buildMap(map, geo, deps, boundariesFailed) {
     const mode = MODES[state.mode];
     let colors;
     if (state.mode === 'distribution') {
-      box.innerHTML = '<b>' + deps.esc(mode.label) + '</b><span class="legend-row"><i class="legend-swatch"></i> In the dataset (95 countries)</span><span class="legend-row"><i class="legend-swatch"></i> Not in the dataset</span><span class="legend-note">Counts are species represented in the Snake Menia dataset.</span>';
+      box.innerHTML = '<b>' + deps.esc(mode.label) + '</b><span class="legend-row"><i class="legend-swatch"></i> In the dataset (95 countries)</span><span class="legend-row"><i class="legend-swatch"></i> Not in the dataset</span><span class="legend-note">Counts are species represented in the Snake Mania dataset.</span>';
       colors = ['#e07a4a', NO_DATA];
     } else {
       const { thresholds, max } = thresholdsFor(state.mode);
@@ -316,7 +316,7 @@ function buildMap(map, geo, deps, boundariesFailed) {
       ranges.forEach((r) => {
         html += '<span class="legend-row"><i class="legend-swatch"></i> ' + r.lo + (r.hi > r.lo ? '–' + r.hi : '') + ' species</span>';
       });
-      html += '<span class="legend-note">Counts are species represented in the Snake Menia dataset, not complete natural occurrence.</span>';
+      html += '<span class="legend-note">Counts are species represented in the Snake Mania dataset, not complete natural occurrence.</span>';
       box.innerHTML = html;
       colors = [NO_DATA].concat(ranges.map((r) => r.color));
     }

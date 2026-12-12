@@ -1,4 +1,4 @@
-// Snake Menia Premium — Leaderboard (Phase 8/9, honest only).
+// Snake Mania Premium — Leaderboard (Phase 8/9, honest only).
 // Reads the SAME local store the quiz already writes
 // (script.js / dashboard.js): snake-menia-quiz-history,
 // snake-menia-quiz-stats and snake-menia-quiz-best[-<diff>], including the

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Snake Menia Premium V4.0 — Phase I
+// Snake Mania Premium V4.0 — Phase I
 // Static species page + sitemap generator.
 // Reads data.js (never edits it) and writes species/<slug>.html for all
 // 326 static species pages, plus a regenerated sitemap.xml. The 3,933
@@ -47,7 +47,7 @@ if (!BASE) {
   throw new Error('generate_species_pages: SITE_BASE_URL must start with http:// or https:// — got: ' + BASE);
 }
 const LASTMOD = '2026-12-01';
-const VERSION = '20'; // asset cache-busting ?v= — must match index.html + sw.js
+const VERSION = '21'; // asset cache-busting ?v= — must match index.html + sw.js
 
 // --- Load data.js (same approach as the jsdom test suites) -----------------
 const ctx = {};
@@ -133,7 +133,7 @@ function uniqueDescription(s) {
 // --- Page template ----------------------------------------------------------
 function renderPage(s, desc) {
   const url = `${BASE}/species/${s.slug}.html`;
-  const title = `${s.name} (${s.scientific}) — Snake Menia Premium`;
+  const title = `${s.name} (${s.scientific}) — Snake Mania Premium`;
   const isIllustration = s.mediaType === 'illustration';
   const photo = s.image ? thumbUrl(s.image, 500) : null;
   const photo960 = s.image ? wikimediaThumb(s.image, 960) : null;
@@ -189,7 +189,7 @@ ${photo ? `<meta name="twitter:image" content="${esc(photo)}">` : ''}
 <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
 </head>
 <body>
-<header class="site-header"><div class="container nav-wrap"><a class="brand" href="../">🐍 Snake Menia <span>Premium</span></a><div data-lang-selector></div></div></header>
+<header class="site-header"><div class="container nav-wrap"><a class="brand" href="../">🐍 Snake Mania <span>Premium</span></a><div data-lang-selector></div></div></header>
 <main class="sp-page"><div class="container">
 <nav class="sp-crumb" aria-label="Breadcrumb"><a href="../">Home</a> / <a href="../#explore">Library</a> / ${esc(s.name)}</nav>
 <article class="sp-layout">
@@ -232,7 +232,7 @@ ${related.length ? `<div class="sp-section"><h2>RELATED SPECIES</h2><div class="
 </div>
 </article>
 </div></main>
-<footer><div class="container copyright">© 2026 Snake Menia Premium · Developed by Md Irfan Mahmud · v8.0 · Educational use only</div></footer>
+<footer><div class="container copyright">© 2026 Snake Mania Premium · Developed by Md Irfan Mahmud · v8.0 · Educational use only</div></footer>
 <script defer src="../js/i18n.js?v=${VERSION}"></script>
 <script defer src="../js/language-selector.js?v=${VERSION}"></script>
 </body>

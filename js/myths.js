@@ -1,4 +1,4 @@
-// Snake Menia — Myth Buster (Phase 6b).
+// Snake Mania — Myth Buster (Phase 6b).
 // Every myth/fact pair was verified against a named external source
 // (checked 2026-12-07) and carries its source link on the card. Nothing
 // here is invented folklore. The "all snakes are venomous" card is the
@@ -74,7 +74,7 @@
       id: 'all-venomous', category: 'body',
       myth: 'All snakes are venomous.',
       fact: '{FACT_COUNTS}',
-      sourceLabel: 'Snake Menia species data (data.js)',
+      sourceLabel: 'Snake Mania species data (data.js)',
       sourceUrl: 'index.html#explore'
     }
   ];
@@ -99,7 +99,7 @@
 
   function shareText(m) {
     return 'MYTH: ' + m.myth + '\nFACT: ' + factText(m) +
-      '\n— Snake Menia Myth Buster';
+      '\n— Snake Mania Myth Buster';
   }
 
   var CATEGORIES = {

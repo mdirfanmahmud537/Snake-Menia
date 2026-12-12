@@ -1,4 +1,4 @@
-// Snake Menia — Virtual Museum (Phase 6b).
+// Snake Mania — Virtual Museum (Phase 6b).
 // Every exhibition is derived from the encyclopedia's own species data
 // (data.js: 326 species). Nothing is invented: lengths come from the
 // recorded length ranges, "rare" means an IUCN threatened category, and

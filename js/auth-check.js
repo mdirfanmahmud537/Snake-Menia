@@ -1,4 +1,4 @@
-// Snake Menia Premium — first-paint auth-state classifier (Phase 3 CSP:
+// Snake Mania Premium — first-paint auth-state classifier (Phase 3 CSP:
 // moved verbatim from the inline <script> in <head> of auth.html).
 // config.js only sets window.SNAKE_MENIA_CONFIG (plain assignments, no
 // dependencies), so this loads synchronously here in <head> right after

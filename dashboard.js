@@ -1,4 +1,4 @@
-// Snake Menia Premium — User dashboard (guest mode + Supabase when configured)
+// Snake Mania Premium — User dashboard (guest mode + Supabase when configured)
 // Guest data lives in localStorage under the same safe keys as the main site.
 // Nothing here is faked: every number is computed from real stored data.
 // When Supabase is configured and the user is signed in, the profile is read
@@ -510,7 +510,7 @@
     if (menuBtn) menuBtn.addEventListener('click', function () {
       const nav = $('mainNav'); const open = nav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.textContent = open ? '×' : '☰';
+      
     });
 
     const profile = getProfile();
@@ -698,7 +698,7 @@
         return;
       }
       if (!Sync) { status.textContent = 'Sync module not loaded — cannot request deletion. Reload the page.'; return; }
-      if (!window.confirm('Request deletion of your Snake Menia account? Your private data (profile, favourites, collections, journal, messages, follows, quiz data) will be deleted permanently once you confirm and the request is completed. Your public posts and comments are kept, anonymized as “Deleted user”. This cannot be undone. No timeframe is promised — you can track the status here.')) return;
+      if (!window.confirm('Request deletion of your Snake Mania account? Your private data (profile, favourites, collections, journal, messages, follows, quiz data) will be deleted permanently once you confirm and the request is completed. Your public posts and comments are kept, anonymized as “Deleted user”. This cannot be undone. No timeframe is promised — you can track the status here.')) return;
       try {
         var res = await Sync.requestDeletion();
         if (!res.ok) {
@@ -841,7 +841,7 @@
     exportDataBtn.addEventListener('click', async function () {
       var data = {
         exportedAt: new Date().toISOString(),
-        app: 'Snake Menia Premium',
+        app: 'Snake Mania Premium',
         owner: getProfile().displayName || (currentAccount && currentAccount.email) || 'Guest explorer',
         source: 'local',
         profile: getProfile(),

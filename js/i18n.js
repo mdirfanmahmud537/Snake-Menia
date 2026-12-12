@@ -1,4 +1,4 @@
-/* Snake Menia — native i18n core (V8.0).
+/* Snake Mania — native i18n core (V8.0).
  * Replaces Google Translate with local JSON dictionaries (22 languages).
  * - t(key, vars): dictionary lookup with English fallback (never a raw key).
  * - tp(text): phrase lookup (English source strings) with English fallback.

@@ -1,4 +1,4 @@
-// Snake Menia Premium — Private direct messages (Supabase-backed)
+// Snake Mania Premium — Private direct messages (Supabase-backed)
 // One-to-one messages on the public.messages table (sender_id, receiver_id,
 // body, is_read, read_at). Only the two participants can read a message —
 // enforced by Row Level Security, never by hiding UI. Message contents are
@@ -378,7 +378,7 @@
     if (menuBtn) menuBtn.addEventListener('click', function () {
       const nav = $('mainNav'); const open = nav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.textContent = open ? '×' : '☰';
+      
     });
 
     $('loadMoreConvBtn').addEventListener('click', function () { loadConversations(false); });

@@ -1,4 +1,4 @@
-// Snake Menia Premium — 2D illustrated snake anatomy (Phase 7, 2D-first).
+// Snake Mania Premium — 2D illustrated snake anatomy (Phase 7, 2D-first).
 // Labelled SVG diagrams drawn in code. These are GENERAL snake anatomy:
 // organ positions and sizes vary between species. There is NO 3D model here
 // and nothing on this page is presented as a verified 3D anatomical model.

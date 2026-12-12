@@ -1,4 +1,4 @@
-// Snake Menia Premium — Wildlife community (Supabase-backed, honest when unconfigured)
+// Snake Mania Premium — Wildlife community (Supabase-backed, honest when unconfigured)
 // No fake posts, no fake users. When Supabase is not configured the feed is
 // empty by design and the composer is disabled. When configured, this module
 // talks to the real tables: posts, comments, reactions, follows,
@@ -794,9 +794,9 @@
   }
 
   const REACTION_TYPES = [
-    { type: 'like', label: 'Like', mark: '♥' },
-    { type: 'love', label: 'Love', mark: '♥' },
-    { type: 'learned', label: 'Learned', mark: '✦' }
+    { type: 'like', label: 'Like', mark: '<svg class="icon icon-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.7 0 3.2.9 4 2.2C12.8 5.9 14.3 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg>' },
+    { type: 'love', label: 'Love', mark: '<svg class="icon icon-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.7 0 3.2.9 4 2.2C12.8 5.9 14.3 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg>' },
+    { type: 'learned', label: 'Learned', mark: '<svg class="icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2l2.2 7.8L22 12l-7.8 2.2L12 22l-2.2-7.8L2 12l7.8-2.2z"/></svg>' }
   ];
 
   async function buildPostEl(p) {
@@ -834,7 +834,8 @@
     reactions.forEach(function (r) { counts[r.type] = (counts[r.type] || 0) + 1; });
     const myType = Store.user ? (reactions.find(function (r) { return r.user_id === Store.user.id; }) || {}).type : null;
     REACTION_TYPES.forEach(function (rt) {
-      const btn = el('button', 'btn btn-outline btn-small' + (myType === rt.type ? ' active' : ''), rt.mark + ' ' + rt.label + (counts[rt.type] ? ' ' + counts[rt.type] : ''));
+      const btn = el('button', 'btn btn-outline btn-small' + (myType === rt.type ? ' active' : ''));
+      btn.innerHTML = rt.mark + ' ' + rt.label + (counts[rt.type] ? ' ' + counts[rt.type] : '');
       btn.type = 'button';
       btn.addEventListener('click', async function () {
         if (!Store.user) { toast('Sign in to react.'); return; }
@@ -1219,7 +1220,7 @@
     if (menuBtn) menuBtn.addEventListener('click', function () {
       const nav = $('mainNav'); const open = nav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.textContent = open ? '×' : '☰';
+      
     });
 
     document.querySelectorAll('.tab-btn').forEach(function (btn) {

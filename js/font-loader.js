@@ -1,4 +1,4 @@
-// Snake Menia Premium — font preload loader (Phase 3 CSP: replaces the
+// Snake Mania Premium — font preload loader (Phase 3 CSP: replaces the
 // inline onload="this.onload=null;this.rel='stylesheet'" on the Google Fonts
 // <link rel="preload" as="style"> in index.html).
 // This file loads synchronously in <head>, immediately after the preload

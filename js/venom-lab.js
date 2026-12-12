@@ -1,4 +1,4 @@
-// Venom Lab — Snake Menia Premium.
+// Venom Lab — Snake Mania Premium.
 // Explores venom data from the encyclopedia's own dataset (data.js, 326
 // species). No LD50 values, venom yields, weights, lifespans or reproduction
 // data exist in the dataset, so none are shown or estimated anywhere here.

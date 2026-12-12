@@ -1,4 +1,4 @@
-// Snake Time Machine — Snake Menia Premium.
+// Snake Time Machine — Snake Mania Premium.
 // Five prehistoric snakes, each fact verified against published sources
 // (see the Sources section on the page) in December 2026. All lengths are
 // ESTIMATES from fossil vertebrae — no complete prehistoric snake skeleton

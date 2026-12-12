@@ -8,7 +8,7 @@ function storeParse(k,fallback){try{const v=storeGet(k);if(v===null)return fallb
 const favs=new Set(storeParse('snake-menia-favs',[]).map(x=>{if(SNAKES.some(s=>s.id===x))return x;const byName=SNAKES.find(s=>s.name===x);return byName?byName.id:null;}).filter(Boolean));
 function saveFavs(){storeSet(LKEY('snake-menia-favs'),JSON.stringify([...favs]));}
 function reloadFavsFromStorage(){favs.clear();storeParse('snake-menia-favs',[]).map(x=>{if(SNAKES.some(s=>s.id===x))return x;const byName=SNAKES.find(s=>s.name===x);return byName?byName.id:null;}).filter(Boolean).forEach(id=>favs.add(id));}
-function toggleFav(id,btn){if(favs.has(id)){favs.delete(id);}else{favs.add(id);}saveFavs();if(btn)btn.classList.toggle('active',favs.has(id));if(btn)btn.textContent=favs.has(id)?'♥ Saved':'♡ Save';if(state.filter==='fav'){state.limit=12;renderList();}syncFavsToCloud();}
+function toggleFav(id,btn){if(favs.has(id)){favs.delete(id);}else{favs.add(id);}saveFavs();if(btn)btn.classList.toggle('active',favs.has(id));if(btn)btn.innerHTML=(favs.has(id)?HEART_FILLED:HEART_OUTLINE)+(favs.has(id)?' Saved':' Save');if(state.filter==='fav'){state.limit=12;renderList();}syncFavsToCloud();}
 function syncFavsToCloud(){if(!Sync||!Sync.isConfigured()||!syncUserId)return;try{var p=Sync.syncFavourites(syncUserId,[...favs]);if(p&&typeof p.catch==='function')p.catch(function(){});}catch(e){/* local favourites are the fallback; a failed cloud write never blocks the UI */}}
 // --- Live backend sync (V5.0 Phase 2) ---
 // Supabase is the source of truth for published species when configured;
@@ -41,6 +41,7 @@ function setSyncBadge(mode,detail){
   else if(mode==='updating'){b.textContent='↻ Checking live database…';b.classList.remove('live');}
   else{b.textContent='○ Offline encyclopedia — static data';b.classList.remove('live');}
   if(detail)b.title=detail;
+  if(mode==='live'||mode==='cached')updateNet();
 }
 function applyLiveSpecies(list){
   if(!Array.isArray(list)||list.length<300||list.length>500)return false;
@@ -56,6 +57,7 @@ function applyLiveSpecies(list){
   rebuildBuiltLazySections();renderRecent();
   ['familyFilter','regionFilter','countryFilter','categoryFilter'].forEach(id=>{const sel=$(id);if(!sel)return;sel.querySelectorAll('option:not([value="all"])').forEach(o=>o.remove());});
   fillSelect('familyFilter',SNAKES.map(s=>s.family));fillSelect('regionFilter',SNAKES.map(s=>s.region));fillSelect('categoryFilter',SNAKES.map(s=>s.category));fillSelect('countryFilter',SNAKES.flatMap(s=>s.countries||[]));buildCountryDropdown();
+  _liveSettled=true;
   setTotals(SNAKES.length);
   animateStats();render();
   return true;
@@ -100,9 +102,12 @@ async function initLiveContent(){
 // Every DB failure falls back to the local render — the grid never goes blank.
 let dbBrowse=false,dbTotal=0,dbPage=1,dbRatingCounts=null,dbFiltersKey='';
 // Total-species counters ([data-total] spans + the "All species" quick
-// filter). null = still loading: the spans show "…" until the live DB total
-// or the offline fallback resolves, so the page never claims 326 while the
-// 4,252-species database may still load.
+// filter). They paint immediately with the verified checklist numbers
+// (4,252 total; 876 / 850 / 2,526 venom split) instead of "…"/0, the live
+// DB then confirms or corrects them, and only a genuine offline fallback
+// (database unreachable) drops them to the curated 326 set.
+const CHECKLIST_TOTALS=[4252,876,850,2526];
+let _liveSettled=false;
 function setTotals(n){const t=(n===null||n===undefined)?'…':(n+'+');document.querySelectorAll('[data-total]').forEach(x=>x.textContent=t);const q=$('allQuick');if(q)q.textContent=(n===null||n===undefined)?'…':String(n);}
 const DB_PAGE_SIZE=24;
 function dbPagination(){return window.SnakeMeniaPagination||null;}
@@ -165,9 +170,9 @@ async function initDbBrowse(){
   try{
     dbRatingCounts=await P.fetchRatingCounts();
   }catch(e){dbRatingCounts=null;/* stats are enhancement; the grid still works */}
-  // Re-animate the stats strip with the live values (or the fallback if the
-  // rating counts failed): the boot-time call may already have animated the
-  // 326 fallback while the DB was still loading.
+  // Re-animate the stats strip with the live values: the boot-time call
+  // animated the verified checklist numbers while the DB was loading, so
+  // this normally lands on the same values the database confirms.
   animateStats();
   setSyncBadge('live','Live database connected — browsing all '+dbTotal+' species.');
   await renderDb(false);
@@ -196,6 +201,8 @@ function setContinent(c){if(dbBrowse&&c!=='all')exitDbBrowse('Continent filters 
 function clearContinent(){setContinent('all');}
 
 const photoCache=new Map();
+const HEART_FILLED='<svg class="icon icon-heart" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.7 0 3.2.9 4 2.2C12.8 5.9 14.3 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg>';
+const HEART_OUTLINE='<svg class="icon icon-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 20.5C7 16.5 3.5 13.3 3.5 9.6 3.5 7 5.5 5 8 5c1.7 0 3.2.9 4 2.2C12.8 5.9 14.3 5 16 5c2.5 0 4.5 2 4.5 4.6 0 3.7-3.5 6.9-8.5 10.9z"/></svg>';
 const snakeMark='<svg viewBox="0 0 60 60" aria-hidden="true"><path d="M40 12c-16-10-35 9-20 19l17 8c12 8-9 17-21 7" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="40" cy="12" r="5" fill="currentColor"/></svg>';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function stars(n){return `<span class="stars" role="img" aria-label="${n} out of 5 stars">${'★'.repeat(n)}<span class="empty">${'☆'.repeat(5-n)}</span></span>`;}
@@ -295,7 +302,7 @@ function openPhotoLightbox(s){
 }
 function directPhoto(s){if(!s.image)return null;const lic=s.imageLicense?' · '+s.imageLicense:'';return{url:s.image,credit:(s.imageCredit||'Wikimedia')+' photo'+lic+' · in-site',link:s.imageSource||photoGallery(s)};}
 async function restPhoto(s){try{const d=await json('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(s.scientific.replaceAll(' ','_')));if(d.type==='disambiguation')return null;const canon=(d.titles?.canonical||'').replaceAll('_',' ').toLowerCase();if(canon&&canon!==s.scientific.toLowerCase()&&canon!==s.name.toLowerCase())return null;if(!d.thumbnail?.source)return null;return{url:d.thumbnail.source,credit:'Wikimedia photo · in-site',link:d.content_urls?.desktop?.page||photoGallery(s)};}catch(e){return null;}}
-function makePhoto(s,large=false){const box=el('div',large?'detail-photo':'photo');box.classList.add('loading');const ph=el('div','photo-placeholder');ph.innerHTML=snakeMark;const status=el('div','photo-status','Loading photo…');const img=el('img');img.alt=`Photograph of ${s.name} (${s.scientific})`;img.loading='lazy';img.decoding='async';if(large){img.style.cursor='zoom-in';img.title='View full image';img.addEventListener('click',()=>openPhotoLightbox(s));}const credit=el('a','photo-credit');credit.hidden=true;const retry=el('button','photo-retry','↻ Retry photo');retry.type='button';retry.hidden=true;retry.addEventListener('click',e=>{e.stopPropagation();retryPhoto(box);});box.append(ph,status,img,statusBadge(s),credit,retry);box._img={s,img,status,credit,ph,retry,large};if(photoObserver)photoObserver.observe(box);else loadPhoto(box);return box;}
+function makePhoto(s,large=false){const box=el('div',large?'detail-photo':'photo');box.classList.add('loading');const ph=el('div','photo-placeholder');ph.innerHTML=snakeMark;const status=el('div','photo-status','Loading photo…');const img=el('img');img.alt=`Photograph of ${s.name} (${s.scientific})`;img.loading='lazy';img.decoding='async';if(large){img.style.cursor='zoom-in';img.title='View full image';img.addEventListener('click',()=>openPhotoLightbox(s));}const credit=el('a','photo-credit');credit.hidden=true;const retry=el('button','photo-retry','↻ Retry photo');retry.type='button';retry.hidden=true;retry.addEventListener('click',e=>{e.stopPropagation();retryPhoto(box);});box.append(ph,status,img);if(!large)box.append(statusBadge(s));box.append(credit,retry);box._img={s,img,status,credit,ph,retry,large};if(photoObserver)photoObserver.observe(box);else loadPhoto(box);return box;}
 function retryPhoto(box){const {s,img,status,credit,ph,retry}=box._img;clearPhotoFailures(s);photoCache.delete(s.scientific);img.classList.remove('failed','ready');img.removeAttribute('src');img.removeAttribute('srcset');status.hidden=false;status.textContent='Loading photo…';ph.hidden=false;credit.hidden=true;retry.hidden=true;box.classList.add('loading');delete box.dataset.started;loadPhoto(box);}
 // Card photo buttons (role=button) deliberately carry NO aria-label:
 // their accessible name comes from their content (status text, <img> alt,
@@ -360,7 +367,7 @@ function makeCard(s){const card=el('article','snake-card');card.dataset.sid=s.id
 // photos reveal the credit link (48/48 cards). The wrap is the positioning
 // context for both, so the credit/retry render in exactly the same place.
 const wrap=el('div','photo-wrap');const credit=photo.querySelector('.photo-credit');const retry=photo.querySelector('.photo-retry');wrap.append(photo);if(credit)wrap.append(credit);if(retry)wrap.append(retry);card.append(wrap);const body=el('div','card-content');const topline=el('div','card-topline');const name=el('h3','',s.name);topline.append(name);body.append(topline);if(s.scientific!==s.name)body.append(el('p','scientific',s.scientific));body.insertAdjacentHTML('beforeend',ratingMarkup(s));const pills=el('div','card-meta');[s.family,s.category].filter(Boolean).forEach(x=>pills.append(el('span','meta-pill',x)));body.append(pills);const region=el('p','card-region');region.innerHTML=`<span>⌖</span> ${esc(s.region||'Range not yet verified')}`;body.append(region,el('p','card-note',s.note||'No verified profile yet — scientific name from the Reptile Database checklist (Oct 2026).'));const actions=el('div','card-actions');const detail=el('button','detail-btn','Explore profile ↗');detail.type='button';detail.addEventListener('click',()=>openDetail(s));
-const fav=el('button','fav-btn',favs.has(s.id)?'♥ Saved':'♡ Save');fav.type='button';if(favs.has(s.id))fav.classList.add('active');fav.addEventListener('click',()=>toggleFav(s.id,fav));const gallery=external(el('a','gallery-link','Photo gallery'),photoGallery(s));const cmp=el('button','compare-btn','⚖ Compare');cmp.type='button';if(compareList.includes(s.id))cmp.classList.add('active');cmp.addEventListener('click',e=>{e.stopPropagation();toggleCompare(s.id,cmp);});actions.append(detail,fav,cmp,gallery);body.append(actions);card.append(body);return card;}
+const fav=el('button','fav-btn');fav.innerHTML=(favs.has(s.id)?HEART_FILLED:HEART_OUTLINE)+(favs.has(s.id)?' Saved':' Save');fav.type='button';if(favs.has(s.id))fav.classList.add('active');fav.addEventListener('click',()=>toggleFav(s.id,fav));const gallery=external(el('a','gallery-link','Photo gallery'),photoGallery(s));const cmp=el('button','compare-btn','⚖ Compare');cmp.type='button';if(compareList.includes(s.id))cmp.classList.add('active');cmp.addEventListener('click',e=>{e.stopPropagation();toggleCompare(s.id,cmp);});actions.append(detail,fav,cmp,gallery);body.append(actions);card.append(body);return card;}
 function match(s){const q=$('search').value.trim().toLowerCase();const colOk=state.collection==='all'||COLLECTIONS.some(c=>c.key===state.collection&&c.test(s));const family=$('familyFilter').value;const region=$('regionFilter').value;const category=$('categoryFilter').value;const country=$('countryFilter').value;const type=$('typeFilter').value;const f=state.filter;const searchable=[s.name,s.scientific,s.family,s.category,s.region,s.habitat,s.diet,s.behavior,s.note,s.length||'',s.activity||'',s.conservation||'',...(s.countries||[]),...s.venom].join(' ').toLowerCase();return(!q||searchable.includes(q))&&(family==='all'||s.family===family)&&(region==='all'||s.region===region)&&(category==='all'||s.category===category)&&(country==='all'||(s.countries||[]).includes(country))&&(type==='all'||(type==='None'?!s.venom.length:s.venom.some(v=>v.toLowerCase().includes(type.toLowerCase()))))&&(state.continent==='all'||(state.continent==='sea'?(s.category==='Sea snake'||s.category==='Sea krait'):(s.continents||[]).includes(state.continent)))&&colOk&&(f==='all'||f==='venomous'&&s.rating>0||f==='non'&&s.rating===0||f==='high'&&s.rating>=4||f==='mild'&&s.rating>=1&&s.rating<=2||f==='unknown'&&(s.rating===null||s.rating===undefined)||f==='fav'&&favs.has(s.id)||f==='eaters'&&/snake/i.test(s.diet||''));}
 function filtered(){const a=SNAKES.filter(match);const sort=$('sort').value;return a.sort((x,y)=>sort==='az'?x.name.localeCompare(y.name):sort==='low'?x.rating-y.rating||x.name.localeCompare(y.name):y.rating-x.rating||x.name.localeCompare(y.name));}
 function render(append=false){_initialRenderToken++;const a=filtered(),grid=$('grid');if(!append){if(photoObserver)grid.querySelectorAll('.photo').forEach(p=>photoObserver.unobserve(p));grid.replaceChildren();}const start=append?grid.children.length:0;a.slice(start,state.limit).forEach(s=>grid.append(makeCard(s)));if(!a.length)grid.append(el('div','empty-state','No matching species found. Try changing a filter or reset the collection.'));$('count').textContent=`Showing ${Math.min(state.limit,a.length)} of ${a.length} matching species`;$('more').hidden=state.limit>=a.length;}
@@ -385,7 +392,7 @@ function openDetail(s,fromHash=false){const root=$('detailContent');root.replace
 // Track C: a DB-only species has no in-memory neighbours — fetch its family
 // page and fill the related box when it arrives, only if this profile is
 // still the open one.
-if(!inLocal&&s.family&&window.SnakeMeniaPagination){const _sid=s.id;window.SnakeMeniaPagination.fetchSpeciesPage({family:s.family,pageSize:5,sort:'az'}).then(res=>{if(!res.ok||currentDetailId!==_sid)return;const rows=(res.rows||[]).filter(x=>x.id!==_sid).slice(0,4);if(!rows.length)return;const relBox=el('div','related-box');relBox.append(el('h4','','RELATED SPECIES'));const relRow=el('div','related-row');rows.forEach(r=>{const b=el('button','related-item',r.name);b.type='button';b.addEventListener('click',()=>openDetail(r));relRow.append(b);});relBox.append(relRow);info.append(relBox);}).catch(()=>{});}const warning=el('p','detail-warning','Educational summary only. Venom composition and clinical effects vary. Do not identify or handle a snake based on this profile.');info.append(warning,external(el('a','gallery-detail','View more photographs ↗'),photoGallery(s)));layout.append(info);root.append(layout);currentDetailId=s.id;if(!fromHash&&location.hash!=='#species/'+s.slug)location.hash='species/'+s.slug;document.title=s.name+' ('+s.scientific+') — Snake Menia Premium';recordRecent(s.id);showDialog('detailDialog');announce(s.name+' profile opened.');}
+if(!inLocal&&s.family&&window.SnakeMeniaPagination){const _sid=s.id;window.SnakeMeniaPagination.fetchSpeciesPage({family:s.family,pageSize:5,sort:'az'}).then(res=>{if(!res.ok||currentDetailId!==_sid)return;const rows=(res.rows||[]).filter(x=>x.id!==_sid).slice(0,4);if(!rows.length)return;const relBox=el('div','related-box');relBox.append(el('h4','','RELATED SPECIES'));const relRow=el('div','related-row');rows.forEach(r=>{const b=el('button','related-item',r.name);b.type='button';b.addEventListener('click',()=>openDetail(r));relRow.append(b);});relBox.append(relRow);info.append(relBox);}).catch(()=>{});}const warning=el('p','detail-warning','Educational summary only. Venom composition and clinical effects vary. Do not identify or handle a snake based on this profile.');info.append(warning,external(el('a','gallery-detail','View more photographs ↗'),photoGallery(s)));layout.append(info);root.append(layout);currentDetailId=s.id;if(!fromHash&&location.hash!=='#species/'+s.slug)location.hash='species/'+s.slug;document.title=s.name+' ('+s.scientific+') — Snake Mania Premium';recordRecent(s.id);showDialog('detailDialog');announce(s.name+' profile opened.');}
 function setupReveal(){if(!('IntersectionObserver'in window)){document.querySelectorAll('.reveal').forEach(x=>x.classList.add('visible'));return;}const ob=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');ob.unobserve(e.target);}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(x=>ob.observe(x));}
 // Stats-strip animation. Re-runnable: each call bumps the animation token,
 // so a later call (live DB values arriving after the 326 fallback animated)
@@ -398,7 +405,7 @@ let _statsAnimToken=0;
 // 2,526 unknown = 4,252, after the 2026-12-12 venom enrichment); the offline fallback uses the curated 326
 // (227 / 99 / 0 — every profiled species has a known venom status).
 // The unknown count is a real, visible stat — never folded into the total.
-function animateStats(){const els=[$('totalStat'),$('venomStat'),$('nonStat'),$('unknownStat')];const vals=(dbBrowse&&dbRatingCounts&&dbRatingCounts.ok)?[dbTotal,dbRatingCounts.venomous,dbRatingCounts.non,dbRatingCounts.unknown]:[SNAKES.length,SNAKES.filter(s=>s.rating>0).length,SNAKES.filter(s=>s.rating===0).length,SNAKES.filter(s=>s.rating===null||s.rating===undefined).length];const token=++_statsAnimToken;if(!('IntersectionObserver'in window)){els.forEach((e,i)=>e.textContent=vals[i]);return;}const obs=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){els.forEach((e,i)=>{const target=vals[i],start=performance.now(),duration=950;function step(now){if(token!==_statsAnimToken)return;const p=Math.min(1,(now-start)/duration);e.textContent=Math.round(target*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(step);}requestAnimationFrame(step);});obs.disconnect();}},{threshold:.5});obs.observe($('totalStat'));}
+function animateStats(){const els=[$('totalStat'),$('venomStat'),$('nonStat'),$('unknownStat')];const vals=(dbBrowse&&dbRatingCounts&&dbRatingCounts.ok)?[dbTotal,dbRatingCounts.venomous,dbRatingCounts.non,dbRatingCounts.unknown]:(!_liveSettled&&Sync&&Sync.isConfigured())?CHECKLIST_TOTALS:[SNAKES.length,SNAKES.filter(s=>s.rating>0).length,SNAKES.filter(s=>s.rating===0).length,SNAKES.filter(s=>s.rating===null||s.rating===undefined).length];const token=++_statsAnimToken;els.forEach((e,i)=>{if(!e)return;const target=vals[i];if(!('requestAnimationFrame'in window)||window.matchMedia('(prefers-reduced-motion: reduce)').matches){e.textContent=target;return;}const start=performance.now(),duration=950;function step(now){if(token!==_statsAnimToken)return;const pr=Math.min(1,(now-start)/duration);e.textContent=Math.round(target*(1-Math.pow(1-pr,3)));if(pr<1)requestAnimationFrame(step);}requestAnimationFrame(step);});}
 
 // --- Compare any two snakes ---
 const compareList=[];
@@ -553,6 +560,7 @@ async function startCompetitiveQuiz(diff){
   quiz.qs=mapServerQuestions(res.questions);quiz.i=0;quiz.score=0;quiz.answers=[];
   showQuizQ();
 }
+function setQuizDiffActive(id){document.querySelectorAll('.quiz-diff').forEach(b=>{const on=b.id===id;b.classList.toggle('btn-primary',on);b.classList.toggle('btn-outline',!on);b.setAttribute('aria-pressed',String(on));});}
 function startQuiz(diff,daily,mode){
   const chosenMode=(daily?'practice':(mode||quizMode||'practice'));
   if(chosenMode==='competitive'){startCompetitiveQuiz(diff||'mixed');return;}
@@ -564,7 +572,9 @@ function showQuizQ(){
   if(!q){finishQuiz(root);return;}
   const total=quiz.qs.length;
   const modeLabel=quiz.mode==='competitive'?' · Competitive · Verified':' · Practice — not a verified result';
-  root.innerHTML=`<div class="detail-info"><span class="detail-status">Question ${quiz.i+1} / ${total} · ${QUIZ_DIFFS[quiz.diff].label}${quiz.daily?' · Daily challenge':''} · Score ${quiz.score}${modeLabel}</span><h2 id="quizTitle">${esc(q.q)}</h2>${q.img?`<img class="quiz-photo" src="${q.img}" alt="Mystery snake" loading="lazy" decoding="async">`:''}<div class="quiz-options">${q.options.map((o,idx)=>`<button class="btn btn-outline quiz-option" type="button" data-idx="${idx}">${esc(o)}</button>`).join('')}</div><p class="quiz-feedback" id="quizFeedback"></p><p class="quiz-explain" id="quizExplain" hidden></p></div>`;
+  root.innerHTML=`<div class="detail-info"><span class="detail-status">Question ${quiz.i+1} / ${total} · ${QUIZ_DIFFS[quiz.diff].label}${quiz.daily?' · Daily challenge':''} · Score ${quiz.score}${modeLabel}</span><h2 id="quizTitle">${esc(q.q)}</h2>${q.img?`<div class="quiz-photo-wrap"><div class="quiz-photo-loading" role="status"><span class="quiz-spinner" aria-hidden="true"></span>Loading photo…</div><img class="quiz-photo" src="${q.img}" alt="Mystery snake" loading="eager" fetchpriority="high" decoding="async"></div>`:''}<div class="quiz-options">${q.options.map((o,idx)=>`<button class="btn btn-outline quiz-option" type="button" data-idx="${idx}"${q.img?' disabled':''}>${esc(o)}</button>`).join('')}</div><p class="quiz-feedback" id="quizFeedback"></p><p class="quiz-explain" id="quizExplain" hidden></p></div>`;
+  if(q.img){const img=root.querySelector('.quiz-photo');const ready=()=>{const l=root.querySelector('.quiz-photo-loading');if(l)l.remove();root.querySelectorAll('.quiz-option').forEach(b=>{if(!b.classList.contains('correct')&&!b.classList.contains('wrong'))b.disabled=false;});};if(img.complete&&img.naturalWidth>0)ready();else{img.addEventListener('load',ready);img.addEventListener('error',ready);const runAtShow=quiz.run;setTimeout(()=>{if(runAtShow===quiz.run)ready();},6000);}}
+  const nextQ=quiz.qs[quiz.i+1];if(nextQ&&nextQ.img){const pre=new Image();pre.src=nextQ.img;}
   announce('Question '+(quiz.i+1)+' of '+total+': '+q.q);
   root.querySelectorAll('.quiz-option').forEach(btn=>btn.addEventListener('click',()=>{
     const idx=parseInt(btn.dataset.idx,10);
@@ -577,8 +587,8 @@ function showQuizQ(){
     fb.textContent=correct?'✓ Correct!':'✗ Not quite — the answer was: '+q.answer;
     fb.className='quiz-feedback '+(correct?'good':'bad');announce(fb.textContent);
     const ex=$('quizExplain');ex.textContent=q.explanation||'';ex.hidden=!q.explanation;
-    root.querySelectorAll('.quiz-option').forEach(b=>b.disabled=true);
-    const run=quiz.run;setTimeout(()=>{if(run!==quiz.run)return;quiz.i++;showQuizQ();},2600);
+    root.querySelectorAll('.quiz-option').forEach(b=>{b.disabled=true;const v=q.values?q.values[parseInt(b.dataset.idx,10)]:q.options[parseInt(b.dataset.idx,10)];if(v===q.answer)b.classList.add('correct');else if(parseInt(b.dataset.idx,10)===idx)b.classList.add('wrong');});
+    const run=quiz.run;setTimeout(()=>{if(run!==quiz.run)return;quiz.i++;showQuizQ();},2000);
   }));
 }
 // Competitive answer: the server checks the answer and returns correct /
@@ -624,7 +634,8 @@ async function answerServerQuestion(idx){
   fb.textContent=correct?'✓ Correct!':'✗ Not quite — the answer was: '+labelForServerValue(q,res.correctAnswer);
   fb.className='quiz-feedback '+(correct?'good':'bad');announce(fb.textContent);
   ex.textContent=q.explanation||'';ex.hidden=!q.explanation;
-  const run3=quiz.run;setTimeout(()=>{if(run3!==quiz.run)return;quiz.i++;showQuizQ();},2600);
+  root.querySelectorAll('.quiz-option').forEach(b=>{const bi=parseInt(b.dataset.idx,10);const v=q.values?q.values[bi]:q.options[bi];if(String(v)===String(res.correctAnswer))b.classList.add('correct');else if(bi===idx)b.classList.add('wrong');});
+  const run3=quiz.run;setTimeout(()=>{if(run3!==quiz.run)return;quiz.i++;showQuizQ();},2000);
 }
 function computeStreak(days){
   const set=new Set(days);let streak=0;const cur=new Date();
@@ -785,7 +796,7 @@ function renderGenus(q){const list=$('genusList');if(!list)return;const query=(q
 const COUNTRY_GEO={'Afghanistan':[33,65],'Algeria':[28,3],'Angola':[-12,18],'Argentina':[-34,-64],'Armenia':[40,45],'Australia':[-25,133],'Bahamas':[24,-78],'Bangladesh':[24,90],'Belize':[17,-89],'Bhutan':[27,90],'Bolivia':[-17,-64],'Botswana':[-22,24],'Brazil':[-10,-55],'Brunei':[4,115],'Cambodia':[13,105],'Cameroon':[6,12],'Canada':[56,-106],'Chile':[-33,-71],'China':[35,105],'Colombia':[4,-74],'Costa Rica':[10,-84],'Cuba':[21,-79],'DR Congo':[-2,23],'Dominican Republic':[19,-71],'Ecuador':[-1,-78],'Egypt':[26,30],'Ethiopia':[9,39],'France':[46,2],'French Guiana':[4,-53],'Georgia':[42,44],'Germany':[51,10],'Ghana':[8,-1],'Greece':[39,22],'Guatemala':[15,-90],'Guyana':[5,-59],'Honduras':[15,-87],'India':[21,78],'Indonesia':[-2,118],'Iran':[32,54],'Israel':[31,35],'Italy':[43,12],'Jamaica':[18,-77],'Japan':[36,138],'Jordan':[31,36],'Kazakhstan':[48,68],'Kenya':[0,38],'Kyrgyzstan':[41,75],'Laos':[18,104],'Libya':[25,17],'Madagascar':[-19,47],'Malaysia':[4,102],'Mexico':[23,-102],'Mongolia':[46,105],'Morocco':[32,-6],'Mozambique':[-19,35],'Myanmar':[22,96],'Namibia':[-22,17],'Nepal':[28,84],'New Caledonia':[-22,166],'New Zealand':[-41,174],'Nicaragua':[13,-85],'Nigeria':[10,8],'Oman':[21,57],'Pakistan':[30,70],'Palestine':[32,35],'Panama':[9,-80],'Papua New Guinea':[-6,147],'Paraguay':[-23,-58],'Peru':[-10,-76],'Philippines':[13,122],'Portugal':[39,-8],'Puerto Rico':[18,-66],'Russia':[60,100],'Saudi Arabia':[24,45],'Singapore':[1,104],'South Africa':[-29,25],'South Korea':[36,128],'Spain':[40,-4],'Sri Lanka':[7,81],'Suriname':[4,-56],'Taiwan':[24,121],'Tajikistan':[39,71],'Tanzania':[-6,35],'Thailand':[16,101],'Timor-Leste':[-9,126],'Tunisia':[34,9],'Turkey':[39,35],'Turkmenistan':[39,59],'Uganda':[1,32],'United Arab Emirates':[24,54],'United Kingdom':[54,-2],'United States':[39,-98],'Uruguay':[-33,-56],'Uzbekistan':[41,64],'Venezuela':[7,-66],'Vietnam':[14,108],'Yemen':[15,48],'Zambia':[-14,28],'Zimbabwe':[-19,30]};
 let atlasApi=null;let atlasLoadPromise=null;let atlasVenom='all';let atlasContinent='all';let _ccCache=null;
 function countryContinents(name){if(!_ccCache){_ccCache={};SNAKES.forEach(s=>{(s.countries||[]).forEach(c=>{const set=_ccCache[c]||(_ccCache[c]=new Set());(s.continents||[]).forEach(k=>set.add(k));});});}return _ccCache[name]||new Set();}
-function loadAtlas(){if(atlasApi)return Promise.resolve(atlasApi);if(!atlasLoadPromise){const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error('Atlas load timed out')),12000));atlasLoadPromise=Promise.race([import('./js/atlas.js?v=20').then(m=>m.initAtlas({$,esc,announce,flagImg,countryStats,selectCountry,COUNTRY_GEO,COUNTRY_CODES,SNAKES,venom:atlasVenom,continent:atlasContinent,onContinentChange:(c)=>{atlasContinent=c;renderCountryDir(($('countryDirSearch')||{}).value||'');}})).then(a=>{atlasApi=a;return a;}),timeout]).catch(e=>{atlasLoadPromise=null;throw e;});}return atlasLoadPromise;}
+function loadAtlas(){if(atlasApi)return Promise.resolve(atlasApi);if(!atlasLoadPromise){const timeout=new Promise((_,rej)=>setTimeout(()=>rej(new Error('Atlas load timed out')),12000));atlasLoadPromise=Promise.race([import('./js/atlas.js?v=21').then(m=>m.initAtlas({$,esc,announce,flagImg,countryStats,selectCountry,COUNTRY_GEO,COUNTRY_CODES,SNAKES,venom:atlasVenom,continent:atlasContinent,onContinentChange:(c)=>{atlasContinent=c;renderCountryDir(($('countryDirSearch')||{}).value||'');}})).then(a=>{atlasApi=a;return a;}),timeout]).catch(e=>{atlasLoadPromise=null;throw e;});}return atlasLoadPromise;}
 function atlasFocus(name){loadAtlas().then(a=>a.focusCountry(name)).catch(()=>{});}
 function applyAtlasVenom(){if(atlasApi)atlasApi.setVenom(atlasVenom);}
 function countryStats(name){const list=SNAKES.filter(s=>(s.countries||[]).includes(name));const isEnd=s=>['Critically Endangered','Endangered','Vulnerable'].includes(s.conservation);return{total:list.length,ven:list.filter(s=>s.rating>=3).length,mild:list.filter(s=>s.rating>=1&&s.rating<=2).length,non:list.filter(s=>s.rating===0).length,end:list.filter(isEnd).length};}
@@ -821,15 +832,16 @@ const HABITAT_GROUPS=[
 ];
 function buildHabitats(){const g=$('habitatGrid');if(!g)return;g.replaceChildren();HABITAT_GROUPS.forEach(h=>{const n=SNAKES.filter(h.test).length;const card=document.createElement('button');card.className='habitat-card';card.type='button';card.innerHTML=`<span class="collection-count">${n}</span><b>${esc(h.label)}</b><span>${esc(h.desc)}</span>`;card.addEventListener('click',()=>{$('search').value=h.key==='ocean'?'sea':h.label.toLowerCase().split(' ')[0];$('search').dispatchEvent(new Event('input'));document.getElementById('explore').scrollIntoView?.({behavior:'smooth'});});g.append(card);});}
 // --- Taxonomy tree (family > genus > species) ---
-function buildTaxonomyTree(){const root=$('treeRoot');if(!root)return;root.replaceChildren();const fams=[...new Set(SNAKES.map(s=>s.family))].sort();fams.forEach(f=>{const famList=SNAKES.filter(s=>s.family===f);const det=document.createElement('details');det.className='tree-family';const sum=document.createElement('summary');sum.innerHTML=`<b>${esc(f)}</b><span>${famList.length} species · ${[...new Set(famList.map(s=>s.scientific.split(' ')[0]))].length} genera</span>`;det.append(sum);const genera={};famList.forEach(s=>{const g=s.scientific.split(' ')[0];(genera[g]=genera[g]||[]).push(s);});Object.entries(genera).sort((a,b)=>b[1].length-a[1].length).forEach(([g,list])=>{const gdet=document.createElement('details');gdet.className='tree-genus';const gsum=document.createElement('summary');gsum.innerHTML=`<i>${esc(g)}</i><span>${list.length} species</span>`;gdet.append(gsum);const ul=document.createElement('ul');ul.className='tree-species';list.sort((a,b)=>a.name.localeCompare(b.name)).forEach(sp=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';b.className='tree-species-btn';b.textContent=sp.name;b.addEventListener('click',()=>openDetail(sp));li.append(b);ul.append(li);});gdet.append(ul);det.append(gdet);});root.append(det);});}
+function buildTaxonomyTree(){const root=$('treeRoot');if(!root)return;root.replaceChildren();const fams=[...new Set(SNAKES.map(s=>s.family))].sort();fams.forEach(f=>{const famList=SNAKES.filter(s=>s.family===f);const det=document.createElement('details');det.className='tree-family';const sum=document.createElement('summary');const genusCount=new Set(famList.map(s=>s.scientific.split(' ')[0])).size;sum.innerHTML=`<b>${esc(f)}</b><span>${famList.length} species · ${genusCount} ${genusCount===1?'genus':'genera'}</span>`;det.append(sum);const genera={};famList.forEach(s=>{const g=s.scientific.split(' ')[0];(genera[g]=genera[g]||[]).push(s);});Object.entries(genera).sort((a,b)=>b[1].length-a[1].length).forEach(([g,list])=>{const gdet=document.createElement('details');gdet.className='tree-genus';const gsum=document.createElement('summary');gsum.innerHTML=`<i>${esc(g)}</i><span>${list.length} species</span>`;gdet.append(gsum);const ul=document.createElement('ul');ul.className='tree-species';list.sort((a,b)=>a.name.localeCompare(b.name)).forEach(sp=>{const li=document.createElement('li');const b=document.createElement('button');b.type='button';b.className='tree-species-btn';b.textContent=sp.name;b.addEventListener('click',()=>openDetail(sp));li.append(b);ul.append(li);});gdet.append(ul);det.append(gdet);});root.append(det);});}
 // --- Hash routing for species pages ---
 window.addEventListener('hashchange',()=>{if(location.hash.includes('access_token=')){location.replace('auth.html'+location.hash);return;}const m=location.hash.match(/^#species\/([a-z0-9-]+)$/);if(m){const s=SNAKES.find(x=>x.slug===m[1]);if(s&&currentDetailId!==s.id)openDetail(s,true);else if(!s&&window.SnakeMeniaPagination)window.SnakeMeniaPagination.fetchSpeciesById(m[1]).then(r=>{if(r.ok&&currentDetailId!==r.species.id)openDetail(r.species,true);}).catch(()=>{});}else if(currentDetailId){closeDialogEl('detailDialog');}});
-const DEFAULT_TITLE='Snake Menia Premium — 4,252 Snakes From Around the World';
+const DEFAULT_TITLE='Snake Mania Premium — 4,252 Snakes From Around the World';
 $('closeDialog').addEventListener('click',()=>closeDialogEl('detailDialog'));$('detailDialog').addEventListener('close',()=>{if(location.hash.startsWith('#species/'))history.replaceState(null,'',location.pathname+location.search+'#explore');document.title=DEFAULT_TITLE;currentDetailId=null;announce('Species profile closed.');});const _cc=$('collectionChip');if(_cc)_cc.addEventListener('click',clearCollection);const _cds=$('countryDirSearch');if(_cds)_cds.addEventListener('input',()=>renderCountryDir(_cds.value));const _gs=$('genusSearch');if(_gs)_gs.addEventListener('input',()=>renderGenus(_gs.value));const _bb=$('bangladeshBtn');if(_bb)_bb.addEventListener('click',()=>{atlasFocus('Bangladesh');selectCountry('Bangladesh');});$('detailDialog').addEventListener('click',e=>{if(e.target===$('detailDialog'))closeDialogEl('detailDialog');});
 let searchTimer=null,renderTimer=null;$('search').addEventListener('input',()=>{clearTimeout(renderTimer);renderTimer=setTimeout(()=>{state.limit=12;renderList();},250);clearTimeout(searchTimer);searchTimer=setTimeout(()=>renderSuggest($('search').value),150);});$('search').addEventListener('keydown',e=>{if(e.key==='ArrowDown'){e.preventDefault();const first=$('searchSuggest')?.querySelector('.suggest-item');if(first)first.focus();}else if(e.key==='Escape'){closeSuggest();}});document.addEventListener('click',e=>{if(!e.target.closest('.collection-toolbar'))closeSuggest();});['familyFilter','regionFilter','countryFilter','categoryFilter','typeFilter','sort'].forEach(id=>$(id).addEventListener('change',()=>{state.limit=12;renderList();}));document.querySelectorAll('.quick-filter').forEach(b=>b.addEventListener('click',()=>{if(!b.dataset.filter)return;setQuickFilter(b.dataset.filter);}));$('reset').addEventListener('click',()=>{$('search').value='';['familyFilter','regionFilter','countryFilter','categoryFilter','typeFilter'].forEach(id=>$(id).value='all');$('sort').value='high';$('countryFilter').dispatchEvent(new Event('change'));clearContinent();setQuickFilter('all');});const _chip=$('continentChip');if(_chip)_chip.addEventListener('click',clearContinent);$('more').addEventListener('click',()=>{renderList(true);});
-$('menuToggle').addEventListener('click',()=>{const nav=$('mainNav'),open=nav.classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(open));$('menuToggle').textContent=open?'×':'☰';});document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>{$('mainNav').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');$('menuToggle').textContent='☰';}));
+$('menuToggle').addEventListener('click',()=>{const nav=$('mainNav'),open=nav.classList.toggle('open');$('menuToggle').setAttribute('aria-expanded',String(open));});document.querySelectorAll('.main-nav a').forEach(a=>a.addEventListener('click',()=>{$('mainNav').classList.remove('open');$('menuToggle').setAttribute('aria-expanded','false');}));
+document.addEventListener('click',e=>{const a=e.target.closest?e.target.closest('a[href^="#"]'):null;if(!a)return;const hash=a.getAttribute('href');if(!hash||hash.length<2||hash.startsWith('#species/'))return;const target=document.getElementById(hash.slice(1));if(!target)return;e.preventDefault();buildAllLazySections();target.classList.add('visible');const nav=$('mainNav');if(nav)nav.classList.remove('open');const mt=$('menuToggle');if(mt)mt.setAttribute('aria-expanded','false');try{history.pushState(null,'',hash);}catch(err){}requestAnimationFrame(()=>{const dist=Math.abs(target.getBoundingClientRect().top);target.scrollIntoView({behavior:dist>2500?'instant':'smooth',block:'start'});});});
 window.addEventListener('scroll',()=>{const max=document.documentElement.scrollHeight-window.innerHeight;const p=max>0?window.scrollY/max*100:0;$('scrollProgress').style.width=p+'%';},{passive:true});
-setTotals(null);
+setTotals(CHECKLIST_TOTALS[0]);
 function doRandom(){const s=randomSnake();showSpotlight(s);openDetail(s);}
 // Quiz mode toggle (V6.0, trusted sessions): Practice (local, always) vs
 // Competitive (verified, server session). Injected here so index.html stays
@@ -859,7 +871,7 @@ function initQuizMode(){
   renderQuizModeNote();
 }
 initQuizMode();
-['quizHero'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',()=>startQuiz('mixed',false,quizMode));});$('closeQuiz').addEventListener('click',()=>{quiz.run++;closeDialogEl('quizDialog');});$('quizDialog').addEventListener('close',()=>{quiz.run++;});$('quizDialog').addEventListener('cancel',()=>{quiz.run++;});$('closeCompare').addEventListener('click',()=>closeDialogEl('compareDialog'));$('closeLightbox').addEventListener('click',()=>closeDialogEl('photoLightbox'));$('photoLightbox').addEventListener('click',e=>{if(e.target===$('photoLightbox'))closeDialogEl('photoLightbox');});$('compareGo').addEventListener('click',openCompare);$('compareClear').addEventListener('click',()=>{compareList.length=0;document.querySelectorAll('.compare-btn').forEach(b=>b.classList.remove('active'));updateCompareBar();});[['quizBeginner','beginner'],['quizStart','intermediate'],['quizExpert','expert']].forEach(([id,diff])=>{const b=$(id);if(b)b.addEventListener('click',()=>startQuiz(diff,false,quizMode));});const _qd=$('quizDaily');if(_qd)_qd.addEventListener('click',()=>startQuiz('mixed',true,quizMode));const _best=storeGet(LKEY('snake-menia-quiz-best'));if(_best&&$('quizBest'))$('quizBest').textContent='Best score: '+_best+'/5';renderQuizMeta();
+['quizHero'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',()=>startQuiz('mixed',false,quizMode));});$('closeQuiz').addEventListener('click',()=>{quiz.run++;closeDialogEl('quizDialog');});$('quizDialog').addEventListener('close',()=>{quiz.run++;});$('quizDialog').addEventListener('cancel',()=>{quiz.run++;});$('closeCompare').addEventListener('click',()=>closeDialogEl('compareDialog'));$('closeLightbox').addEventListener('click',()=>closeDialogEl('photoLightbox'));$('photoLightbox').addEventListener('click',e=>{if(e.target===$('photoLightbox'))closeDialogEl('photoLightbox');});$('compareGo').addEventListener('click',openCompare);$('compareClear').addEventListener('click',()=>{compareList.length=0;document.querySelectorAll('.compare-btn').forEach(b=>b.classList.remove('active'));updateCompareBar();});[['quizBeginner','beginner'],['quizStart','intermediate'],['quizExpert','expert']].forEach(([id,diff])=>{const b=$(id);if(b)b.addEventListener('click',()=>{setQuizDiffActive(id);startQuiz(diff,false,quizMode);});});const _qd=$('quizDaily');if(_qd)_qd.addEventListener('click',()=>{setQuizDiffActive('quizDaily');startQuiz('mixed',true,quizMode);});const _best=storeGet(LKEY('snake-menia-quiz-best'));if(_best&&$('quizBest'))$('quizBest').textContent='Best score: '+_best+'/5';renderQuizMeta();
 ['randomHero','randomBtn','randomSpot'].forEach(id=>{const b=$(id);if(b)b.addEventListener('click',doRandom);});
 const favSpot=$('favSpot');if(favSpot)favSpot.addEventListener('click',()=>{setQuickFilter('fav');document.getElementById('explore').scrollIntoView?.({behavior:'smooth'});});
 
@@ -1091,7 +1103,7 @@ window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();if(_isStand
 window.addEventListener('appinstalled',()=>{deferredPrompt=null;const b=$('installBtn');if(b)b.hidden=true;});
 if(_isStandalone){const _ib0=$('installBtn');if(_ib0)_ib0.hidden=true;}
 const _ib=$('installBtn');if(_ib)_ib.addEventListener('click',async()=>{if(!deferredPrompt)return;deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;_ib.hidden=true;});
-function updateNet(){const elx=$('netStatus');if(!elx)return;const on=navigator.onLine;elx.textContent=on?'● Online':'● Offline';elx.classList.toggle('online',on);elx.classList.toggle('offline',!on);elx.title=on?'Online':'Offline — some features need internet';}
+function updateNet(){const elx=$('netStatus');if(!elx)return;const on=navigator.onLine||dbBrowse||liveSpeciesOn;elx.textContent=on?'● Online':'● Offline';elx.classList.toggle('online',on);elx.classList.toggle('offline',!on);elx.title=on?'Online':'Offline — some features need internet';}
 window.addEventListener('online',()=>{updateNet();showToast('Back online');});
 window.addEventListener('offline',()=>{updateNet();showToast('You are offline — saved pages still work');});
 updateNet();
@@ -1108,9 +1120,6 @@ updateNet();
 // window.__SM_EAGER_SECTIONS before loading script.js to build everything
 // eagerly, preserving the pre-lazy DOM for unit tests.
 const LAZY_SECTIONS=[
- {id:'regions',build:()=>buildRegions()},
- {id:'collections',build:()=>buildCollections()},
- {id:'habitats',build:()=>buildHabitats()},
  {id:'taxonomy-tree',build:()=>buildTaxonomyTree()},
  {id:'taxonomy',build:()=>buildTaxonomy()},
  {id:'daily',build:()=>renderDaily()},
@@ -1119,7 +1128,7 @@ const LAZY_SECTIONS=[
 const lazyBuilt=new Set();
 function buildLazySection(entry){if(lazyBuilt.has(entry.id))return;lazyBuilt.add(entry.id);entry.build();const el=document.getElementById(entry.id);if(el)el.setAttribute('data-built','true');}
 function buildAllLazySections(){LAZY_SECTIONS.forEach(buildLazySection);}
-function rebuildBuiltLazySections(){LAZY_SECTIONS.forEach(e=>{if(lazyBuilt.has(e.id))e.build();});}
+function rebuildBuiltLazySections(){buildRegions();buildCollections();buildHabitats();LAZY_SECTIONS.forEach(e=>{if(lazyBuilt.has(e.id))e.build();});}
 function lazySectionBuilt(id){return lazyBuilt.has(id);}
 function initLazySections(){
   if(window.__SM_EAGER_SECTIONS===true||!('IntersectionObserver' in window)){buildAllLazySections();return;}
@@ -1130,16 +1139,16 @@ function initLazySections(){
 // exists — no network wait. initLiveContent() revalidates it in background.
 if(Sync&&Sync.isConfigured()){try{const cached=Sync.getCachedSpecies();if(cached&&cached.length>=300&&cached.every(s=>s&&s.id&&s.name&&s.scientific)){SNAKES.splice(0,SNAKES.length,...cached);liveSpeciesOn=true;}}catch(e){}}
 const _liveReady=initLiveContent();
-initLazySections();buildAtlas();renderRecent();document.querySelectorAll('.atlas-filter').forEach(b=>b.addEventListener('click',()=>{atlasVenom=b.dataset.venom;document.querySelectorAll('.atlas-filter').forEach(x=>x.classList.toggle('active',x===b));applyAtlasVenom();}));
+buildRegions();buildCollections();buildHabitats();initLazySections();buildAtlas();renderRecent();document.querySelectorAll('.atlas-filter').forEach(b=>b.addEventListener('click',()=>{atlasVenom=b.dataset.venom;document.querySelectorAll('.atlas-filter').forEach(x=>x.classList.toggle('active',x===b));applyAtlasVenom();}));
 fillSelect('familyFilter',SNAKES.map(s=>s.family));fillSelect('regionFilter',SNAKES.map(s=>s.region));fillSelect('categoryFilter',SNAKES.map(s=>s.category));fillSelect('countryFilter',SNAKES.flatMap(s=>s.countries||[]));buildCountryDropdown();animateStats();setupReveal();
 if(Sync&&Sync.isConfigured()){
-  // The live database may still load: keep the "Loading species…" count and
-  // the "…" totals instead of painting the 326 fallback first (it flashes
-  // wrong numbers, then gets replaced). initLiveContent renders the DB grid
-  // or the live whole-set; only if both fail do we paint the local set as a
-  // genuine offline fallback.
-  setTotals(null);
-  const _renderIfEmpty=()=>{if(!$('grid')||!$('grid').children.length){setTotals(SNAKES.length);renderInitial();}};
+  // The live database may still load: the counters already show the real
+  // checklist numbers (painted at boot), never the 326 fallback first.
+  // initLiveContent renders the DB grid or the live whole-set; only if
+  // both fail do we paint the local set as a genuine offline fallback and
+  // drop the counters to the curated set to match.
+  setTotals(CHECKLIST_TOTALS[0]);
+  const _renderIfEmpty=()=>{_liveSettled=true;if(!$('grid')||!$('grid').children.length){setTotals(SNAKES.length);animateStats();renderInitial();}};
   // Bound the wait: on a hung/unreachable database the probe can take ~30 s
   // to fail (a proxy holding the connection), and the page must not sit on
   // an empty grid that long — that also broke the e2e suite's 30 s card

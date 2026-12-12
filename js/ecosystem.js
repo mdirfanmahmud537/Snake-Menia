@@ -1,4 +1,4 @@
-// Snake Menia — Ecosystem Simulator (Phase 6b).
+// Snake Mania — Ecosystem Simulator (Phase 6b).
 // A SIMPLIFIED EDUCATIONAL MODEL — not real ecological data and not a
 // forecast. data.js records each species' diet as free text (e.g.
 // "Rodents, frogs and other small vertebrates") and has NO predator/prey

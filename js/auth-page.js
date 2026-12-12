@@ -1,4 +1,4 @@
-// Snake Menia Premium — auth page wiring (Phase 3 CSP: moved verbatim
+// Snake Mania Premium — auth page wiring (Phase 3 CSP: moved verbatim
 // from the inline <script> at the end of auth.html; no behaviour change).
 (function () {
   'use strict';
@@ -56,7 +56,7 @@
     if (menuBtn) menuBtn.addEventListener('click', function () {
       var nav = $('mainNav'); var open = nav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.textContent = open ? '×' : '☰';
+      
     });
 
     if (!Auth || !Auth.isConfigured()) {

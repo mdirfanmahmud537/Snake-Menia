@@ -1,4 +1,4 @@
-// Snake Menia Premium — dynamic species page (Track C, 2026-12-07)
+// Snake Mania Premium — dynamic species page (Track C, 2026-12-07)
 // Renders ONE species from the live database by ?slug= — the template for
 // the 3,933 checklist species that have no static species/<slug>.html page.
 // The 326 curated species keep their static pages (SEO: canonical, OG,
@@ -37,9 +37,9 @@
     root.replaceChildren();
     var box = el('div', 'sp-notfound');
     box.innerHTML = '<h1>' + esc(title) + '</h1><p>' + bodyHtml + '</p>' +
-      '<p><a href="../">Back to Snake Menia</a> · <a href="../#explore">Browse the library</a></p>';
+      '<p><a href="../">Back to Snake Mania</a> · <a href="../#explore">Browse the library</a></p>';
     root.append(box);
-    document.title = title + ' — Snake Menia Premium';
+    document.title = title + ' — Snake Mania Premium';
   }
 
   function venomBanner(s) {
@@ -77,7 +77,7 @@
       return '<a href="' + esc(r.url) + '" target="_blank" rel="noopener noreferrer">' + esc(r.title) + ' ↗</a>';
     }).join('');
     var note = s.note || 'No verified profile yet. This species is listed in the Reptile Database checklist (Oct 2026); its common name, distribution, venom and conservation status have not been verified yet.';
-    var title = s.name + ' (' + s.scientific + ') — Snake Menia Premium';
+    var title = s.name + ' (' + s.scientific + ') — Snake Mania Premium';
 
     document.title = title;
     var desc = $('spMetaDesc');
@@ -203,7 +203,7 @@
     }
     var P = window.SnakeMeniaPagination;
     if (!P || !P.isConfigured()) {
-      showMessage('Live database not connected', 'This species page reads from the live Snake Menia database, which is not connected in this browser right now. The <a href="../#explore">curated library</a> works without it.');
+      showMessage('Live database not connected', 'This species page reads from the live Snake Mania database, which is not connected in this browser right now. The <a href="../#explore">curated library</a> works without it.');
       return;
     }
     P.fetchSpeciesById(slug).then(function (r) {

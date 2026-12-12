@@ -1,4 +1,4 @@
-/* Snake Menia — native language selector (V8.0).
+/* Snake Mania — native language selector (V8.0).
  * Builds a premium, accessible language picker into every [data-lang-selector]
  * mount: globe icon, current-language indicator, searchable listbox with
  * native + English names, full keyboard navigation, mobile-compact layout,

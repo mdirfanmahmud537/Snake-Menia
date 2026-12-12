@@ -1,4 +1,4 @@
-// Snake Menia Premium — AI snake identification (Phase 6, architecture only).
+// Snake Mania Premium — AI snake identification (Phase 6, architecture only).
 // STATUS: UNAVAILABLE. No validated snake-identification model exists in this
 // project — no model file, no training data, no inference endpoint. This file
 // builds the pipeline architecture and the honest "coming soon" UI. It must

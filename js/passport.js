@@ -1,4 +1,4 @@
-// Snake Menia — Snake Passport (Phase 6b).
+// Snake Mania — Snake Passport (Phase 6b).
 // The defining mechanic is COUNTRY STAMPS: a country is stamped when the
 // user has explored species from it. "Explored" uses the dashboard's own
 // definition (recently viewed + favourites + collections), read from the
@@ -125,7 +125,7 @@
     { min: 20, name: 'Globetrotter' },
     { min: 40, name: 'Master Explorer' },
     { min: 75, name: 'World Legend' },
-    { min: 95, name: 'Snake Menia Legend' }
+    { min: 95, name: 'Snake Mania Legend' }
   ];
 
   function rankFor(stamped) {

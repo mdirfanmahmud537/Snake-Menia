@@ -1,4 +1,4 @@
-// Snake Menia Premium — Secure admin dashboard
+// Snake Mania Premium — Secure admin dashboard
 // Access is enforced server-side: this page checks the signed-in user's
 // user_roles via Supabase and Row Level Security enforces it again on
 // every query. There are no hardcoded passwords, no frontend-only checks,
@@ -999,7 +999,7 @@
     if (menuBtn) menuBtn.addEventListener('click', function () {
       const nav = $('mainNav'); const open = nav.classList.toggle('open');
       menuBtn.setAttribute('aria-expanded', String(open));
-      menuBtn.textContent = open ? '×' : '☰';
+      
     });
 
     const loaded = {};

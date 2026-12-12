@@ -1,8 +1,8 @@
-# Snake Menia Premium — The Living Snake Encyclopedia
+# Snake Mania Premium — The Living Snake Encyclopedia
 
-**Developed by Md Irfan Mahmud · Version 8.0.15** (service-worker cache `v8.0.15`)
+**Developed by Md Irfan Mahmud · Version 8.0.16** (service-worker cache `v8.0.16`)
 
-![Snake Menia](og-image.png)
+![Snake Mania](og-image.png)
 
 A responsive, animated snake encyclopedia: **4,252 recognised living snake species — 326 fully profiled** with photos, venom guide, compare, quiz, world atlas, taxonomy explorer and collections — plus a live Supabase backend (auth, dashboard, community, messaging, admin) and an installable offline PWA. Built with HTML, CSS and vanilla JavaScript; runs with no build step, no paid service to deploy it. Production publishing uses `npm run build` (public files only, verified — see [Deploy free](#deploy-free)).
 
@@ -91,7 +91,7 @@ The 5 real bugs the V6.0 E2E run found (dead Sign-in button, first-load reload, 
 
 ## Image licensing
 
-Every one of the 324 in-site images carries a licence field (324/324): **322 are free to reuse** (CC BY / CC BY-SA / CC0 / Public domain and equivalents), **2 are noncommercial-only** (CC BY-NC 4.0), and **0 are no-derivatives**. The 2 noncommercial-only photos are the Banded Mangrove Snake (*Myron richardsonii*, iNaturalist / Kjell Hensen) and the Red Earth Snake (*Teretrurus sanguineus*, iNaturalist); both are credited and link back to their source pages. They are fine on this site because Snake Menia is free and noncommercial — there are no ads, no payments, no checkout and no paywall anywhere in the app — so the noncommercial condition is met. If the site ever adds ads or payments, those 2 images must be replaced first. No licence field in `data.js` was changed to reach this split; it is the verified V8.0 state (V7.0 had 219 free / 100 noncommercial-only / 5 no-derivatives; 103 images were replaced with verified free-licence images in V8.0).
+Every one of the 324 in-site images carries a licence field (324/324): **322 are free to reuse** (CC BY / CC BY-SA / CC0 / Public domain and equivalents), **2 are noncommercial-only** (CC BY-NC 4.0), and **0 are no-derivatives**. The 2 noncommercial-only photos are the Banded Mangrove Snake (*Myron richardsonii*, iNaturalist / Kjell Hensen) and the Red Earth Snake (*Teretrurus sanguineus*, iNaturalist); both are credited and link back to their source pages. They are fine on this site because Snake Mania is free and noncommercial — there are no ads, no payments, no checkout and no paywall anywhere in the app — so the noncommercial condition is met. If the site ever adds ads or payments, those 2 images must be replaced first. No licence field in `data.js` was changed to reach this split; it is the verified V8.0 state (V7.0 had 219 free / 100 noncommercial-only / 5 no-derivatives; 103 images were replaced with verified free-licence images in V8.0).
 
 ## Honest status of live features
 
