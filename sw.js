@@ -36,6 +36,12 @@
 // comment in script.js now states the post-enrichment unknown count
 // (2,526, not the pre-seed-006 3,933). A precached file changed after
 // the v8.0.13 bump, so version AND ?v= strings bump together (18 -> 19).
+// v8.0.15 (2026-12-12, cache bump): offline-pack venom consistency — the
+// per-family packs now carry the 1,407 seed-006 family/genus-inferred
+// venom ratings, so offline browsing shows the same 876 / 850 / 2,526
+// split as the live DB (packs read 224 / 95 / 3,933 before). The
+// precached packs/manifest.json changed, so version AND ?v= strings
+// bump together (19 -> 20).
 // v8.0.11 (2026-12-12, cache bump): the stats-strip footnote changed
 // precached files (index.html) after the v8.0.10 bump — the footnote
 // still read the pre-enrichment 224 / 95 / 3,933 split while the live
@@ -92,23 +98,23 @@
 // Apple/Amazon buttons) long after the fix was pushed. The worker only
 // updates when sw.js itself changes, so EVERY release that touches a
 // precached asset must bump this — no exceptions.
-const CACHE_VERSION = 'v8.0.14';
+const CACHE_VERSION = 'v8.0.15';
 const CACHE_PREFIX = 'snake-menia-';
 const STATIC_CACHE = 'snake-menia-v4-static-' + CACHE_VERSION;
 const RUNTIME_CACHE = 'snake-menia-v4-runtime-' + CACHE_VERSION;
 const RUNTIME_MAX_ENTRIES = 300;
 const MAX_CACHEABLE_BYTES = 5 * 1024 * 1024; // 5 MB — never cache anything larger
 
-// Revision-aware precache. The ?v=19 strings MUST match the HTML pages exactly.
-// All pages now load style.css/data.js with ?v=19 (V4.0 Phase I unification),
+// Revision-aware precache. The ?v=20 strings MUST match the HTML pages exactly.
+// All pages now load style.css/data.js with ?v=20 (V4.0 Phase I unification),
 // so no unversioned duplicates are precached. Species pages (species/*.html)
 // are NOT precached (326 files) — they are runtime-cached on first visit.
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './style.css?v=19',
-  './script.js?v=19',
-  './data.js?v=19',
+  './style.css?v=20',
+  './script.js?v=20',
+  './data.js?v=20',
   './manifest.webmanifest',
   './offline.html',
   './404.html',
@@ -138,17 +144,17 @@ const PRECACHE_URLS = [
   // + the offline-pack manifest, so paginated browsing and per-family
   // offline packs work without a network round-trip. The 404 redirect
   // (js/404.js) sends missing species URLs to the dynamic template.
-  './supabase/pagination.js?v=19',
+  './supabase/pagination.js?v=20',
   './species/index.html',
   './js/404.js',
   './packs/manifest.json',
   // Self-hosted atlas (V8.0): local Leaflet + atlas module + Natural Earth
   // GeoJSON. No tile server, no API key — these are same-origin public
   // assets, safe to precache for offline map use.
-  './assets/leaflet/leaflet.css?v=19',
-  './assets/leaflet/leaflet.js?v=19',
-  './js/atlas.js?v=19',
-  './data/countries-110m.geojson?v=19',
+  './assets/leaflet/leaflet.css?v=20',
+  './assets/leaflet/leaflet.js?v=20',
+  './js/atlas.js?v=20',
+  './data/countries-110m.geojson?v=20',
   // Local snake photos (V8.0 image repair): the manifest + the designed
   // no-photo placeholder are precached so the photo system works offline.
   // The 648 hosted photos themselves are runtime-cached on first view
@@ -159,8 +165,8 @@ const PRECACHE_URLS = [
   // Native i18n (V8.0): core + selector + the two complete dictionaries
   // (en + bn) are precached so language switching works offline. The other
   // 20 dictionaries are runtime-cached on first use (same-origin .json).
-  './js/i18n.js?v=19',
-  './js/language-selector.js?v=19',
+  './js/i18n.js?v=20',
+  './js/language-selector.js?v=20',
   './locales/en.json',
   './locales/bn.json',
   // Round 2 Universe pages (Phases 5-7) and the Phase 3 page scripts that
@@ -196,7 +202,7 @@ const PRECACHE_URLS = [
   './js/install-page.js',
   // Passport and dashboard offline auth: the Supabase sync module and the
   // site config the passport page loads (config.js and auth.js are above).
-  './supabase/sync.js?v=19',
+  './supabase/sync.js?v=20',
   './supabase/site_config.js',
 ];
 
