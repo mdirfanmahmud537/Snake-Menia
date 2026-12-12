@@ -466,6 +466,12 @@ async function run() {
     let rows = 0;
     let bad = 0;
     let sqlLeak = 0;
+    let venomous = 0;
+    let nonVenomous = 0;
+    let venomUnknown = 0;
+    let familyInferred = 0;
+    let genusInferred = 0;
+    let inferredShapeBad = 0;
     const seen = new Set();
     for (const fam of manifest.families) {
       const file = path.join(DIR, fam.file);
@@ -480,6 +486,18 @@ async function run() {
         if (seen.has(r.id)) bad++;
         seen.add(r.id);
         rows++;
+        if (r.rating === null || r.rating === undefined) {
+          venomUnknown++;
+          if (r.venomUnknown !== true || r.venomBasis) inferredShapeBad++;
+        } else if (r.rating > 0) venomous++;
+        else nonVenomous++;
+        if (r.venomBasis === 'family_inferred') familyInferred++;
+        else if (r.venomBasis === 'genus_inferred') genusInferred++;
+        else if (r.venomBasis) inferredShapeBad++;
+        // Seed 006 shape: an inferred rating is 3 or 0 and never carries
+        // an invented venom type.
+        if (r.venomBasis && (r.venomUnknown !== false || (r.venom && r.venom.length) ||
+            (r.rating !== 3 && r.rating !== 0))) inferredShapeBad++;
       }
     }
     c.check('pack family counts sum to 4,252 with no duplicate ids and every row valid',
@@ -488,14 +506,37 @@ async function run() {
       sqlLeak === 0, sqlLeak + ' files');
     c.check('manifest totalBytes matches the sum of pack bytes',
       manifest.totalBytes === manifest.families.reduce((s, f) => s + f.bytes, 0));
+    // Venom consistency (2026-12-12): the packs must reproduce the hosted
+    // DB strip after seed 006 — 876 / 850 / 2,526, with 1,407 inferred
+    // (1,355 family + 52 genus). Before this fix the packs read
+    // 224 / 95 / 3,933, contradicting the live site offline.
+    c.check('pack venom split matches the live strip: 876 venomous / 850 non-venomous / 2,526 unknown',
+      venomous === 876 && nonVenomous === 850 && venomUnknown === 2526,
+      venomous + ' / ' + nonVenomous + ' / ' + venomUnknown);
+    c.check('pack inferred venom: 1,407 (1,355 family + 52 genus), seed-006 shape, manifest agrees',
+      familyInferred === 1355 && genusInferred === 52 && inferredShapeBad === 0 &&
+      manifest.venomInferred === 1407 && manifest.venomFamilyInferred === 1355 &&
+      manifest.venomGenusInferred === 52,
+      familyInferred + ' family + ' + genusInferred + ' genus, ' + inferredShapeBad + ' shape problems');
     const elapidae = JSON.parse(fs.readFileSync(path.join(DIR, 'packs', 'elapidae.json'), 'utf8'));
     const kc = elapidae.species.find((s) => s.id === 'king-cobra');
     c.check('pack enrichment: King Cobra keeps rating 5 + countries + photo (not "unknown")',
       kc && kc.rating === 5 && kc.venomUnknown === false && kc.countries.length === 10 && !!kc.image);
     const fresh = elapidae.species.find((s) => s.id === 'acanthophis-cryptamydros');
-    c.check('pack honesty: a new checklist species is scientific-only + venom unknown + RD reference',
-      fresh && fresh.displayNameIsScientific === true && fresh.venomUnknown === true &&
+    c.check('pack honesty: a new Elapidae species is scientific-only + family-inferred venomous (seed 006), no invented venom type',
+      fresh && fresh.displayNameIsScientific === true && fresh.rating === 3 &&
+      fresh.venomBasis === 'family_inferred' && fresh.venomUnknown === false &&
+      fresh.venom.length === 0 &&
       fresh.references.length === 1 && fresh.references[0].source === 'reptile-database');
+    const viperidae = JSON.parse(fs.readFileSync(path.join(DIR, 'packs', 'viperidae.json'), 'utf8'));
+    const desaixi = viperidae.species.find((s) => s.id === 'atheris-desaixi');
+    c.check('pack venom: Atheris desaixi reads venomous + inferred from family offline, as on the live DB',
+      desaixi && desaixi.rating === 3 && desaixi.venomBasis === 'family_inferred' &&
+      desaixi.status === 'Venomous' && desaixi.venom.length === 0);
+    const colubridae = JSON.parse(fs.readFileSync(path.join(DIR, 'packs', 'colubridae.json'), 'utf8'));
+    const colUnknown = colubridae.species.find((s) => s.displayNameIsScientific);
+    c.check('pack honesty: a new Colubridae species stays venom unknown (mixed family, never inferred)',
+      colUnknown && colUnknown.rating === null && colUnknown.venomUnknown === true && !colUnknown.venomBasis);
     // downloadPack with a stubbed fetch serves the pack and seeds the caches.
     const { window, P } = bootPagination(null);
     const packText = fs.readFileSync(path.join(DIR, 'packs', 'elapidae.json'), 'utf8');
