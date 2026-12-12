@@ -127,7 +127,7 @@
       },
       {
         id: 'rare', title: 'Rare & At Risk',
-        blurb: 'Species in an IUCN threatened category (Critically Endangered, Endangered or Vulnerable), most severe first. ' + rare.length + ' of the 326 species in this encyclopedia fall in these categories.',
+        blurb: 'Species in an IUCN threatened category (Critically Endangered, Endangered or Vulnerable), most severe first. ' + rare.length + ' of the 326 fully profiled species in this encyclopedia fall in these categories.',
         species: rare
       },
       {
@@ -142,7 +142,7 @@
       },
       {
         id: 'conservation', title: 'Snake Conservation',
-        blurb: 'How the 326 species in this encyclopedia are distributed across IUCN Red List categories, and what each category means.',
+        blurb: 'How the 326 fully profiled species in this encyclopedia are distributed across IUCN Red List categories, and what each category means.',
         counts: conservationCounts(list)
       }
     ];
