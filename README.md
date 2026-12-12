@@ -1,6 +1,6 @@
 # Snake Menia Premium — The Living Snake Encyclopedia
 
-**Developed by Md Irfan Mahmud · Version 8.0.13** (service-worker cache `v8.0.13`)
+**Developed by Md Irfan Mahmud · Version 8.0.14** (service-worker cache `v8.0.14`)
 
 ![Snake Menia](og-image.png)
 
