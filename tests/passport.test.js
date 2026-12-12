@@ -81,7 +81,7 @@ async function run() {
       P.tierFor(1, 1) === 'gold');
     c.check('Rank boundaries: 0 Newcomer, 1 Wanderer, 5 Trailblazer, 95 Legend',
       P.rankFor(0).rank.name === 'Newcomer' && P.rankFor(1).rank.name === 'Wanderer' &&
-      P.rankFor(5).rank.name === 'Trailblazer' && P.rankFor(95).rank.name === 'Snake Menia Legend');
+      P.rankFor(5).rank.name === 'Trailblazer' && P.rankFor(95).rank.name === 'Snake Mania Legend');
     c.check('Rank next step: 0 stamped -> next Wanderer at 1',
       P.rankFor(0).next && P.rankFor(0).next.name === 'Wanderer' && P.rankFor(0).next.min === 1);
     window.close();

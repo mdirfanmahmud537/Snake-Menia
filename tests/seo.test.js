@@ -1,5 +1,5 @@
 // SEO suite — Phase I (V4.0): static species pages, sitemap, robots, 404,
-// version unification (?v=20 / CACHE_VERSION v8.0.15).
+// version unification (?v=21 / CACHE_VERSION v8.0.16).
 // Covers: 326 species pages exist and match data.js slugs 1:1, sitemap
 // completeness + every loc resolves to a real file, unique titles/descriptions,
 // valid JSON-LD, canonical + OG tags, photo alt text, related/interactive
@@ -97,7 +97,7 @@ async function run() {
   // 5. King cobra sample in depth
   const kcDom = new JSDOM(fs.readFileSync(path.join(DIR, 'species/king-cobra.html'), 'utf8'), { url: BASE + '/species/king-cobra.html' });
   const kd = kcDom.window.document;
-  c.check('king-cobra title exact', kd.querySelector('title').textContent === 'King Cobra (Ophiophagus hannah) — Snake Menia Premium');
+  c.check('king-cobra title exact', kd.querySelector('title').textContent === 'King Cobra (Ophiophagus hannah) — Snake Mania Premium');
   const kdesc = kd.querySelector('meta[name="description"]').getAttribute('content');
   c.check('king-cobra meta description ≤160 chars', kdesc.length <= 160, String(kdesc.length));
   c.check('king-cobra og:image present', !!kd.querySelector('meta[property="og:image"]'));
@@ -132,7 +132,7 @@ async function run() {
   // Version-agnostic on purpose (same as pwa.test.js): the release process
   // bumps CACHE_VERSION, so pinning a literal version breaks on every bump.
   c.check('sw.js CACHE_VERSION is plain semver (vX.Y.Z)', /const CACHE_VERSION = 'v\d+\.\d+\.\d+'/.test(sw));
-  c.check('sw.js precache uses ?v=20', sw.includes('./style.css?v=20') && sw.includes('./script.js?v=20') && sw.includes('./data.js?v=20'));
+  c.check('sw.js precache uses ?v=21', sw.includes('./style.css?v=21') && sw.includes('./script.js?v=21') && sw.includes('./data.js?v=21'));
   c.check('sw.js precache includes auth.html', sw.includes("'./auth.html'"));
   c.check('index footer stamp is v8.0', fs.readFileSync(path.join(DIR, 'index.html'), 'utf8').includes('v8.0'));
   c.check('generator passes node --check', (() => { try { execSync(`node --check ${path.join(DIR, 'scripts/generate_species_pages.js')}`); return true; } catch { return false; } })());

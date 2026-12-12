@@ -140,7 +140,7 @@ async function run() {
     await page.goto(base + '/', { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.locator('.snake-card').first().waitFor({ timeout: 30000 });
     await waitStable();
-    check('home: title mentions Snake Menia', /Snake Menia/i.test(await page.title()));
+    check('home: title mentions Snake Mania', /Snake Mania/i.test(await page.title()));
     check('home: header + nav visible', await page.locator('.site-header').isVisible());
     check('home: species cards render', (await page.locator('.snake-card').count()) > 0);
     const countText = await page.locator('#count, .results-row p').first().textContent().catch(() => '');
@@ -260,19 +260,22 @@ async function run() {
         dailyLoading: /Picking today's snake/.test(document.getElementById('dailyCard').textContent),
         spotlightLoading: /will appear here/.test(document.getElementById('spotlightCard').textContent),
       }));
-      check('lazy: below-fold sections NOT built at load',
-        lazyEmpty.regions === 0 && lazyEmpty.collections === 0 && lazyEmpty.habitats === 0 &&
+      // v8.0.16: regions/collections/habitats are cheap card grids and
+      // build eagerly (no empty gaps); the heavy tree/taxonomy/daily/
+      // spotlight sections stay lazy.
+      check('eager: regions/collections/habitats built at load; heavy sections still lazy',
+        lazyEmpty.regions === 7 && lazyEmpty.collections === 14 && lazyEmpty.habitats === 8 &&
         lazyEmpty.tree === 0 && lazyEmpty.taxonomy === 0 && lazyEmpty.genus === 0 &&
         lazyEmpty.dailyLoading && lazyEmpty.spotlightLoading, JSON.stringify(lazyEmpty));
       await page.locator('#regions').scrollIntoViewIfNeeded();
       await page.waitForFunction(() => document.querySelectorAll('.region-card').length === 7, null, { timeout: 10000 });
-      check('lazy: regions build on scroll (7 cards)', (await page.locator('.region-card').count()) === 7);
+      check('regions cards present (7 cards)', (await page.locator('.region-card').count()) === 7);
       await page.locator('#collections').scrollIntoViewIfNeeded();
       await page.waitForFunction(() => document.querySelectorAll('.collection-card').length === 14, null, { timeout: 10000 });
-      check('lazy: collections build on scroll (14 cards)', (await page.locator('.collection-card').count()) === 14);
+      check('collections cards present (14 cards)', (await page.locator('.collection-card').count()) === 14);
       await page.locator('#habitats').scrollIntoViewIfNeeded();
       await page.waitForFunction(() => document.querySelectorAll('.habitat-card').length === 8, null, { timeout: 10000 });
-      check('lazy: habitats build on scroll (8 cards)', (await page.locator('.habitat-card').count()) === 8);
+      check('habitats cards present (8 cards)', (await page.locator('.habitat-card').count()) === 8);
       await page.locator('#taxonomy-tree').scrollIntoViewIfNeeded();
       await page.waitForFunction(() => document.querySelectorAll('.tree-family').length === 18, null, { timeout: 10000 });
       check('lazy: taxonomy tree builds on scroll (18 families)', (await page.locator('.tree-family').count()) === 18);
@@ -1293,7 +1296,7 @@ async function run() {
         // a fixed window. The assertion below is UNCHANGED: the 2nd load
         // must show the new data. If the cache never updates, this times
         // out and the check fails with that diagnosis.
-        const dataUrl = copyBase + '/data.js?v=20';
+        const dataUrl = copyBase + '/data.js?v=21';
         let revalidated = false;
         try {
           await pwaPage.waitForFunction(async (u) => {
@@ -1378,7 +1381,7 @@ async function run() {
       // a safe lower bound — markers alone can only ever be 95.
       check('atlas: boundaries render (GeoJSON paths present)', atlasState.paths >= 250, 'paths=' + atlasState.paths);
       check('atlas: country directory lists all 95 countries', atlasState.dirItems === 95, 'items=' + atlasState.dirItems);
-      check('atlas: legend shows dataset disclaimer', /species represented in the Snake Menia dataset/i.test(atlasState.legend), atlasState.legend.slice(0, 100));
+      check('atlas: legend shows dataset disclaimer', /species represented in the Snake Mania dataset/i.test(atlasState.legend), atlasState.legend.slice(0, 100));
       check('atlas: marker-only countries are Singapore + French Guiana (no 110m feature)', JSON.stringify(atlasState.markerOnly.sort()) === JSON.stringify(['French Guiana', 'Singapore']), atlasState.markerOnly.join(','));
       // Popup counts match data.js exactly — computed from data.js at test
       // time, not hardcoded: the science track edits countries[] while
@@ -1516,12 +1519,12 @@ async function run() {
       await offPage.waitForTimeout(2500); // let the SW install + precache
       await offCtx.setOffline(true);
       const cached = await offPage.evaluate(async () => {
-        const urls = ['./js/atlas.js?v=20', './assets/leaflet/leaflet.js?v=20', './assets/leaflet/leaflet.css?v=20', './data/countries-110m.geojson?v=20'];
+        const urls = ['./js/atlas.js?v=21', './assets/leaflet/leaflet.js?v=21', './assets/leaflet/leaflet.css?v=21', './data/countries-110m.geojson?v=21'];
         const ok = {};
         for (const u of urls) {
           try { ok[u] = (await fetch(u)).ok; } catch (e) { ok[u] = false; }
         }
-        const geo = await fetch('./data/countries-110m.geojson?v=20').then((r) => r.json()).catch(() => null);
+        const geo = await fetch('./data/countries-110m.geojson?v=21').then((r) => r.json()).catch(() => null);
         return { ok, features: geo ? geo.features.length : 0, paths: document.querySelectorAll('.leaflet-overlay-pane path').length };
       });
       check('atlas: offline fetch of atlas assets succeeds from cache', Object.values(cached.ok).every(Boolean), JSON.stringify(cached.ok));

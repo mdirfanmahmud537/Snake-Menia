@@ -252,11 +252,13 @@ async function run() {
     const sub = [];
     // (a) static <title> is the 4,252 title
     sub.push(['static <title> is the 4,252 title',
-      indexHtml.includes('<title>Snake Menia Premium — 4,252 Snakes From Around the World</title>'),
+      indexHtml.includes('<title>Snake Mania Premium — 4,252 Snakes From Around the World</title>'),
       '']);
-    // (b) loading-state placeholders: data-total spans + allQuick start as "…"
-    sub.push(['loading totals start as "…" (no 326 flash)',
-      indexHtml.includes('<span data-total>…</span>') && indexHtml.includes('<span id="allQuick">…</span>'),
+    // (b) counters paint immediately with the real checklist numbers
+    // (v8.0.16 UI round: no "…"/0 placeholders, still no 326 flash)
+    sub.push(['counters start at 4252+/4252 (immediate, no 326 flash)',
+      indexHtml.includes('<span data-total>4252+</span>') && indexHtml.includes('<span id="allQuick">4252</span>')
+      && indexHtml.includes('data-count="4252" id="totalStat">4252<'),
       '']);
     // (c) stats strip carries the honest venom qualifier (876 + 850 + 2,526
     // = 4,252 checklist species; 319 verified + 1,407 inferred from family
@@ -276,7 +278,7 @@ async function run() {
     await sleep(30);
     const closedTitle = window.document.title;
     sub.push(['dialog open sets species title, close restores 4,252 title',
-      openTitle.indexOf('King Cobra') === 0 && closedTitle === 'Snake Menia Premium — 4,252 Snakes From Around the World',
+      openTitle.indexOf('King Cobra') === 0 && closedTitle === 'Snake Mania Premium — 4,252 Snakes From Around the World',
       `open="${openTitle}" closed="${closedTitle}"`]);
     window.close();
     const failed = sub.filter(([, ok]) => !ok);
@@ -311,10 +313,10 @@ async function run() {
     const generatorSrc = fs.readFileSync(path.join(DIR, 'scripts/generate_species_pages.js'), 'utf8');
     const speciesPages = htmlFiles.filter((file) => path.dirname(file) === path.join(DIR, 'species') && path.basename(file) !== 'index.html');
     const staleSpeciesAssets = speciesPages
-      .filter((file) => !fs.readFileSync(file, 'utf8').includes('../style.css?v=20'))
+      .filter((file) => !fs.readFileSync(file, 'utf8').includes('../style.css?v=21'))
       .map((file) => path.relative(DIR, file));
-    const speciesAssetOk = generatorSrc.includes("const VERSION = '20';") && staleSpeciesAssets.length === 0;
-    c.check('stale scoped numbers: no HTML says 35 families; Venom Lab note states 1,407 inferred / 2,526 unknown; species assets use ?v=20',
+    const speciesAssetOk = generatorSrc.includes("const VERSION = '21';") && staleSpeciesAssets.length === 0;
+    c.check('stale scoped numbers: no HTML says 35 families; Venom Lab note states 1,407 inferred / 2,526 unknown; species assets use ?v=21',
       staleFamilyPages.length === 0 && noteOk && speciesAssetOk,
       staleFamilyPages.join(', ') || staleSpeciesAssets.join(', ') || (noteOk ? '' : 'venomDataNote missing 1,407/2,526'));
   }

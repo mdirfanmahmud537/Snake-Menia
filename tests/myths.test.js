@@ -77,7 +77,7 @@ async function run() {
     const shared = M.shareText(M.MYTHS[0]);
     c.check('Share text contains the myth, the fact and the Myth Buster credit',
       shared.includes('MYTH:') && shared.includes('FACT:') &&
-      shared.includes(M.MYTHS[0].myth) && shared.includes('Snake Menia Myth Buster'));
+      shared.includes(M.MYTHS[0].myth) && shared.includes('Snake Mania Myth Buster'));
     c.check('Category filter: 2 bite-safety cards, 4 body cards',
       M.filterMyths('bites').length === 2 && M.filterMyths('body').length === 4);
     window.close();

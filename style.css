@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
-:root{--bg:#171310;--bg2:#1e1812;--panel:#241b15;--panel2:#2e2318;--line:rgba(242,213,160,.16);--text:#f7ead2;--muted:#c9b090;--soft:#e8d5b5;--lime:#e07a4a;--lime2:#c96f3f;--gold:#f2d5a0;--coral:#e9a39a;--radius:22px;--sans:'DM Sans',system-ui,sans-serif;--serif:'Playfair Display',Georgia,serif;scroll-behavior:smooth;scroll-padding-top:88px;color-scheme:dark;--sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px)}
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap');
+:root{--bg:#171310;--bg2:#1e1812;--panel:#241b15;--panel2:#2e2318;--line:rgba(242,213,160,.16);--text:#f7ead2;--muted:#c9b090;--soft:#e8d5b5;--lime:#e07a4a;--lime2:#c96f3f;--gold:#f2d5a0;--coral:#e9a39a;--radius:22px;--sans:'DM Sans','Noto Sans Bengali','Noto Sans Devanagari','Noto Sans Arabic','Noto Nastaliq Urdu',system-ui,sans-serif;--serif:'Playfair Display',Georgia,'Noto Sans Bengali','Noto Sans Devanagari','Noto Sans Arabic','Noto Nastaliq Urdu',serif;scroll-behavior:smooth;scroll-padding-top:88px;color-scheme:dark;--sat:env(safe-area-inset-top,0px);--sar:env(safe-area-inset-right,0px);--sab:env(safe-area-inset-bottom,0px);--sal:env(safe-area-inset-left,0px)}
 /* The [hidden] attribute must always hide. The UA stylesheet's
    [hidden]{display:none} loses to any author display rule — e.g. the
    auth .auth-form{display:grid} in index.html/auth.html — which made
@@ -70,8 +70,8 @@
    at 1280px the Sign-in button stuck out 72px past the viewport (up to
    301px at 1051px), i.e. real horizontal overflow. Below 1400px the
    hamburger + dropdown panel are used instead, exactly as below 1050px. */
-@media(max-width:1400px){.menu-toggle{display:block}.main-nav{display:none;position:absolute;top:81px;left:0;right:0;padding:18px;background:#171310;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.main-nav.open{display:flex}.main-nav a{padding:12px 8px}.main-nav .nav-cta{text-align:center;margin-top:8px}}
-@media(max-width:760px){.container{width:calc(100% - 36px)}.site-header{height:calc(70px + var(--sat))}.menu-toggle{display:block}.main-nav{display:none;position:absolute;top:69px;left:0;right:0;padding:18px;background:#171310;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.main-nav.open{display:flex}.main-nav a{padding:12px 8px}.main-nav .nav-cta{text-align:center;margin-top:8px}.hero-section{min-height:unset}.hero-grid{grid-template-columns:1fr;gap:0;padding-top:44px}.hero-copy{padding:15px 0 5px}.hero-copy h1{font-size:clamp(56px,13vw,83px)}.hero-lede{font-size:14px;max-width:540px}.hero-proof{margin-top:30px}.hero-visual{height:390px;margin-top:3px}.hero-snake{width:min(100%,430px)}.card-species{right:2%;top:13%}.card-venom{left:0;bottom:13%}.hero-bottom{padding-bottom:22px}.hero-bottom-note{font-size:9px}.stats-section{grid-template-columns:repeat(2,1fr);gap:12px;padding:34px 0 42px}.stat-item{padding-left:12px}.stat-item strong{font-size:33px}.stat-item span{font-size:8px}.stat-note{grid-column:1/-1;justify-content:flex-start;padding:12px 0 0 12px}.intro-section,.venom-section{padding:75px 0}.intro-layout,.venom-heading{grid-template-columns:1fr;gap:20px}.intro-layout{margin-bottom:30px}.intro-layout h2,.section-heading h2,.venom-heading h2,.about-copy h2{font-size:49px}.family-cards{grid-template-columns:repeat(2,1fr);gap:9px}.family-card{padding:17px;min-height:220px}.family-card h3{font-size:21px}.family-card p{font-size:10px}.collection-section{padding:75px 0}.section-heading{display:block;margin-bottom:28px}.section-heading>p{margin-top:18px}.toolbar-selects{grid-template-columns:repeat(2,1fr)}.species-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:155px}.card-content{padding:12px}.card-content h3{font-size:17px}.card-note{font-size:9px;min-height:65px}.card-region{font-size:8px}.gallery-link{font-size:8px}.venom-types{grid-template-columns:repeat(2,1fr)}.venom-types article{padding:18px;min-height:165px}.rating-explainer{grid-template-columns:1fr;gap:25px;padding:22px}.rating-scale{gap:10px}.safety-inner{grid-template-columns:45px 1fr;gap:14px;padding-block:25px}.safety-icon{width:40px;height:40px}.safety-inner>a{grid-column:2}.about-section{grid-template-columns:1fr;gap:15px;padding:70px 0}.about-graphic{min-height:260px}.about-orbit{width:220px;height:220px}.about-big{font-size:86px}.footer-inner{flex-wrap:wrap}.footer-inner>p{order:3;width:100%}.detail-layout{grid-template-columns:1fr}.detail-photo{min-height:0}.detail-photo img{height:auto;max-height:320px;min-height:0}.detail-info{padding:27px 22px}.detail-info h2{font-size:31px}}
+@media(max-width:1023px){.menu-toggle{display:grid}.main-nav{display:none;position:absolute;top:81px;left:0;right:0;padding:18px;background:#171310;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.main-nav.open{display:flex}.main-nav a{padding:12px 8px}.main-nav .nav-cta{text-align:center;margin-top:8px}}
+@media(max-width:760px){.container{width:calc(100% - 36px)}.site-header{height:calc(70px + var(--sat))}.menu-toggle{display:grid}.main-nav{display:none;position:absolute;top:69px;left:0;right:0;padding:18px;background:#171310;border-bottom:1px solid var(--line);flex-direction:column;align-items:stretch;gap:0}.main-nav.open{display:flex}.main-nav a{padding:12px 8px}.main-nav .nav-cta{text-align:center;margin-top:8px}.hero-section{min-height:unset}.hero-grid{grid-template-columns:1fr;gap:0;padding-top:44px}.hero-copy{padding:15px 0 5px}.hero-copy h1{font-size:clamp(56px,13vw,83px)}.hero-lede{font-size:14px;max-width:540px}.hero-proof{margin-top:30px}.hero-visual{height:390px;margin-top:3px}.hero-snake{width:min(100%,430px)}.card-species{right:2%;top:13%}.card-venom{left:0;bottom:13%}.hero-bottom{padding-bottom:22px}.hero-bottom-note{font-size:9px}.stats-section{grid-template-columns:repeat(2,1fr);gap:12px;padding:34px 0 42px}.stat-item{padding-left:12px}.stat-item strong{font-size:33px}.stat-item span{font-size:8px}.stat-note{grid-column:1/-1;justify-content:flex-start;padding:12px 0 0 12px}.intro-section,.venom-section{padding:75px 0}.intro-layout,.venom-heading{grid-template-columns:1fr;gap:20px}.intro-layout{margin-bottom:30px}.intro-layout h2,.section-heading h2,.venom-heading h2,.about-copy h2{font-size:49px}.family-cards{grid-template-columns:repeat(2,1fr);gap:9px}.family-card{padding:17px;min-height:220px}.family-card h3{font-size:21px}.family-card p{font-size:10px}.collection-section{padding:75px 0}.section-heading{display:block;margin-bottom:28px}.section-heading>p{margin-top:18px}.toolbar-selects{grid-template-columns:repeat(2,1fr)}.species-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:155px}.card-content{padding:12px}.card-content h3{font-size:17px}.card-note{font-size:9px;min-height:65px}.card-region{font-size:8px}.gallery-link{font-size:8px}.venom-types{grid-template-columns:repeat(2,1fr)}.venom-types article{padding:18px;min-height:165px}.rating-explainer{grid-template-columns:1fr;gap:25px;padding:22px}.rating-scale{gap:10px}.safety-inner{grid-template-columns:45px 1fr;gap:14px;padding-block:25px}.safety-icon{width:40px;height:40px}.safety-inner>a{grid-column:2}.about-section{grid-template-columns:1fr;gap:15px;padding:70px 0}.about-graphic{min-height:260px}.about-orbit{width:220px;height:220px}.about-big{font-size:86px}.footer-inner{flex-wrap:wrap}.footer-inner>p{order:3;width:100%}.detail-layout{grid-template-columns:1fr}.detail-photo{min-height:0}.detail-photo img{height:auto;max-height:320px;min-height:0}.detail-info{padding:27px 22px}.detail-info h2{font-size:31px}}
 @media(max-width:420px){.brand-text{font-size:14px}.site-header .brand-text small{display:none}.brand-mark{width:37px;height:37px}.menu-toggle{padding:8px 10px}.site-header .lang-selector-btn{padding:7px 10px;gap:5px}#authSigninBtn{padding:8px 10px}.hero-actions{gap:17px;flex-wrap:wrap}.hero-actions .btn{padding:12px 14px;gap:12px}.hero-visual{height:330px}.floating-card{padding:9px 11px}.floating-card b{font-size:11px}.floating-card small{font-size:8px}.card-species b{font-size:19px}.index-top{font-size:7px}.index-bottom{font-size:7px}.stats-section{gap:6px}.stat-item strong{font-size:29px}.family-cards{grid-template-columns:1fr 1fr}.family-card{min-height:235px}.family-card p{font-size:9px}.toolbar-selects{gap:8px}.toolbar-selects select{font-size:10px;padding:0 6px}.quick-filter{font-size:9px;padding:7px 10px}.species-grid{gap:8px}.photo{height:130px}.card-content h3{font-size:15px}.scientific{font-size:8px}.stars{font-size:11px}.card-meta{gap:4px}.meta-pill{font-size:7px;padding:3px 5px}.card-note{min-height:74px}.detail-grid{grid-template-columns:1fr 1fr;gap:8px}.taxonomy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
 
@@ -116,7 +116,7 @@
 
 /* --- Desert Sand + user-friendly pass --- */
 /* Sticky search / filters so users never lose them while scrolling */
-.collection-toolbar{position:sticky;top:76px;z-index:20;background:rgba(30,24,18,.92);backdrop-filter:blur(12px);box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.collection-toolbar{position:relative;z-index:1;background:rgba(30,24,18,.92);backdrop-filter:blur(12px);box-shadow:0 12px 30px rgba(0,0,0,.25)}
 /* Bigger, easier tap targets */
 .quick-filter,.quick-action{padding:11px 17px;font-size:11px;min-height:44px}
 .detail-btn,.gallery-link{font-size:11px;padding:6px 2px}
@@ -562,7 +562,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,[t
    English typography is preserved; the Noto family covers the script. ---- */
 html[lang="bn"] body{font-family:var(--sans),'Noto Sans Bengali'}
 html[lang="hi"] body,html[lang="ne"] body{font-family:var(--sans),'Noto Sans Devanagari'}
-html[lang="ar"] body,html[lang="ur"] body{font-family:var(--sans),'Noto Naskh Arabic'}
+html[lang="ar"] body{font-family:var(--sans),'Noto Sans Arabic'}
+html[lang="ur"] body{font-family:var(--sans),'Noto Nastaliq Urdu';line-height:1.9}
 html[lang="zh-CN"] body{font-family:var(--sans),'Noto Sans SC'}
 html[lang="ja"] body{font-family:var(--sans),'Noto Sans JP'}
 html[lang="ko"] body{font-family:var(--sans),'Noto Sans KR'}
@@ -571,7 +572,7 @@ html[lang="th"] body{font-family:var(--sans),'Noto Sans Thai'}
 html[lang="si"] body{font-family:var(--sans),'Noto Sans Sinhala'}
 
 /* ---- 404.html page styles (Phase 3 CSP: moved from inline <style>; scoped under body.page-404) ---- */
-.page-404 {margin:0;min-height:100vh;display:grid;place-items:center;background:#171310;color:#f7ead2;font-family:system-ui,sans-serif;text-align:center;padding:20px}
+.page-404 {margin:0;min-height:100vh;display:grid;place-items:center;background:#171310;color:#f7ead2;font-family:var(--sans);text-align:center;padding:20px}
 .page-404 h1 {font-family:Georgia,serif;font-size:56px;margin:0 0 10px;color:#f2d5a0}
 .page-404 p {color:#c9b090;line-height:1.6}
 .page-404 a.btn {display:inline-block;margin-top:20px;padding:12px 22px;border-radius:999px;background:#e07a4a;color:#fff;text-decoration:none;font-weight:700;font-size:16px;min-height:0}
@@ -1239,3 +1240,55 @@ body.page-leaderboard .lb-meta {color:#b89a72;font-size:12px;width:100%}
    new feature pages. The cards reuse .family-card; anchors need block
    display, which <article> gets by default. ---- */
 a.family-card{display:block}
+
+/* --- v8.0.16 UI bug-fix pass (2026-12-12) ---
+   Desktop nav inline from 1024px (compact sizing 1024-1400px so the
+   header row fits), SVG menu/search/reset/heart icons, hero buttons on
+   one line, library results row never under the filter bar, species
+   modal photo area, quiz answer highlighting + photo loading state. */
+.icon{width:1.05em;height:1.05em;flex:none;vertical-align:-.18em}
+.menu-toggle{width:44px;height:44px;padding:0;place-items:center;color:var(--text)}
+.menu-toggle .icon{width:22px;height:22px;vertical-align:0}
+.menu-toggle .icon-close{display:none}
+.menu-toggle[aria-expanded="true"] .icon-close{display:block}
+.menu-toggle[aria-expanded="true"] .icon-burger{display:none}
+@media(min-width:1024px) and (max-width:1400px){
+  .main-nav{gap:8px;font-size:12px;white-space:nowrap}
+  .main-nav>a:not(.nav-cta){padding:4px 0}
+  .main-nav .nav-cta{display:none}
+  .brand-text{font-size:15px}
+  .brand-text small{display:none}
+  .site-header .lang-selector-btn{padding:7px 10px}
+  #authSigninBtn{padding:10px 14px;white-space:nowrap}
+  #netStatus{display:none}
+}
+.hero-actions{flex-wrap:wrap;gap:14px}
+.hero-actions .btn{gap:10px;white-space:nowrap}
+.hero-actions .text-link{white-space:nowrap}
+.results-row{flex-wrap:wrap;gap:6px 16px}
+.results-row #count{margin:0}
+.search-box .search-icon{display:grid;place-items:center;color:var(--lime)}
+.search-box .search-icon .icon{width:18px;height:18px;vertical-align:0}
+.search-box kbd{display:grid;place-items:center;padding:5px 7px}
+.search-box kbd .icon{width:13px;height:13px;vertical-align:0}
+.reset-btn{display:inline-flex;align-items:center;gap:6px}
+.quick-filter{display:inline-flex;align-items:center;gap:6px}
+.fav-btn{display:inline-flex;align-items:center;gap:6px}
+.continent-chip{display:inline-flex;align-items:center;gap:6px}
+.continent-chip .icon{width:13px;height:13px}
+.detail-photo{min-height:340px}
+.detail-photo .photo-placeholder{position:absolute;inset:0;width:auto;max-width:none;aspect-ratio:auto;border-radius:0;background:transparent}
+.detail-photo .photo-placeholder svg{width:84px;height:84px}
+.detail-photo .photo-status{z-index:2}
+@media(max-width:760px){.detail-photo{min-height:240px}}
+.quiz-photo-wrap{position:relative;margin:14px 0;min-height:180px;background:#1a140e;border-radius:12px;overflow:hidden}
+.quiz-photo-wrap .quiz-photo{margin:0;display:block}
+.quiz-photo-loading{position:absolute;inset:0;display:grid;place-items:center;gap:10px;color:#e8d5b5;font-size:12px;font-weight:700;letter-spacing:.04em}
+.quiz-spinner{width:34px;height:34px;border-radius:50%;border:3px solid rgba(242,213,160,.25);border-top-color:var(--lime);animation:quizSpin .8s linear infinite}
+@keyframes quizSpin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.quiz-spinner{animation-duration:2.4s}}
+.quiz-option.correct{background:#1d4d2b;border-color:#4caf7d;color:#eafff1;opacity:1}
+.quiz-option.wrong{background:#5a1f1f;border-color:#e05a4a;color:#ffecec;opacity:1}
+.quiz-option:disabled{cursor:default}
+.quiz-diff[aria-pressed="true"]{box-shadow:0 0 0 2px rgba(242,213,160,.55),0 10px 28px rgba(173,213,132,.18)}
+.lang-selector-panel,.lang-selector-option{font-family:var(--sans)}

@@ -24,6 +24,7 @@ const SUITES = [
   ['Sync (backend, mocked)', './sync.test.js'],
   ['Pagination + offline packs (Track C)', './pagination.test.js'],
   ['Library total loading state (326 flash fix)', './library-total-loading.test.js'],
+  ['UI/UX bug-fix round (v8.0.16)', './ui-bugs.test.js'],
   ['Storage (unconfigured)', './storage.test.js'],
   ['Community + messaging (unconfigured)', './community.test.js'],
   ['Virtual Museum (Phase 6)', './museum.test.js'],
